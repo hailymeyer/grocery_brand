@@ -1,0 +1,162 @@
+{
+ "items": [
+  {
+   "id": 1,
+   "round": 1,
+   "type": "mc",
+   "img": "img/0021130046003.jpg",
+   "options": [
+    "Land O'Lakes",
+    "Kraft",
+    "Sargento",
+    "Lucerne"
+   ],
+   "letter": "D",
+   "correct": "Lucerne",
+   "product": "Muenster Cheese Slices"
+  },
+  {
+   "id": 2,
+   "round": 1,
+   "type": "mc",
+   "img": "img/0042272008018.jpg",
+   "options": [
+    "Tombstone",
+    "Red Baron",
+    "Amy's",
+    "DiGiorno"
+   ],
+   "letter": "C",
+   "correct": "Amy's",
+   "product": "Pizza Vegan Margherita"
+  },
+  {
+   "id": 3,
+   "round": 1,
+   "type": "mc",
+   "img": "img/0013800551313.jpg",
+   "options": [
+    "Marie Callender's",
+    "Healthy Choice",
+    "Lean Cuisine",
+    "Stouffer's"
+   ],
+   "letter": "D",
+   "correct": "Stouffer's",
+   "product": "Classic Lasagna with Meat & Sauce"
+  },
+  {
+   "id": 4,
+   "round": 1,
+   "type": "mc",
+   "img": "img/0043000009505.jpg",
+   "options": [
+    "Reddi-wip",
+    "Dream Whip",
+    "Cool Whip",
+    "Rich's"
+   ],
+   "letter": "C",
+   "correct": "Cool Whip",
+   "product": "Cool Whip Reduced Fat Whipped Topping"
+  },
+  {
+   "id": 5,
+   "round": 1,
+   "type": "mc",
+   "img": "img/0013000001243.jpg",
+   "options": [
+    "Hunt's",
+    "French's",
+    "Del Monte",
+    "Heinz"
+   ],
+   "letter": "D",
+   "correct": "Heinz",
+   "product": "Tomato Ketchup"
+  },
+  {
+   "id": 6,
+   "round": 2,
+   "type": "mc",
+   "img": "img/0030000061534.jpg",
+   "options": [
+    "Post",
+    "Nature's Path",
+    "Kellogg's",
+    "Quaker"
+   ],
+   "letter": "D",
+   "correct": "Quaker",
+   "product": "Quaker oatmeal squares cereal cinnamon"
+  },
+  {
+   "id": 7,
+   "round": 2,
+   "type": "mc",
+   "img": "img/0038000199929.jpg",
+   "options": [
+    "General Mills",
+    "Post",
+    "Kellogg's",
+    "Malt-O-Meal"
+   ],
+   "letter": "C",
+   "correct": "Kellogg's",
+   "product": "Rice Krispies"
+  },
+  {
+   "id": 8,
+   "round": 2,
+   "type": "mc",
+   "img": "img/0012000173233.jpg",
+   "options": [
+    "Coca-Cola",
+    "Mountain Dew",
+    "Pepsi",
+    "Dr Pepper"
+   ],
+   "letter": "C",
+   "correct": "Pepsi",
+   "product": "Diet Pepsi"
+  },
+  {
+   "id": 9,
+   "round": 2,
+   "type": "mc",
+   "img": "img/0076840002276.jpg",
+   "options": [
+    "Ben & Jerry's",
+    "Breyers",
+    "Häagen-Dazs",
+    "Talenti"
+   ],
+   "letter": "A",
+   "correct": "Ben & Jerry's",
+   "product": "Mint Chocolate Cookie Non Dairy Frozen Dessert"
+  },
+  {
+   "id": 10,
+   "round": 2,
+   "type": "mc",
+   "img": "img/0041390010408.jpg",
+   "options": [
+    "Soy Vay",
+    "Lawry's",
+    "Kikkoman",
+    "Lee Kum Kee"
+   ],
+   "letter": "C",
+   "correct": "Kikkoman",
+   "product": "Less Sodium Teriyaki Marinade & Sauce"
+  },
+  {
+   "id": 11,
+   "round": "Bonus",
+   "type": "text",
+   "img": "img/0034000134809.jpg",
+   "correct": "Hershey's",
+   "product": "Kisses Milk Chocolate"
+  }
+ ]
+}
