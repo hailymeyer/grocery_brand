@@ -134,7 +134,7 @@ function tvRender() {
       ? `<div class="tvq">${q.options.map((o, i) => `<div class="opt"><b>${LETTERS[i]}</b>${o}</div>`).join('')}</div>`
       : `<p class="big" style="text-align:center">Type your answer on your phone.</p>`;
     show(`${head}
-    <div class="card"><img class="pic" src="${q.img}" alt="grocery product">
+    <div class="card"><img class="pic" id="pic" src="${q.img}" alt="grocery product" style="filter:blur(28px)">
       <div class="meter"><div id="bar"></div></div>
       <p class="small">${answered} of ${n} answered</p>
       ${opts}</div>`);
@@ -171,6 +171,12 @@ function animate() {
     if (bar) {
       const f = el < LEAD ? 1 : Math.max(0, 1 - (el - LEAD) / BAR);
       bar.style.width = (f * 100) + '%';
+    }
+    // photo starts blurred and clears as the meter drains; sharp by 1 s left
+    const pic = $('pic');
+    if (pic) {
+      const clear = Math.min(1, Math.max(0, (el - LEAD) / (BAR - 1000)));
+      pic.style.filter = 'blur(' + ((1 - clear) * 28).toFixed(1) + 'px)';
     }
     TV.raf = requestAnimationFrame(step);
   };
