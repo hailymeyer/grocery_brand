@@ -20,6 +20,7 @@ input{font:inherit;font-size:24px;padding:10px;border-radius:6px;border:2px soli
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .char{background:var(--card);border-radius:6px;padding:10px;text-align:center;cursor:pointer;border:2px solid var(--green)}
+.grid.picker{grid-template-columns:repeat(2,minmax(0,1fr))}
 .char.taken{opacity:.35;cursor:not-allowed}
 .char svg{width:90px;height:auto;display:block;margin:0 auto}
 .who{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--green);border-radius:6px;padding:8px 14px;margin:8px 0;font-size:22px}
@@ -299,8 +300,8 @@ function phoneRender() {
       show(`<div class="card phone"><h2>This game already started</h2><p>Ask the host for a new code.</p></div>`);
       return;
     }
-    show(`<div class="card phone"><h2>Pick your sprite</h2>
-      <div class="grid">${CH.map(([k, n, look]) => `<div class="char ${players[k] ? 'taken' : ''}" data-act="ph-claim" data-k="${k}">${spriteSVG(look)}<div>${n}</div></div>`).join('')}</div>
+    show(`<div class="card phone"><h2>Pick your shopper</h2>
+      <div class="grid picker">${CH.map(([k, n, look]) => `<div class="char ${players[k] ? 'taken' : ''}" data-act="ph-claim" data-k="${k}">${spriteSVG(look)}<div>${n}</div></div>`).join('')}</div>
       <p id="claimErr" class="no"></p></div>`);
     return;
   }
