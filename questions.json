@@ -151,12 +151,89 @@
    "product": "Less Sodium Teriyaki Marinade & Sauce"
   },
   {
-   "id": 11,
+   "type": "order",
    "round": "Bonus",
-   "type": "text",
-   "img": "img/0034000134809.jpg",
-   "correct": "Hershey's",
-   "product": "Kisses Milk Chocolate"
+   "title": "Put these in order from least to most expensive",
+   "seconds": 60,
+   "items": [
+    {
+     "code": "0021130046003",
+     "brand": "Lucerne",
+     "name": "Muenster Cheese Slices",
+     "img": "img/0021130046003.jpg",
+     "price": 3.99
+    },
+    {
+     "code": "0042272008018",
+     "brand": "Amy's",
+     "name": "Pizza Vegan Margherita",
+     "img": "img/0042272008018.jpg",
+     "price": 11.24
+    },
+    {
+     "code": "0013800551313",
+     "brand": "Stouffer's",
+     "name": "Classic Lasagna with Meat & Sauce",
+     "img": "img/0013800551313.jpg",
+     "price": 18.99
+    },
+    {
+     "code": "0043000009505",
+     "brand": "Cool Whip",
+     "name": "Cool Whip Reduced Fat Whipped Topping",
+     "img": "img/0043000009505.jpg",
+     "price": 2.24
+    },
+    {
+     "code": "0013000001243",
+     "brand": "Heinz",
+     "name": "Tomato Ketchup",
+     "img": "img/0013000001243.jpg",
+     "price": 4.49
+    },
+    {
+     "code": "0030000061534",
+     "brand": "Quaker",
+     "name": "Quaker oatmeal squares cereal cinnamon",
+     "img": "img/0030000061534.jpg",
+     "price": 5.99
+    },
+    {
+     "code": "0038000199929",
+     "brand": "Kellogg's",
+     "name": "Rice Krispies",
+     "img": "img/0038000199929.jpg",
+     "price": 5.99
+    },
+    {
+     "code": "0012000173233",
+     "brand": "Pepsi",
+     "name": "Diet Pepsi",
+     "img": "img/0012000173233.jpg",
+     "price": 6.99
+    },
+    {
+     "code": "0076840002276",
+     "brand": "Ben & Jerry's",
+     "name": "Mint Chocolate Cookie Non Dairy Frozen Dessert",
+     "img": "img/0076840002276.jpg",
+     "price": 5.57
+    },
+    {
+     "code": "0041390010408",
+     "brand": "Kikkoman",
+     "name": "Less Sodium Teriyaki Marinade & Sauce",
+     "img": "img/0041390010408.jpg",
+     "price": 4.69
+    },
+    {
+     "code": "0034000134809",
+     "brand": "Hershey's",
+     "name": "Kisses Milk Chocolate",
+     "img": "img/0034000134809.jpg",
+     "price": 16.49
+    }
+   ]
   }
  ]
 }

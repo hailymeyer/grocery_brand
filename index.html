@@ -96,6 +96,19 @@ function textMatch(given, correct) {
   return lev(g, c) <= Math.max(1, Math.round(c.length / 4));   // allows small misspellings (about 1 letter per 4)
 }
 
+// Ordering round: 60 seconds, 100 points per item in the right place, halved by the end of the minute
+const ORDER_SECS = 60, ORDER_PER_ITEM = 100;
+function winLen(kind) { return kind == 'order' ? ORDER_SECS * 1000 : LEAD + BAR; }
+function inWin(dt, kind) { return dt >= 0 && dt < winLen(kind); }
+function orderCorrect(items, codes) {
+  const price = {}; items.forEach(x => price[x.code] = x.price);
+  const sorted = items.map(x => x.price).sort((a, b) => a - b);
+  let c = 0;
+  codes.forEach((code, k) => { if (price[code] === sorted[k]) c++; });
+  return c;
+}
+function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+
 // ================= Landing =================
 function landing() {
   show(`<h1>Checkout Challenge</h1>
@@ -145,16 +158,25 @@ function tvRender() {
       <p class="small">${answered} of ${n} answered</p></div>
       <div class="qright">${opts}</div></div>`);
     animate();
+  } else if (TV.phase == 'order') {
+    const q = QS.items[TV.step];
+    const answered = Object.keys(TV.answers).length;
+    const cards = (TV.orderItems || q.items).map(x => `<div style="display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--wood);border-radius:6px;padding:6px 10px"><img src="${x.img}" alt="" style="width:64px;height:64px;object-fit:contain;background:#fff"><span style="font-size:20px">${x.brand} ${x.name}</span></div>`).join('');
+    show(`<div class="small">Bonus round</div>
+    <div class="card"><h2>${q.title}</h2>
+      <p class="big" style="text-align:center">60 seconds. Players drag their phones into order. ${answered} of ${n} locked in.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">${cards}</div></div>`);
   } else if (TV.phase == 'reveal') {
     const q = QS.items[TV.step];
     const res = TV.res || {};
-    const answerLine = q.type == 'mc' ? `${q.letter}. ${q.correct}` : q.correct;
+    const answerLine = q.type == 'mc' ? `${q.letter}. ${q.correct}` : q.type == 'order' ? '' : q.correct;
+    const sortedList = q.type == 'order' ? `<ol style="font-size:20px">${[...q.items].sort((a, b) => a.price - b.price).map(x => `<li>${x.brand} ${x.name}: $${x.price.toFixed(2)}</li>`).join('')}</ol>` : '';
     show(`<div class="small">${q.round == 'Bonus' ? 'Bonus round' : 'Round ' + q.round + ' · question ' + (TV.step + 1) + ' of 10'}</div>
-    <div class="card"><img class="pic" src="${q.img}" alt="grocery product">
-      <h2 style="margin-top:12px">Answer: ${answerLine}</h2>
+    <div class="card">${q.img ? `<img class="pic" src="${q.img}" alt="grocery product">` : ''}
+      <h2 style="margin-top:12px">${q.type == 'order' ? 'Correct order' : 'Answer: ' + answerLine}</h2>${sortedList}
       ${Object.values(TV.players).map(p => {
         const r = res[p.key] || {};
-        const txt = !r.answered ? 'No answer' : (r.ok ? '✓ +' + r.delta : '✗ ' + r.delta);
+        const txt = !r.answered ? 'No answer' : r.kind == 'order' ? (r.ok ? '✓ +' + r.delta : '+' + r.delta + ' (' + r.c + ' of ' + r.n + ' in place)') : (r.ok ? '✓ +' + r.delta : '✗ ' + r.delta);
         return `<div class="who">${sprite(p.key)}<span>${p.name}</span><span class="end"><b class="${r.ok ? 'ok' : 'no'}">${txt}</b><span class="small">total ${p.score || 0}</span></span></div>`;
       }).join('')}
     </div>
@@ -257,23 +279,25 @@ function tvQuestion(i) {
   TV.answers = {};
   TV.res = null;
   const q = QS.items[i];
-  TV.phase = q.type == 'text' ? 'bonus' : 'q';
+  TV.phase = q.type == 'order' ? 'order' : q.type == 'text' ? 'bonus' : 'q';
+  TV.orderItems = q.type == 'order' ? shuffle(q.items) : null;
   const ref = db.ref(ROOT + TV.code);
-  ref.update({phase: TV.phase, step: i});
+  ref.update({phase: TV.phase, step: i, orderItems: TV.orderItems});
   ref.child('qs/' + i).set({start: TS});
   db.ref(ROOT + TV.code + '/ans/' + i).on('value', s => {
     TV.answers = s.val() || {};
-    if ((TV.phase == 'q' || TV.phase == 'bonus') && Object.keys(TV.answers).length >= Object.keys(TV.players).length) reveal();
-    else if (TV.phase == 'q' || TV.phase == 'bonus') tvRender();
+    const open = TV.phase == 'q' || TV.phase == 'bonus' || TV.phase == 'order';
+    if (open && Object.keys(TV.answers).length >= Object.keys(TV.players).length) reveal();
+    else if (open) tvRender();
   });
   TV.qLocal = Date.now();
   clearTimeout(TV.revealT);
-  TV.revealT = setTimeout(reveal, LEAD + BAR + 300);
+  TV.revealT = setTimeout(reveal, winLen(q.type == 'order' ? 'order' : 'q') + 300);
   tvRender();
 }
 
 async function reveal() {
-  if (TV.phase != 'q' && TV.phase != 'bonus') return;
+  if (TV.phase != 'q' && TV.phase != 'bonus' && TV.phase != 'order') return;
   TV.phase = 'reveal';
   clearTimeout(TV.revealT);
   cancelAnimationFrame(TV.raf);
@@ -288,7 +312,13 @@ async function reveal() {
     let r = {answered: false, ok: false, delta: 0};
     if (a && a.t !== undefined) {
       const dt = a.t - start;
-      if (inWindow(dt)) {
+      if (q.type == 'order') {
+        if (inWin(dt, 'order') && Array.isArray(a.v)) {
+          const c = orderCorrect(q.items, a.v);
+          const f = 1 - 0.5 * Math.min(dt, ORDER_SECS * 1000) / (ORDER_SECS * 1000);
+          r = {answered: true, kind: 'order', ok: c == q.items.length, delta: Math.round(c * ORDER_PER_ITEM * f), c, n: q.items.length, dt};
+        }
+      } else if (inWin(dt, 'q')) {
         const ok = q.type == 'text' ? textMatch(a.v, q.correct) : a.v == q.letter;
         const pt = pts(dt);
         r = {answered: true, ok, delta: ok ? pt : -pt, v: a.v, dt};
@@ -341,10 +371,18 @@ function phoneWindow() {
   const st = PH.state, i = st.step;
   const start = st.qs && st.qs[i] && st.qs[i].start;
   if (typeof start != 'number') return 'pending';
-  return inWindow(serverNow() - start) ? 'open' : 'closed';
+  return inWin(serverNow() - start, st.phase == 'order' ? 'order' : 'q') ? 'open' : 'closed';
+}
+function orderCountdown() {
+  const st = PH.state, i = st.step, el = $('cd');
+  const start = st.qs && st.qs[i] && st.qs[i].start;
+  if (!el || typeof start != 'number') return;
+  el.textContent = Math.max(0, Math.ceil((ORDER_SECS * 1000 - (serverNow() - start)) / 1000)) + ' s left.';
 }
 function phoneWatch() {
-  if (PH.state.phase != 'q' && PH.state.phase != 'bonus') return;
+  const ph = PH.state.phase;
+  if (ph != 'q' && ph != 'bonus' && ph != 'order') return;
+  if (ph == 'order') orderCountdown();
   const w = phoneWindow();
   if (w != PH.win) { PH.win = w; phoneRender(); }
 }
@@ -393,10 +431,31 @@ function phoneRender() {
     const typed = ($('textIn') || {}).value || '';   // keep what was typed when the screen refreshes
     show(`<div class="card phone">${head}<h2>${label}</h2>${body}</div>`);
     if ($('textIn') && typed) $('textIn').value = typed;
+  } else if (st.phase == 'order') {
+    const i = st.step;
+    const mine = st.ans && st.ans[i] && st.ans[i][me];
+    const w = phoneWindow();
+    PH.win = w;
+    if (PH.orderStep !== i) {   // new ordering round: start from the shuffled list the TV sent
+      PH.orderStep = i;
+      PH.order = (st.orderItems || []).map(x => x.code);
+      PH.items = {};
+      (st.orderItems || []).forEach(x => PH.items[x.code] = x);
+    }
+    if (mine) { show(`<div class="card phone">${head}<h2>Locked in</h2><p class="small">Look at the TV.</p></div>`); return; }
+    if (w == 'pending') { show(`<div class="card phone">${head}<p class="small">Get ready…</p></div>`); return; }
+    if (w == 'closed') { show(`<div class="card phone">${head}<h2 class="no">Time's up. No answer.</h2></div>`); return; }
+    const rows = PH.order.map((code, k) => { const x = PH.items[code]; return `<div class="ord" data-code="${code}" style="display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--wood);border-radius:6px;padding:6px;margin:6px 0"><span class="handle" style="touch-action:none;cursor:grab;font-size:28px;padding:0 6px;user-select:none">⋮⋮</span><img src="${x.img}" alt="" style="width:56px;height:56px;object-fit:contain;background:#fff"><span style="flex:1;font-size:18px">${x.brand} ${x.name}</span><button data-act="ord-up" data-k="${k}" style="padding:4px 10px;font-size:18px">▲</button><button data-act="ord-down" data-k="${k}" style="padding:4px 10px;font-size:18px">▼</button></div>`; }).join('');
+    show(`<div class="card phone">${head}<h2>Cheapest to priciest</h2>
+      <p class="small"><span id="cd"></span> Drag ⋮⋮ or use the arrows. Lock in before time runs out.</p>
+      <div id="ordList" style="max-height:55vh;overflow-y:auto;overscroll-behavior:contain">${rows}</div>
+      <button class="pri" data-act="ord-lock">Lock in order</button></div>`);
+    document.querySelectorAll('.handle').forEach(h => h.addEventListener('pointerdown', ordDragStart));
+    orderCountdown();
   } else if (st.phase == 'reveal') {
     const i = st.step;
     const r = ((st.res || {})[i] || {})[me] || {};
-    const txt = !r.answered ? 'No answer' : (r.ok ? 'Correct! +' + r.delta : 'Wrong. ' + r.delta);
+    const txt = !r.answered ? 'No answer' : r.kind == 'order' ? ('+' + r.delta + ' points (' + r.c + ' of ' + r.n + ' in place)') : (r.ok ? 'Correct! +' + r.delta : 'Wrong. ' + r.delta);
     show(`<div class="card phone">${head}<h2 class="${r.ok ? 'ok' : 'no'}">${txt}</h2>
       <p class="small">Look at the TV for the next question.</p></div>`);
   } else if (st.phase == 'summary') {
@@ -420,10 +479,28 @@ function phoneClaim(k) {
   });
 }
 
+// Drag a row by its handle: swap it with neighbours as the finger passes their midpoints
+function ordDragStart(e) {
+  const h = e.currentTarget, row = h.closest('.ord'), list = $('ordList');
+  h.setPointerCapture(e.pointerId);
+  row.style.opacity = '.6';
+  h.onpointermove = ev => {
+    const prev = row.previousElementSibling, next = row.nextElementSibling;
+    if (prev) { const b = prev.getBoundingClientRect(); if (ev.clientY < b.top + b.height / 2) list.insertBefore(row, prev); }
+    if (next) { const b = next.getBoundingClientRect(); if (ev.clientY > b.top + b.height / 2) list.insertBefore(next, row); }
+  };
+  const done = () => {
+    row.style.opacity = '';
+    PH.order = [...list.children].map(r => r.dataset.code);
+    h.onpointermove = h.onpointerup = h.onpointercancel = null;
+  };
+  h.onpointerup = done; h.onpointercancel = done;
+}
+
 function phoneSend(v) {
   const st = PH.state, i = st.step;
   const start = st.qs && st.qs[i] && st.qs[i].start;
-  if (typeof start != 'number' || !inWindow(serverNow() - start)) return;
+  if (typeof start != 'number' || !inWin(serverNow() - start, st.phase == 'order' ? 'order' : 'q')) return;
   if (st.ans && st.ans[i] && st.ans[i][PH.me]) return;   // one answer only
   db.ref(ROOT + PH.code + '/ans/' + i + '/' + PH.me).set({v, t: TS});
 }
@@ -441,6 +518,13 @@ document.addEventListener('click', e => {
   else if (a == 'tv-again') { TV.phase = 'lobby'; db.ref(ROOT + TV.code).update({phase: 'lobby'}); tvRender(); }
   else if (a == 'ph-claim') phoneClaim(el.dataset.k);
   else if (a == 'ph-ans') phoneSend(el.dataset.v);
+  else if (a == 'ord-up' || a == 'ord-down') {
+    const k = +el.dataset.k, j = a == 'ord-up' ? k - 1 : k + 1;
+    if (j < 0 || j >= PH.order.length) return;
+    [PH.order[k], PH.order[j]] = [PH.order[j], PH.order[k]];
+    phoneRender();
+  }
+  else if (a == 'ord-lock') { if (PH.order && PH.order.length) phoneSend(PH.order.slice()); }
   else if (a == 'ph-text') {
     const v = ($('textIn') || {}).value || '';
     if (v.trim()) phoneSend(v.trim());
