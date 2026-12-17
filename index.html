@@ -131,11 +131,11 @@ function tvRender() {
       <div class="code">${TV.code}</div></div>
     <div class="card"><h2>Who's in (${n}/8)</h2>
       <div class="grid">${Object.values(TV.players).map(p => `<div class="char">${sprite(p.key)}<div>${p.name}</div></div>`).join('') || '<p class="small">Waiting for players…</p>'}</div></div>
-    <div class="row"><button class="pri big" data-act="tv-begin" ${QS && n >= 1 ? '' : 'disabled'}>Start game</button></div>`);
+    <div class="row"><button class="pri big" data-act="tv-begin" ${QS && n >= 1 ? '' : 'disabled'}>Start game</button><button data-act="music" style="font-size:16px;padding:6px 12px;">♪ Music: ${MUS.on ? 'on' : 'off'}</button></div>`);
   } else if (TV.phase == 'q' || TV.phase == 'bonus') {
     const q = QS.items[TV.step];
     const answered = Object.keys(TV.answers).length;
-    const head = `<div class="small">${q.round == 'Bonus' ? 'Bonus round' : 'Round ' + q.round + ' · question ' + (TV.step + 1) + ' of 10'}</div>`;
+    const head = `<div class="small">${q.round == 'Bonus' ? 'Bonus round' : 'Round ' + q.round + ' · question ' + (TV.step + 1) + ' of 10'} <button data-act="music" style="font-size:16px;padding:6px 12px;float:right">♪ Music: ${MUS.on ? 'on' : 'off'}</button></div>`;
     const opts = q.type == 'mc'
       ? `<div class="tvq">${q.options.map((o, i) => `<div class="opt"><b>${LETTERS[i]}</b>${o}</div>`).join('')}</div>`
       : `<p class="big" style="text-align:center">Type your answer on your phone.</p>`;
@@ -160,6 +160,7 @@ function tvRender() {
     </div>
     <p class="small" style="text-align:center">${TV.step + 1 >= QS.items.length ? 'Final scores in a few seconds…' : 'Next question in a few seconds…'}</p>`);
   } else if (TV.phase == 'summary') {
+    musicStop();
     const ranked = Object.values(TV.players).sort((a, b) => (b.score || 0) - (a.score || 0));
     show(`<h1>Final Scores</h1><div class="card"><table>
       ${ranked.map((p, i) => `<tr><td style="width:60px">${i + 1}</td><td>${sprite(p.key)}</td><td>${p.name}</td><td style="text-align:right"><b>${p.score || 0}</b></td></tr>`).join('')}
@@ -189,6 +190,57 @@ function animate() {
   step();
 }
 
+// ================= Background music (synthesized loop, TV only) =================
+const MUS = {ctx: null, master: null, on: true, t: 0, step: 0, timer: null};
+const MEL = [[72,0,76,79,76,0,74,72],[71,0,74,76,74,0,71,67],[72,0,76,79,81,0,79,76],[77,0,76,72,69,0,72,0]];
+const BASS = [36,31,33,29];
+const PAD = [[48,52,55],[43,47,50],[45,48,52],[41,45,48]];
+const EIGHTH = 0.3; // seconds per step, about 100 bpm
+const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+function note(type, freq, start, dur, gain) {
+  const o = MUS.ctx.createOscillator(), g = MUS.ctx.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(0, start);
+  g.gain.linearRampToValueAtTime(gain, start + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+  o.connect(g).connect(MUS.master);
+  o.start(start); o.stop(start + dur + 0.05);
+}
+function musicSchedule() {
+  while (MUS.t < MUS.ctx.currentTime + 0.3) {
+    const s = MUS.step % 32, bar = Math.floor(s / 8), pos = s % 8;
+    const m = MEL[bar][pos];
+    if (m) note('square', mtof(m), MUS.t, EIGHTH * 0.9, 0.05);
+    if (pos % 2 === 0) note('triangle', mtof(BASS[bar] + (pos % 4 === 2 ? 7 : 0)), MUS.t, EIGHTH * 1.8, 0.14);
+    if (pos === 0) PAD[bar].forEach(n => note('sine', mtof(n), MUS.t, EIGHTH * 8, 0.025));
+    MUS.t += EIGHTH; MUS.step++;
+  }
+}
+function musicStart() {
+  if (!MUS.ctx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    MUS.ctx = new AC();
+    MUS.master = MUS.ctx.createGain();
+    MUS.master.gain.value = 0.8;
+    MUS.master.connect(MUS.ctx.destination);
+  }
+  if (MUS.ctx.state === 'suspended') MUS.ctx.resume();
+  if (MUS.timer) return;
+  MUS.t = MUS.ctx.currentTime + 0.1; MUS.step = 0;
+  MUS.timer = setInterval(musicSchedule, 100);
+  musicSchedule();
+}
+function musicStop() {
+  clearInterval(MUS.timer); MUS.timer = null;
+}
+function musicToggle() {
+  MUS.on = !MUS.on;
+  if (MUS.master) MUS.master.gain.value = MUS.on ? 0.8 : 0;
+  if (MUS.on && MUS.timer === null && TV.phase !== 'summary') musicStart();
+  tvRender();
+}
+
 function tvBegin() {
   if (!QS || Object.keys(TV.players).length < 1) return;
   db.ref(ROOT + TV.code + '/players').once('value', s => {
@@ -196,6 +248,7 @@ function tvBegin() {
     Object.keys(s.val() || {}).forEach(k => scores[k + '/score'] = 0);
     db.ref(ROOT + TV.code + '/players').update(scores);
   });
+  musicStart();
   tvQuestion(0);
 }
 
@@ -384,6 +437,7 @@ document.addEventListener('click', e => {
   else if (a == 'join') phoneJoin($('codeIn').value);
   else if (a == 'tv-begin') tvBegin();
   else if (a == 'tv-next') tvNext();
+  else if (a == 'music') musicToggle();
   else if (a == 'tv-again') { TV.phase = 'lobby'; db.ref(ROOT + TV.code).update({phase: 'lobby'}); tvRender(); }
   else if (a == 'ph-claim') phoneClaim(el.dataset.k);
   else if (a == 'ph-ans') phoneSend(el.dataset.v);
