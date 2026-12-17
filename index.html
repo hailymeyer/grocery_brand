@@ -29,7 +29,11 @@ input{font:inherit;font-size:24px;padding:10px;border-radius:6px;border:2px soli
 .small{font-size:16px;color:var(--dim)}
 .ok{color:var(--green);font-weight:bold}.no{color:var(--red);font-weight:bold}
 .code{font-size:72px;letter-spacing:10px;color:var(--red)}
-.tvq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.qwrap{display:flex;gap:28px;align-items:center}
+.qleft{flex:0 0 48%}
+.qleft .pic{max-height:none;width:100%;height:auto}
+.qright{flex:1}
+.tvq{display:flex;flex-direction:column;gap:14px;margin:0}
 .opt{border:3px solid var(--gold);border-radius:6px;padding:14px;font-size:26px;background:var(--card)}
 .opt b{color:var(--red);margin-right:8px}
 .opt.right{background:var(--green);color:var(--paper)}
@@ -136,10 +140,10 @@ function tvRender() {
       ? `<div class="tvq">${q.options.map((o, i) => `<div class="opt"><b>${LETTERS[i]}</b>${o}</div>`).join('')}</div>`
       : `<p class="big" style="text-align:center">Type your answer on your phone.</p>`;
     show(`${head}
-    <div class="card"><img class="pic" id="pic" src="${q.img}" alt="grocery product" style="filter:blur(28px)">
+    <div class="card qwrap"><div class="qleft"><img class="pic" id="pic" src="${q.img}" alt="grocery product" style="filter:blur(28px)">
       <div class="meter"><div id="bar"></div></div>
-      <p class="small">${answered} of ${n} answered</p>
-      ${opts}</div>`);
+      <p class="small">${answered} of ${n} answered</p></div>
+      <div class="qright">${opts}</div></div>`);
     animate();
   } else if (TV.phase == 'reveal') {
     const q = QS.items[TV.step];
