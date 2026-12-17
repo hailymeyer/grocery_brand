@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>What Brand Is This Grocery?</title>
+<title>Checkout Challenge</title>
 <style>
-:root{--paper:#f4efe0;--green:#1f4d2b;--red:#c0392b;--dim:#5b6b5e;--card:#fffdf6}
+:root{--paper:#d9b98a;--green:#2f4a3a;--red:#b5651d;--dim:#5a4a36;--card:#f4f0e6;--wood:#8a5a2b;--gold:#f1c40f}
 *{box-sizing:border-box}
 body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--green);min-height:100vh}
 #app{max-width:1100px;margin:0 auto;padding:20px}
-h1{margin:0 0 8px;font-size:44px;border-bottom:3px solid var(--green);padding-bottom:6px}
+h1{margin:0 0 8px;font-size:44px;font-style:italic;border-bottom:3px solid var(--wood);padding-bottom:6px}
 h2{font-size:30px;margin:0 0 10px}
 p{font-size:20px;line-height:1.4;margin:8px 0}
 button{font:inherit;font-size:22px;padding:14px 22px;border:2px solid var(--green);border-radius:6px;cursor:pointer;background:var(--card);color:var(--green)}
 button.pri{background:var(--green);color:var(--paper)}
 button:disabled{opacity:.4;cursor:not-allowed}
 input{font:inherit;font-size:24px;padding:10px;border-radius:6px;border:2px solid var(--green);background:var(--card);color:var(--green)}
-.card{background:var(--card);border:2px solid var(--green);border-radius:6px;padding:18px;margin:12px 0}
+.card{background:var(--card);border:6px solid var(--wood);border-radius:6px;padding:18px;margin:12px 0}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .char{background:var(--card);border-radius:6px;padding:10px;text-align:center;cursor:pointer;border:2px solid var(--green)}
@@ -30,7 +30,7 @@ input{font:inherit;font-size:24px;padding:10px;border-radius:6px;border:2px soli
 .ok{color:var(--green);font-weight:bold}.no{color:var(--red);font-weight:bold}
 .code{font-size:72px;letter-spacing:10px;color:var(--red)}
 .tvq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
-.opt{border:2px solid var(--green);border-radius:6px;padding:14px;font-size:26px;background:var(--card)}
+.opt{border:3px solid var(--gold);border-radius:6px;padding:14px;font-size:26px;background:var(--card)}
 .opt b{color:var(--red);margin-right:8px}
 .opt.right{background:var(--green);color:var(--paper)}
 .pic{display:block;margin:0 auto;max-height:42vh;border:2px solid var(--green);border-radius:4px;background:#fff}
@@ -59,6 +59,7 @@ const ROOT = 'brandguess/';
 const TS = firebase.database.ServerValue.TIMESTAMP;
 const LEAD = 1000;   // meter waits 1 s after the picture shows
 const BAR = 6000;    // meter drains over 6 s
+const REVEAL_SHOW = 6000; // answer stays up 6 s, then the next question starts on its own
 const TOP = 1000;    // answer before the meter starts
 const END = 100;     // answer at the very end of the meter
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -93,7 +94,7 @@ function textMatch(given, correct) {
 
 // ================= Landing =================
 function landing() {
-  show(`<h1>What Brand Is This Grocery?</h1>
+  show(`<h1>Checkout Challenge</h1>
   <div class="card"><h2>On the TV</h2><button class="pri big" data-act="host">Host on the TV</button></div>
   <div class="card"><h2>On your phone</h2><p>Type the room code from the TV.</p>
     <div class="row"><input id="codeIn" maxlength="4" autocomplete="off" placeholder="ABCD" style="text-transform:uppercase;width:200px">
@@ -101,7 +102,7 @@ function landing() {
 }
 
 // ================= TV (host) =================
-const TV = {code: null, phase: 'setup', players: {}, step: 0, answers: {}, qLocal: 0, raf: null, revealT: null};
+const TV = {code: null, phase: 'setup', players: {}, step: 0, answers: {}, qLocal: 0, raf: null, revealT: null, nextT: null};
 
 function hostStart() {
   TV.code = makeCode();
@@ -121,7 +122,7 @@ function hostStart() {
 function tvRender() {
   const n = Object.keys(TV.players).length;
   if (TV.phase == 'lobby') {
-    show(`<h1>What Brand Is This Grocery?</h1>
+    show(`<h1>Checkout Challenge</h1>
     <div class="card"><p>Phones: open <b>${joinUrl()}</b>, tap Join, and type this code:</p>
       <div class="code">${TV.code}</div></div>
     <div class="card"><h2>Who's in (${n}/8)</h2>
@@ -153,7 +154,7 @@ function tvRender() {
         return `<div class="who">${sprite(p.key)}<span>${p.name}</span><span class="end"><b class="${r.ok ? 'ok' : 'no'}">${txt}</b><span class="small">total ${p.score || 0}</span></span></div>`;
       }).join('')}
     </div>
-    <div class="row"><button class="pri big" data-act="tv-next">${TV.step + 1 >= QS.items.length ? 'See results' : 'Next'}</button></div>`);
+    <p class="small" style="text-align:center">${TV.step + 1 >= QS.items.length ? 'Final scores in a few seconds…' : 'Next question in a few seconds…'}</p>`);
   } else if (TV.phase == 'summary') {
     const ranked = Object.values(TV.players).sort((a, b) => (b.score || 0) - (a.score || 0));
     show(`<h1>Final Scores</h1><div class="card"><table>
@@ -244,9 +245,12 @@ async function reveal() {
   await db.ref(ROOT + TV.code + '/res/' + i).set(res);
   await db.ref(ROOT + TV.code).update(Object.assign(upd, {phase: 'reveal', step: i}));
   tvRender();
+  clearTimeout(TV.nextT);
+  TV.nextT = setTimeout(tvNext, REVEAL_SHOW);
 }
 
 function tvNext() {
+  clearTimeout(TV.nextT);
   if (TV.step + 1 >= QS.items.length) {
     TV.phase = 'summary';
     db.ref(ROOT + TV.code).update({phase: 'summary'});
