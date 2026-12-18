@@ -11,106 +11,167 @@
 :root{--paper:#d9b98a;--green:#2f4a3a;--red:#b5651d;--dim:#5a4a36;--card:#f4f0e6;--wood:#8a5a2b;--gold:#f1c40f}
 *{box-sizing:border-box}
 body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--green);min-height:100vh}
-#app{max-width:1100px;margin:0 auto;padding:20px}
-h1{margin:0 0 8px;font-size:44px;font-style:italic;border-bottom:3px solid var(--wood);padding-bottom:6px}
-h2{font-size:30px;margin:0 0 10px}
-p{font-size:20px;line-height:1.4;margin:8px 0}
-button{font:inherit;font-size:22px;padding:14px 22px;border:2px solid var(--green);border-radius:6px;cursor:pointer;background:var(--card);color:var(--green)}
+#app{max-width:1380px;margin:0 auto;padding:20px}
+h1{margin:0 0 10px;font-size:66px;font-style:italic;border-bottom:4px solid var(--wood);padding-bottom:8px}
+h2{font-size:46px;margin:0 0 12px}
+p{font-size:30px;line-height:1.4;margin:10px 0}
+button{font:inherit;font-size:33px;padding:16px 26px;border:2px solid var(--green);border-radius:6px;cursor:pointer;background:var(--card);color:var(--green)}
 button.pri{background:var(--green);color:var(--paper)}
 button:disabled{opacity:.4;cursor:not-allowed}
-.btn-sm{font-size:16px;padding:6px 12px}
-input{font:inherit;font-size:24px;padding:10px;border-radius:6px;border:2px solid var(--green);background:var(--card);color:var(--green)}
-.card{background:var(--card);border:6px solid var(--wood);border-radius:6px;padding:18px;margin:12px 0}
-.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.char{position:relative;background:var(--card);border-radius:6px;padding:10px;text-align:center;cursor:pointer;border:2px solid var(--green)}
+.btn-sm{font-size:24px;padding:8px 16px}
+input{font:inherit;font-size:36px;padding:12px;border-radius:6px;border:2px solid var(--green);background:var(--card);color:var(--green)}
+.card{background:var(--card);border:6px solid var(--wood);border-radius:6px;padding:22px;margin:14px 0}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.char{position:relative;background:var(--card);border-radius:6px;padding:12px;text-align:center;cursor:pointer;border:2px solid var(--green);font-size:26px}
 .grid.picker{grid-template-columns:repeat(2,minmax(0,1fr))}
 .char.taken{opacity:.35;cursor:not-allowed}
-.char svg{width:90px;height:auto;display:block;margin:0 auto}
-.kick{position:absolute;top:4px;right:4px;font-size:14px;line-height:1;padding:2px 6px;border-radius:4px;border:1px solid var(--dim);background:var(--paper);color:var(--dim);cursor:pointer}
+.char svg{width:105px;height:auto;display:block;margin:0 auto}
+.kick{position:absolute;top:6px;right:6px;font-size:21px;line-height:1;padding:3px 8px;border-radius:4px;border:1px solid var(--dim);background:var(--paper);color:var(--dim);cursor:pointer}
 .kick:hover{color:var(--red);border-color:var(--red)}
-.who{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--green);border-radius:6px;padding:8px 14px;margin:8px 0;font-size:22px}
-.who svg{width:56px;height:auto;flex:0 0 auto}
-.who .end{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.small{font-size:16px;color:var(--dim)}
+.who{display:flex;align-items:center;gap:16px;background:var(--paper);border:1px solid var(--green);border-radius:6px;padding:10px 16px;margin:10px 0;font-size:33px}
+.who svg{width:64px;height:auto;flex:0 0 auto}
+.who .end{margin-left:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.small{font-size:24px;color:var(--dim)}
 .ok{color:var(--green);font-weight:bold}.no{color:var(--red);font-weight:bold}
-.code{font-size:72px;letter-spacing:10px;color:var(--red);line-height:1.1}
-.lobby-top{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.qrbox{background:#fff;border:3px solid var(--green);border-radius:6px;padding:8px;text-align:center;flex:0 0 auto}
-.qrbox svg{display:block;width:148px;height:148px}
-.opts-row{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin:10px 0}
-.opts-row label{display:flex;gap:8px;align-items:center;font-size:18px;cursor:pointer}
-.opts-row input[type=checkbox]{width:20px;height:20px;cursor:pointer}
-.tvhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
-.chipbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
-.chip{display:flex;align-items:center;gap:6px;padding:4px 8px;border:2px solid var(--dim);border-radius:6px;background:var(--paper);opacity:.58;font-size:16px}
+.code{font-size:144px;letter-spacing:14px;color:var(--red);line-height:1.05;font-weight:bold}
+.lobby-top{display:flex;gap:64px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 0}
+.lobby-step{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.lobby-label{font-size:44px;font-weight:bold;color:var(--green);line-height:1.15;margin:0}
+.lobby-wait{font-size:36px;margin:0;text-align:center}
+.qrbox{background:#fff;border:4px solid var(--green);border-radius:6px;padding:10px;text-align:center;flex:0 0 auto}
+.qrbox svg{display:block;width:230px;height:230px}
+.opts-row{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.opts-row label{display:flex;gap:10px;align-items:center;font-size:27px;cursor:pointer}
+.opts-row input[type=checkbox]{width:24px;height:24px;cursor:pointer}
+.tvhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.chipbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.chip{display:flex;align-items:center;gap:8px;padding:6px 10px;border:2px solid var(--dim);border-radius:6px;background:var(--paper);opacity:.58;font-size:24px}
 .chip.locked{opacity:1;border-color:var(--green);background:#dfe8dc}
-.chip svg{width:30px;height:auto;flex:0 0 auto}
+.chip svg{width:28px;height:auto;flex:0 0 auto}
 .chip .ck{color:var(--green);font-weight:bold}
-.chip .xbtn{font-size:13px;padding:1px 5px;border:1px solid var(--dim);background:var(--card);color:var(--dim);border-radius:4px;cursor:pointer;margin-left:2px}
+.chip .xbtn{font-size:20px;padding:2px 7px;border:1px solid var(--dim);background:var(--card);color:var(--dim);border-radius:4px;cursor:pointer;margin-left:2px}
 .chip .xbtn:hover{color:var(--red);border-color:var(--red)}
-.streak{color:var(--red);font-weight:bold;font-size:18px}
+.streak{color:var(--red);font-weight:bold;font-size:27px}
 .qwrap{display:flex;gap:28px;align-items:center}
-.qleft{flex:0 0 48%}
+.qleft{flex:0 0 46%}
 .qleft .pic{max-height:none;width:100%;height:auto}
 .qright{flex:1}
-.tvq{display:flex;flex-direction:column;gap:14px;margin:0}
-.opt{border:3px solid var(--gold);border-radius:6px;padding:14px;font-size:26px;background:var(--card)}
-.opt b{color:var(--red);margin-right:8px}
+.tvq{display:flex;flex-direction:column;gap:16px;margin:0}
+.opt{border:3px solid var(--gold);border-radius:6px;padding:16px;font-size:40px;background:var(--card)}
+.opt b{color:var(--red);margin-right:10px}
 .opt.right{background:var(--green);color:var(--paper)}
 .opt.right b{color:var(--gold)}
 .pic{display:block;margin:0 auto;max-height:42vh;border:2px solid var(--green);border-radius:4px;background:#fff}
-.meter{height:22px;background:#1f4d2b26;margin:14px 0 6px;overflow:hidden}
+.meter{height:24px;background:#1f4d2b26;margin:16px 0 8px;overflow:hidden}
 .meter div{height:100%;background:var(--red);width:100%}
-.phone{font-size:22px}
-.phone button{width:100%;margin:8px 0;font-size:30px}
-.phone .leave-btn{width:auto;margin:0;padding:4px 10px;font-size:15px}
-.big{font-size:30px}
-table{width:100%;border-collapse:collapse;font-size:26px}
-td{padding:8px;border-bottom:1px solid #1f4d2b33}
-td svg{width:50px;height:auto;vertical-align:middle}
-.order-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.pos-num{font-weight:bold;color:var(--red);min-width:26px;text-align:center;font-size:18px}
-.host-warn{background:#f8e2c7;border:2px solid var(--red);border-radius:6px;padding:8px 12px;margin-bottom:10px;color:var(--red);font-size:17px}
-.phone button.opt-btn{font-size:22px;text-align:left;padding:12px 16px}
-.ord-spot{background:var(--paper);border:3px solid var(--green);border-radius:8px;padding:14px;margin-bottom:14px}
-.ord-spot-top{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.ord-spot img{width:130px;height:130px;object-fit:contain;background:#fff;border:2px solid var(--green);border-radius:6px;padding:4px}
-.ord-price{font-size:40px;font-weight:bold;color:var(--green);line-height:1.1}
-.ord-badge{display:inline-block;background:var(--green);color:var(--paper);font-size:15px;font-weight:bold;padding:3px 10px;border-radius:4px;margin-bottom:6px}
-.ord-groups{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
-.ord-group{flex:1;min-width:220px;background:var(--card);border:2px solid var(--dim);border-radius:6px;padding:10px}
+.phone{font-size:26px}
+.phone p{font-size:24px}
+.phone .small{font-size:19px}
+.phone .who{font-size:24px;padding:8px 12px}
+.phone button{width:100%;margin:8px 0;font-size:32px}
+.phone .leave-btn{width:auto;margin:0;padding:4px 10px;font-size:18px}
+.phone .opts-row label{font-size:21px}
+.phone .ord-rev-row{font-size:19px}
+.phone .ord-rev-row .ord-sub{font-size:16px}
+.phone .ord-pos{font-size:17px;min-width:48px}
+.phone .ord-tag{font-size:16px}
+.big{font-size:45px}
+table{width:100%;border-collapse:collapse;font-size:40px}
+td{padding:10px;border-bottom:1px solid #1f4d2b33}
+td svg{width:64px;height:auto;vertical-align:middle}
+.order-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pos-num{font-weight:bold;color:var(--red);min-width:30px;text-align:center;font-size:22px}
+.host-warn{background:#f8e2c7;border:2px solid var(--red);border-radius:6px;padding:8px 12px;margin-bottom:10px;color:var(--red);font-size:20px}
+.phone button.opt-btn{font-size:26px;text-align:left;padding:12px 16px}
+.ord-spot{background:var(--paper);border:3px solid var(--green);border-radius:8px;padding:16px;margin-bottom:16px}
+.ord-spot-top{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.ord-spot img{width:150px;height:150px;object-fit:contain;background:#fff;border:2px solid var(--green);border-radius:6px;padding:4px}
+.ord-price{font-size:60px;font-weight:bold;color:var(--green);line-height:1.1}
+.ord-badge{display:inline-block;background:var(--green);color:var(--paper);font-size:23px;font-weight:bold;padding:4px 12px;border-radius:4px;margin-bottom:6px}
+.ord-groups{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}
+.ord-group{flex:1;min-width:240px;background:var(--card);border:2px solid var(--dim);border-radius:6px;padding:12px}
 .ord-group.alive{border-color:var(--green)}
 .ord-group.out{border-color:var(--red)}
-.ord-group h3{margin:0 0 8px;font-size:17px}
-.ord-rev-list{display:flex;flex-direction:column;gap:6px;margin:10px 0}
-.ord-rev-row{display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--dim);border-radius:6px;padding:6px 8px;font-size:16px}
-.ord-rev-row img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:4px;flex:0 0 auto}
+.ord-group h3{margin:0 0 10px;font-size:26px}
+.ord-rev-list{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.ord-rev-row{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--dim);border-radius:6px;padding:8px 10px;font-size:24px}
+.ord-rev-row img{width:50px;height:50px;object-fit:contain;background:#fff;border-radius:4px;flex:0 0 auto}
 .ord-rev-row .ord-info{flex:1;min-width:0}
-.ord-rev-row .ord-sub{font-size:13px;color:var(--dim);margin-top:2px}
+.ord-rev-row .ord-sub{font-size:20px;color:var(--dim);margin-top:2px}
 .ord-rev-row.ord-alive{border-color:var(--green);background:#e3ece0}
 .ord-rev-row.ord-out{border-color:var(--red);background:#f9e4ce}
 .ord-rev-row.ord-out .ord-sub{color:var(--red);font-weight:bold}
 .ord-rev-row.ord-muted{opacity:.6;border-style:dashed}
-.ord-pos{font-weight:bold;min-width:42px;text-align:center;font-size:15px;flex:0 0 auto}
+.ord-pos{font-weight:bold;min-width:60px;text-align:center;font-size:23px;flex:0 0 auto}
 .ord-alive .ord-pos{color:var(--green)}
 .ord-out .ord-pos{color:var(--red)}
-.ord-tag{font-size:13px;font-weight:bold;white-space:nowrap;flex:0 0 auto}
+.ord-tag{font-size:20px;font-weight:bold;white-space:nowrap;flex:0 0 auto}
 .ord-alive .ord-tag{color:var(--green)}
 .ord-out .ord-tag{color:var(--red)}
 .ord-muted .ord-tag{color:var(--dim)}
-.ord-mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+.ord-mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+h3{font-size:28px}
 @media (max-width:760px){
   #app{padding:12px}
-  h1{font-size:32px}
-  h2{font-size:24px}
-  .code{font-size:48px;letter-spacing:6px}
+  h1{font-size:40px}
+  h2{font-size:30px}
+  h3{font-size:22px}
+  .code{font-size:72px;letter-spacing:8px}
+  .lobby-label{font-size:30px}
+  .lobby-wait{font-size:24px}
+  .qrbox svg{width:168px;height:168px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .qwrap{flex-direction:column;gap:16px}
   .qleft{flex:none;width:100%}
-  .order-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .order-grid{grid-template-columns:1fr}
   .ord-mini-grid{grid-template-columns:1fr}
-  .ord-price{font-size:30px}
+  .ord-price{font-size:42px}
+}
+.ord-tap{display:flex;align-items:center;gap:8px;flex:1;min-width:0;cursor:pointer;text-align:left;background:transparent;border:none;padding:2px 4px;margin:0;color:inherit;font:inherit}
+.phone button.ord-tap{width:auto;margin:0;font-size:inherit;padding:2px 4px}
+.ord-tap:active{opacity:.75}
+.tv-ord-card{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--wood);border-radius:6px;padding:8px 12px;cursor:pointer;transition:transform .08s,border-color .12s}
+.tv-ord-card:hover{border-color:var(--green);transform:translateY(-1px)}
+.item-modal-backdrop{position:fixed;inset:0;background:rgba(47,74,58,.62);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9999}
+.item-modal{position:relative;width:min(420px,100%);background:var(--card);border:5px solid var(--wood);border-radius:8px;padding:22px 20px 20px;text-align:center;color:var(--green);box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.item-modal-close{position:absolute;top:8px;right:8px;width:40px;height:40px;padding:0;margin:0;line-height:1;font-size:28px;font-weight:bold;border:2px solid var(--green);border-radius:6px;background:var(--paper);color:var(--green);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.item-modal-close:hover{background:var(--green);color:var(--paper)}
+.item-modal-img{display:block;width:100%;max-height:240px;object-fit:contain;background:#fff;border:2px solid var(--green);border-radius:6px;padding:8px;margin:8px auto 14px}
+.item-modal-brand{font-size:28px;font-weight:bold;margin:0 0 4px;padding:0 36px}
+.item-modal-name{font-size:21px;color:var(--dim);margin:0 0 12px;line-height:1.3}
+.item-modal-size{font-size:22px;font-weight:bold;color:var(--red);background:var(--paper);border:2px solid var(--wood);border-radius:6px;padding:10px 12px;margin:0}
+.item-modal-cat{font-size:17px;color:var(--dim);margin:10px 0 0}
+@media (min-width:761px){
+  body:has(.tv-stage){overflow:hidden}
+  body:has(.tv-stage) #app{max-width:none;width:100vw;height:100vh;padding:0;display:flex;align-items:center;justify-content:center}
+  .tv-stage{width:min(100vw,177.7778vh);height:min(100vh,56.25vw);padding:1.4vh 2.2vw;display:flex;flex-direction:column;gap:1vh;overflow:hidden}
+  .tv-stage h1{font-size:clamp(30px,6vh,66px);margin:0;padding-bottom:0.6vh;flex:0 0 auto;border-bottom:4px solid var(--wood)}
+  .tv-stage .card{margin:0;padding:1.4vh 1.6vw;border-width:5px}
+  .tv-stage .lobby-join-card{flex:0 0 auto;padding:1.2vh 1.8vw}
+  .tv-stage .lobby-top{padding:0;gap:clamp(28px,5vw,72px);flex-wrap:nowrap}
+  .tv-stage .lobby-step{gap:0.6vh}
+  .tv-stage .lobby-label{font-size:clamp(22px,4vh,44px)}
+  .tv-stage .qrbox{padding:0.8vh}
+  .tv-stage .qrbox svg{width:clamp(108px,20.5vh,225px);height:clamp(108px,20.5vh,225px)}
+  .tv-stage .code{font-size:clamp(64px,13.5vh,144px);letter-spacing:0.08em}
+  .tv-stage .lobby-players-card{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+  .tv-stage .lobby-players-card h2{font-size:clamp(22px,3.8vh,44px);margin:0 0 0.8vh;flex:0 0 auto}
+  .tv-stage .lobby-players-card .grid{flex:1 1 auto;min-height:0;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1vh 1vw}
+  .tv-stage .lobby-players-card .grid.empty{display:flex;align-items:center;justify-content:center}
+  .tv-stage .lobby-players-card .char{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.4vh;min-height:0;overflow:hidden;padding:0.6vh 0.6vw;font-size:clamp(16px,2.5vh,28px)}
+  .tv-stage .lobby-players-card .char svg{flex:1 1 auto;min-height:0;width:auto;height:100%;max-height:100%;max-width:100%;display:block;margin:0 auto}
+  .tv-stage .lobby-players-card .char-name{flex:0 0 auto;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .tv-stage .lobby-players-card .host-tag{font-size:0.75em;color:var(--dim);font-weight:normal}
+  .tv-stage .lobby-players-card .kick{font-size:clamp(14px,2vh,21px);padding:2px 6px}
+  .tv-stage .lobby-wait-card{flex:0 0 auto;padding:0.9vh 1.4vw}
+  .tv-stage .lobby-wait{font-size:clamp(18px,3.2vh,36px)}
+  .tv-stage .lobby-foot{flex:0 0 auto}
+  .tv-stage .btn-sm{font-size:clamp(15px,2.2vh,24px);padding:0.6vh 1.1vw}
+  .tv-stage .summary-card{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+  .tv-stage .summary-card table{flex:1 1 auto;width:100%;border-collapse:collapse;font-size:clamp(18px,3.6vh,40px)}
+  .tv-stage .summary-card td{padding:0.5vh 0.8vw}
+  .tv-stage .summary-card td svg{height:clamp(28px,6vh,62px);width:auto;vertical-align:middle}
 }
 @media (max-width:480px){
   .order-grid{grid-template-columns:1fr}
@@ -281,8 +342,7 @@ const TV = {
   raf: null, revealT: null, nextT: null, ansRef: null, playersRef: null, connRef: null,
   hostRef: null, cmdRef: null, settingsRef: null, hostKey: null,
   runId: 0, gameQs: [], recentCodes: [], orderItems: null, orderRev: 0, orderRevT: null, res: null,
-  preloaded: [], prevAnsCount: 0, lastTickSec: -1, confirmEnd: false,
-  useTypedBonus: false, includeIntl: false, showOptsOnPhone: false
+  preloaded: [], prevAnsCount: 0, lastTickSec: -1, confirmEnd: false
 };
 
 function detachAnsListener() {
@@ -339,9 +399,8 @@ function buildGameQuestions() {
   let roundItems = [];
   let chosenPool = [];
   if (Array.isArray(POOL) && POOL.length >= 10) {
-    const validAll = POOL.filter(p => p && p.brand && p.file);
-    const eligible = TV.includeIntl ? validAll : validAll.filter(p => !p.lang || p.lang === 'en');
-    const source = eligible.length >= 10 ? eligible : validAll;
+    const validAll = POOL.filter(p => p && p.brand && p.file && (!p.lang || p.lang === 'en'));
+    const source = validAll;
     let avail = source.filter(p => !TV.recentCodes.includes(p.code));
     if (avail.length < 10) {
       TV.recentCodes = [];
@@ -350,18 +409,7 @@ function buildGameQuestions() {
     chosenPool = shuffle(avail).slice(0, 10);
     TV.recentCodes = TV.recentCodes.concat(chosenPool.map(p => p.code));
     roundItems = chosenPool.map((p, idx) => {
-      const isTyped = TV.useTypedBonus && (idx === 4 || idx === 9);
       const prodName = cleanProductName(p.brand, p.name) || p.name || '';
-      if (isTyped) {
-        return {
-          id: idx + 1,
-          round: idx < 5 ? 1 : 2,
-          type: 'text',
-          img: p.file,
-          correct: p.brand,
-          product: prodName
-        };
-      }
       const options = shuffle([p.brand, ...pickDistractors(p, validAll)]);
       return {
         id: idx + 1,
@@ -376,18 +424,7 @@ function buildGameQuestions() {
     });
   } else {
     roundItems = (QS && QS.items || []).filter(q => q.type == 'mc').map((q, idx) => {
-      const isTyped = TV.useTypedBonus && (idx === 4 || idx === 9);
       const prodName = cleanProductName(q.correct, q.product) || q.product || '';
-      if (isTyped) {
-        return {
-          id: idx + 1,
-          round: idx < 5 ? 1 : 2,
-          type: 'text',
-          img: q.img,
-          correct: q.correct,
-          product: prodName
-        };
-      }
       const options = shuffle(q.options);
       return Object.assign({}, q, {
         id: idx + 1,
@@ -410,13 +447,18 @@ function buildGameQuestions() {
         code: p.code,
         brand: p.brand,
         name: cleanProductName(p.brand, p.name) || p.name || '',
+        size: p.size || '',
+        category: p.category || '',
         img: p.file,
         price: p.price
       }))
     });
   } else if (orderBase) {
     items.push(Object.assign({}, orderBase, {
-      items: orderBase.items.map(x => Object.assign({}, x, { name: cleanProductName(x.brand, x.name) || x.name }))
+      items: orderBase.items.map(x => Object.assign({}, x, {
+        name: cleanProductName(x.brand, x.name) || x.name,
+        size: x.size || ''
+      }))
     }));
   }
   return items;
@@ -479,6 +521,7 @@ async function hostStart() {
   detachConnListener();
   detachRoomMetaListeners();
   clearTvTimers();
+  show(`<h1>Checkout Challenge</h1><div class="card"><p>Starting room…</p></div>`);
   const code = await pickUnusedCode();
   TV.code = code;
   TV.phase = 'lobby';
@@ -494,11 +537,6 @@ async function hostStart() {
     runId: 0,
     hostOnline: true,
     ready: !!QS,
-    settings: {
-      useTypedBonus: TV.useTypedBonus,
-      showOptsOnPhone: TV.showOptsOnPhone,
-      includeIntl: TV.includeIntl
-    },
     createdAt: TS
   });
   TV.connRef = db.ref('.info/connected');
@@ -521,14 +559,6 @@ async function hostStart() {
   TV.hostRef = roomRef.child('hostKey');
   TV.hostRef.on('value', s => {
     TV.hostKey = s.val() || null;
-    if (TV.phase == 'lobby') tvRender();
-  });
-  TV.settingsRef = roomRef.child('settings');
-  TV.settingsRef.on('value', s => {
-    const cfg = s.val() || {};
-    TV.useTypedBonus = !!cfg.useTypedBonus;
-    TV.showOptsOnPhone = !!cfg.showOptsOnPhone;
-    TV.includeIntl = !!cfg.includeIntl;
     if (TV.phase == 'lobby') tvRender();
   });
   TV.cmdRef = roomRef.child('cmd');
@@ -568,7 +598,6 @@ function tvRender() {
   if (TV.phase == 'lobby') {
     const link = joinUrl() + '?code=' + TV.code;
     const qr = qrSvg(link);
-    const endLabel = TV.confirmEnd ? 'Confirm delete room?' : 'End & delete room';
     const hostPlayer = TV.hostKey && TV.players[TV.hostKey];
     const waitMsg = !n
       ? 'Waiting for players to join… (first player becomes host)'
@@ -577,21 +606,23 @@ function tvRender() {
         : hostPlayer
           ? `Waiting for 👑 ${esc(hostPlayer.name)} to start from their phone…`
           : 'Waiting for the host to start from their phone…';
-    show(`<h1>Checkout Challenge</h1>
-    <div class="card"><div class="lobby-top">
-      <div style="flex:1;min-width:260px">
-        <p>Phones: scan the QR code, or open <b>${esc(joinUrl())}</b> and enter:</p>
+    const playerCards = Object.values(TV.players).map(p => `<div class="char"><button class="kick" title="Remove ${esc(p.name)}" data-act="tv-kick" data-k="${esc(p.key)}">×</button>${sprite(p.key)}<div class="char-name">${p.key === TV.hostKey ? '👑 ' : ''}${esc(p.name)}${p.key === TV.hostKey ? ' <span class="host-tag">(Host)</span>' : ''}</div></div>`).join('');
+    show(`<div class="tv-stage">
+    <h1>Checkout Challenge</h1>
+    <div class="card lobby-join-card"><div class="lobby-top">
+      ${qr ? `<div class="lobby-step"><p class="lobby-label">Scan QR Code</p><div class="qrbox">${qr}</div></div>` : ''}
+      <div class="lobby-step">
+        <p class="lobby-label">Room Code</p>
         <div class="code">${esc(TV.code)}</div>
       </div>
-      ${qr ? `<div class="qrbox">${qr}<div class="small" style="margin-top:4px">Scan to join</div></div>` : ''}
     </div></div>
-    <div class="card"><h2>Who's in (${n}/8)</h2>
-      <div class="grid">${Object.values(TV.players).map(p => `<div class="char"><button class="kick" title="Remove ${esc(p.name)}" data-act="tv-kick" data-k="${esc(p.key)}">×</button>${sprite(p.key)}<div>${p.key === TV.hostKey ? '👑 ' : ''}${esc(p.name)}${p.key === TV.hostKey ? '<div class="small">Host</div>' : ''}</div></div>`).join('') || '<p class="small">Waiting for players…</p>'}</div></div>
-    <div class="card" style="padding:12px 18px"><p style="margin:0;text-align:center">${waitMsg}</p></div>
-    <div class="row">
+    <div class="card lobby-players-card"><h2>Who's in (${n}/8)</h2>
+      <div class="grid${n ? '' : ' empty'}">${playerCards || '<p class="small">Waiting for players…</p>'}</div></div>
+    <div class="card lobby-wait-card"><p class="lobby-wait">${waitMsg}</p></div>
+    <div class="row lobby-foot">
       ${hostControlsHtml(false)}
-      <button class="btn-sm" data-act="tv-end" style="margin-left:auto;color:var(--red);border-color:var(--red)">${endLabel}</button>
-    </div>`);
+      <button class="btn-sm" data-act="tv-end" style="margin-left:auto;color:var(--red);border-color:var(--red)">Refresh Room Code</button>
+    </div></div>`);
   } else if (TV.phase == 'q' || TV.phase == 'bonus') {
     const q = qs[TV.step];
     const answered = Object.keys(TV.answers).length;
@@ -612,10 +643,11 @@ function tvRender() {
   } else if (TV.phase == 'order') {
     const q = qs[TV.step];
     const answered = Object.keys(TV.answers).length;
-    const cards = (TV.orderItems || q.items).map(x => `<div style="display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--wood);border-radius:6px;padding:6px 10px"><img src="${esc(x.img)}" alt="" style="width:64px;height:64px;object-fit:contain;background:#fff"><span style="font-size:20px">${esc(itemLabel(x.brand, x.name))}</span></div>`).join('');
+    const cards = (TV.orderItems || q.items).map(x => `<div class="tv-ord-card" data-act="tv-ord-info" data-code="${esc(x.code)}" title="Click for size details"><img src="${esc(x.img)}" alt="" style="width:74px;height:74px;object-fit:contain;background:#fff"><span style="font-size:30px">${esc(itemLabel(x.brand, x.name))}</span></div>`).join('');
     show(`<div class="tvhead"><div class="small">Bonus round</div>${hostControlsHtml(true)}</div>
     <div class="card"><h2>${esc(q.title)}</h2>
-      <p class="small" style="text-align:center;margin-top:0">${ORDER_PER_ITEM} pts for each right item in a row starting from cheapest — stops at your first mistake.</p>
+      <p style="font-size:33px;text-align:center;margin-top:0">${ORDER_PER_ITEM} pts for each right item in a row starting from cheapest — stops at your first mistake.</p>
+      <p class="small" style="text-align:center;margin-top:-4px">Tap any item on your phone or here for size &amp; packaging details.</p>
       <p class="big" style="text-align:center"><b id="tvCd">${ORDER_SECS} s</b> left · <span id="ansCount">${answered} of ${n} locked in</span></p>
       <div class="meter"><div id="bar"></div></div>
       <div class="order-grid">${cards}</div>
@@ -733,15 +765,15 @@ function tvRender() {
   } else if (TV.phase == 'summary') {
     musicStop();
     const ranked = rankPlayers(TV.players);
-    const endLabel = TV.confirmEnd ? 'Confirm delete room?' : 'End & delete room';
-    show(`<h1>Final Scores</h1><div class="card"><table>
+    show(`<div class="tv-stage">
+      <h1>Final Scores</h1><div class="card summary-card"><table>
       ${ranked.map(p => `<tr><td style="width:60px">${p.rank}</td><td>${sprite(p.key)}</td><td>${esc(p.name)}</td><td style="text-align:right"><b>${p.score || 0}</b></td></tr>`).join('')}
       </table></div>
-      <div class="row">
-        <button class="pri" data-act="tv-again">Back to lobby</button>
+      <div class="row lobby-foot">
+        <button class="btn-sm pri" data-act="tv-again">Back to lobby</button>
         ${hostControlsHtml(false)}
-        <button class="btn-sm" data-act="tv-end" style="margin-left:auto;color:var(--red);border-color:var(--red)">${endLabel}</button>
-      </div>`);
+        <button class="btn-sm" data-act="tv-end" style="margin-left:auto;color:var(--red);border-color:var(--red)">Refresh Room Code</button>
+      </div></div>`);
   }
 }
 
@@ -915,11 +947,6 @@ function tvBackToLobby() {
 }
 
 function tvEndRoom() {
-  if (!TV.confirmEnd) {
-    TV.confirmEnd = true;
-    tvRender();
-    return;
-  }
   const code = TV.code;
   detachAnsListener();
   detachPlayersListener();
@@ -939,7 +966,7 @@ function tvEndRoom() {
   TV.orderRev = 0;
   TV.confirmEnd = false;
   if (code) db.ref(ROOT + code).remove();
-  landing();
+  hostStart();
 }
 
 async function tvKick(k) {
@@ -985,7 +1012,7 @@ function tvQuestion(i) {
   TV.phase = q.type == 'order' ? 'order' : q.type == 'text' ? 'bonus' : 'q';
   TV.orderItems = q.type == 'order' ? shuffle(q.items) : null;
   const ref = db.ref(ROOT + TV.code);
-  const currentOpts = (TV.showOptsOnPhone && q.type == 'mc') ? q.options : null;
+  const currentOpts = q.type == 'mc' ? q.options : null;
   ref.update({phase: TV.phase, step: i, orderItems: TV.orderItems, orderRev: null, currentOpts, runId});
   ref.child('qs/' + i).set({start: TS});
   const ansRef = ref.child('ans/' + i);
@@ -1017,6 +1044,7 @@ async function reveal() {
   const q = activeQs()[i];
   detachAnsListener();
   TV.phase = 'reveal';
+  closeItemModal();
   clearTvTimers();
   const root = (await db.ref(ROOT + TV.code).once('value')).val() || {};
   if (TV.runId !== runId || TV.step !== i) return;
@@ -1248,7 +1276,7 @@ function phoneRender() {
     return;
   }
   PH.wasIn = true;
-  if (st.phase != 'order') { PH.orderStep = null; }
+  if (st.phase != 'order') { PH.orderStep = null; closeItemModal(); }
   const p = players[me];
   const isHost = st.hostKey === me;
   const hostName = (st.hostKey && players[st.hostKey]) ? players[st.hostKey].name : 'the host';
@@ -1256,15 +1284,9 @@ function phoneRender() {
   const head = `${hostWarn}<div class="who">${sprite(me)}<span>${isHost ? '👑 ' : ''}${esc(p.name)}</span><span class="end"><b>${p.score || 0} pts</b><button class="leave-btn" data-act="ph-leave">Leave</button></span></div>`;
   if (st.phase == 'lobby') {
     if (isHost) {
-      const cfg = st.settings || {};
       const canStart = !!st.ready && Object.keys(players).length >= 1;
       show(`<div class="card phone">${head}
         <p class="ok">👑 You're the host!</p>
-        <div class="opts-row" style="flex-direction:column;align-items:flex-start;gap:10px;margin:12px 0">
-          <label><input type="checkbox" id="optTyped" ${cfg.useTypedBonus ? 'checked' : ''}> Typed bonus rounds (Q5 &amp; Q10)</label>
-          <label><input type="checkbox" id="optPhoneOpts" ${cfg.showOptsOnPhone ? 'checked' : ''}> Show brand names on phones</label>
-          <label><input type="checkbox" id="optIntl" ${cfg.includeIntl ? 'checked' : ''}> Include non-English labels</label>
-        </div>
         <button class="pri" data-act="ph-start" ${canStart ? '' : 'disabled'}>${canStart ? 'Start game' : 'Loading TV…'}</button>
         <p class="small">Wait for everyone to join, then tap Start.</p></div>`);
     } else {
@@ -1313,10 +1335,10 @@ function phoneRender() {
     if (w == 'closed') { show(`<div class="card phone">${head}<h2 class="no">Time's up. No answer.</h2></div>`); return; }
     const prevList = $('ordList');
     const prevScroll = prevList ? prevList.scrollTop : 0;
-    const rows = PH.order.map((code, k) => { const x = PH.items[code]; return `<div class="ord" data-code="${esc(code)}" style="display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--wood);border-radius:6px;padding:6px;margin:6px 0"><span class="pos-num">${k + 1}</span><span class="handle" style="touch-action:none;cursor:grab;font-size:28px;padding:0 4px;user-select:none">⋮⋮</span><img src="${esc(x.img)}" alt="" style="width:50px;height:50px;object-fit:contain;background:#fff"><span style="flex:1;font-size:17px">${esc(itemLabel(x.brand, x.name))}</span><button data-act="ord-up" data-k="${k}" style="padding:4px 10px;font-size:18px;width:auto;margin:0">▲</button><button data-act="ord-down" data-k="${k}" style="padding:4px 10px;font-size:18px;width:auto;margin:0">▼</button></div>`; }).join('');
+    const rows = PH.order.map((code, k) => { const x = PH.items[code]; return `<div class="ord" data-code="${esc(code)}" style="display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--wood);border-radius:6px;padding:6px;margin:6px 0"><span class="pos-num">${k + 1}</span><span class="handle" style="touch-action:none;cursor:grab;font-size:28px;padding:0 4px;user-select:none">⋮⋮</span><button type="button" class="ord-tap" data-act="ord-info" data-code="${esc(code)}" aria-label="View details for ${esc(itemLabel(x.brand, x.name))}"><img src="${esc(x.img)}" alt="" style="width:50px;height:50px;object-fit:contain;background:#fff;flex:0 0 auto"><span style="flex:1;font-size:17px">${esc(itemLabel(x.brand, x.name))}</span></button><button data-act="ord-up" data-k="${k}" style="padding:4px 10px;font-size:18px;width:auto;margin:0">▲</button><button data-act="ord-down" data-k="${k}" style="padding:4px 10px;font-size:18px;width:auto;margin:0">▼</button></div>`; }).join('');
     show(`<div class="card phone">${head}<h2>Cheapest (#1) to priciest (#${PH.order.length})</h2>
       <p class="small">${ORDER_PER_ITEM} pts each in a row from #1 — stops at your first mistake.</p>
-      <p class="small"><span id="cd"></span> Drag ⋮⋮ or use the arrows. Lock in before time runs out.</p>
+      <p class="small"><span id="cd"></span> Drag ⋮⋮ or use arrows. Tap an item for size details.</p>
       <div id="ordList" style="max-height:55vh;overflow-y:auto;overscroll-behavior:contain">${rows}</div>
       <button class="pri" data-act="ord-lock">Lock in order</button></div>`);
     if ($('ordList')) $('ordList').scrollTop = prevScroll;
@@ -1494,6 +1516,16 @@ document.addEventListener('click', e => {
     [PH.order[k], PH.order[j]] = [PH.order[j], PH.order[k]];
     phoneRender();
   }
+  else if (a == 'ord-info') {
+    const x = PH.items && PH.items[el.dataset.code];
+    if (x) openItemModal(x);
+  }
+  else if (a == 'tv-ord-info') {
+    const list = TV.orderItems || ((activeQs()[TV.step] || {}).items) || [];
+    const x = list.find(it => it.code === el.dataset.code);
+    if (x) openItemModal(x);
+  }
+  else if (a == 'modal-close') closeItemModal();
   else if (a == 'ord-lock') { if (PH.order && PH.order.length) phoneSend(PH.order.slice()); }
   else if (a == 'ph-text') {
     const v = ($('textIn') || {}).value || '';
@@ -1501,16 +1533,51 @@ document.addEventListener('click', e => {
   }
 });
 
-document.addEventListener('change', e => {
-  const id = e.target.id;
-  if (id !== 'optTyped' && id !== 'optPhoneOpts' && id !== 'optIntl') return;
-  const field = id === 'optTyped' ? 'useTypedBonus' : id === 'optPhoneOpts' ? 'showOptsOnPhone' : 'includeIntl';
-  if (PH.code && PH.me && PH.state.hostKey === PH.me) {
-    db.ref(ROOT + PH.code + '/settings/' + field).set(!!e.target.checked);
-  }
-});
+const CAT_LABELS = {
+  beverages: 'Beverages',
+  cereal_bars: 'Cereal & bars',
+  dairy: 'Dairy & creamers',
+  frozen_dessert: 'Frozen desserts',
+  frozen_meals: 'Frozen meals',
+  pantry: 'Pantry',
+  sauces_spices: 'Sauces & spices',
+  snacks: 'Snacks',
+  sweets_baking: 'Sweets & baking'
+};
+function closeItemModal() {
+  const m = $('itemModal');
+  if (m) m.remove();
+}
+function openItemModal(x) {
+  closeItemModal();
+  const wrap = document.createElement('div');
+  wrap.id = 'itemModal';
+  wrap.className = 'item-modal-backdrop';
+  wrap.setAttribute('role', 'dialog');
+  wrap.setAttribute('aria-modal', 'true');
+  wrap.setAttribute('aria-label', itemLabel(x.brand, x.name));
+  const sizeTxt = x.size || 'Standard package';
+  const catTxt = x.category ? (CAT_LABELS[x.category] || x.category.replace(/_/g, ' ')) : '';
+  wrap.innerHTML = `<div class="item-modal">
+    <button type="button" class="item-modal-close" data-act="modal-close" aria-label="Close">×</button>
+    <img class="item-modal-img" src="${esc(x.img)}" alt="${esc(itemLabel(x.brand, x.name))}">
+    <p class="item-modal-brand">${esc(x.brand || '')}</p>
+    ${x.name ? `<p class="item-modal-name">${esc(x.name)}</p>` : ''}
+    <p class="item-modal-size">${esc(sizeTxt)}</p>
+    ${catTxt ? `<p class="item-modal-cat">${esc(catTxt)}</p>` : ''}
+  </div>`;
+  wrap.addEventListener('click', ev => {
+    if (ev.target === wrap) closeItemModal();
+  });
+  document.body.appendChild(wrap);
+}
 
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('itemModal')) {
+    e.preventDefault();
+    closeItemModal();
+    return;
+  }
   if (e.key === 'Enter') {
     if (e.target.id === 'codeIn') {
       phoneJoin(e.target.value);
@@ -1553,7 +1620,7 @@ const _urlCode = new URLSearchParams(location.search).get('code');
 if (_urlCode && _urlCode.trim().length >= 4) {
   phoneJoin(_urlCode);
 } else {
-  landing();
+  hostStart();
 }
 </script>
 </body>

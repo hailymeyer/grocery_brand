@@ -27,11 +27,6 @@
         "hostKey": {
           ".validate": "newData.isString() && newData.val().matches(/^(dawn|ryan|tyler|evan|heidi|haily|ella|aubry)$/)"
         },
-        "settings": {
-          "useTypedBonus": { ".validate": "newData.isBoolean()" },
-          "showOptsOnPhone": { ".validate": "newData.isBoolean()" },
-          "includeIntl": { ".validate": "newData.isBoolean()" }
-        },
         "cmd": {
           "action": {
             ".validate": "newData.isString() && newData.val().matches(/^(start|again)$/)"

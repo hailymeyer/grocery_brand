@@ -7,8 +7,9 @@
     "file": "img/0050000324804.jpg",
     "brand_raw": "Starbucks",
     "category": "beverages",
-    "price": 8.99,
-    "lang": "en"
+    "price": 10.79,
+    "lang": "en",
+    "size": "7.12 oz (202 g) tin"
   },
   {
     "code": "0096619189045",
@@ -18,8 +19,9 @@
     "file": "img/0096619189045.jpg",
     "brand_raw": "Kirkland",
     "category": "dairy",
-    "price": 1.89,
-    "lang": "en"
+    "price": 1.09,
+    "lang": "en",
+    "size": "12 fl oz (354 mL) can"
   },
   {
     "code": "0018787505199",
@@ -29,8 +31,9 @@
     "file": "img/0018787505199.jpg",
     "brand_raw": "Dr. Bronner’s",
     "category": "sweets_baking",
-    "price": 4.49,
-    "lang": "en"
+    "price": 5.49,
+    "lang": "en",
+    "size": "2.93 oz (83 g) bar"
   },
   {
     "code": "0860003055021",
@@ -40,8 +43,9 @@
     "file": "img/0860003055021.jpg",
     "brand_raw": "Daring",
     "category": "frozen_meals",
-    "price": 6.49,
-    "lang": "en"
+    "price": 5.98,
+    "lang": "en",
+    "size": "8 oz (227 g) bag"
   },
   {
     "code": "0850060027017",
@@ -51,8 +55,9 @@
     "file": "img/0850060027017.jpg",
     "brand_raw": "Barney Butter",
     "category": "snacks",
-    "price": 8.99,
-    "lang": "en"
+    "price": 9.99,
+    "lang": "en",
+    "size": "16 oz (1 lb) jar"
   },
   {
     "code": "0606541803010",
@@ -62,8 +67,9 @@
     "file": "img/0606541803010.jpg",
     "brand_raw": "Milton's",
     "category": "snacks",
-    "price": 4.79,
-    "lang": "en"
+    "price": 3.69,
+    "lang": "en",
+    "size": "4.5 oz (128 g) bag"
   },
   {
     "code": "0043000009505",
@@ -73,8 +79,9 @@
     "file": "img/0043000009505.jpg",
     "brand_raw": "Cool Whip",
     "category": "frozen_dessert",
-    "price": 2.24,
-    "lang": "en"
+    "price": 2.22,
+    "lang": "en",
+    "size": "8 oz (226 g) tub"
   },
   {
     "code": "0043000034187",
@@ -86,7 +93,8 @@
     "name_raw": "Stove top stuffing mix turkey twin",
     "category": "pantry",
     "price": 4.99,
-    "lang": "en"
+    "lang": "en",
+    "size": "12 oz (2 boxes × 6 oz) twin pack"
   },
   {
     "code": "0074956284005",
@@ -96,8 +104,9 @@
     "file": "img/0074956284005.jpg",
     "brand_raw": "Hebrew National",
     "category": "frozen_meals",
-    "price": 6.29,
-    "lang": "en"
+    "price": 6.58,
+    "lang": "en",
+    "size": "12 oz (6 franks) pack"
   },
   {
     "code": "0079893406381",
@@ -108,85 +117,81 @@
     "brand_raw": "O Organics",
     "name_raw": "Roteni",
     "category": "pantry",
-    "price": 2.49,
-    "lang": "en"
-  },
-  {
-    "code": "0894455000209",
-    "brand": "Justin's",
-    "name": "Maple Almond Butter",
-    "image_url": "https://images.openfoodfacts.org/images/products/089/445/500/0209/front_en.18.400.jpg",
-    "file": "img/0894455000209.jpg",
-    "brand_raw": "Justin's",
-    "category": "snacks",
-    "price": 11.49,
-    "lang": "en"
+    "price": 2.99,
+    "lang": "en",
+    "size": "16 oz (1 lb) box"
   },
   {
     "code": "0848860049858",
     "brand": "GoGo squeeZ",
-    "name": "Organic Apple Strawberry",
+    "name": "Organic Apple Strawberry (4-Pack)",
     "image_url": "https://images.openfoodfacts.org/images/products/084/886/004/9858/front_en.23.400.jpg",
     "file": "img/0848860049858.jpg",
     "brand_raw": "GoGo squeeZ",
     "category": "snacks",
     "price": 3.99,
-    "lang": "en"
+    "lang": "en",
+    "size": "4-pack (4 × 3.2 oz pouches, 12.8 oz total)"
   },
   {
     "code": "0747599308949",
     "brand": "Ghirardelli",
-    "name": "Intense Dark Chocolate, 86% Cacao, Midnight Reverie",
+    "name": "Intense Dark 86% Midnight Reverie Squares (4.12 oz)",
     "image_url": "https://images.openfoodfacts.org/images/products/074/759/930/8949/front_en.10.400.jpg",
     "file": "img/0747599308949.jpg",
     "brand_raw": "Ghirardelli",
     "category": "sweets_baking",
-    "price": 3.99,
-    "lang": "en"
+    "price": 5.49,
+    "lang": "en",
+    "size": "4.12 oz (117.1 g) squares bag"
   },
   {
     "code": "0044000072902",
     "brand": "Chicken in a Biskit",
-    "name": "Ranch Baked Snack Crackers",
+    "name": "Ranch Baked Snack Crackers Family Size (12 oz)",
     "image_url": "https://images.openfoodfacts.org/images/products/004/400/007/2902/front_en.16.400.jpg",
     "file": "img/0044000072902.jpg",
     "brand_raw": "Chicken in a Biskit",
     "category": "snacks",
-    "price": 4.29,
-    "lang": "en"
+    "price": 5.46,
+    "lang": "en",
+    "size": "12 oz Family Size box"
   },
   {
     "code": "0070470222196",
     "brand": "Ratio",
-    "name": "Protein Vanilla Yogurt",
+    "name": "Protein Vanilla Yogurt (4-Pack)",
     "image_url": "https://images.openfoodfacts.org/images/products/007/047/022/2196/front_en.25.400.jpg",
     "file": "img/0070470222196.jpg",
     "brand_raw": "Ratio",
     "category": "dairy",
-    "price": 2.19,
-    "lang": "en"
+    "price": 6.19,
+    "lang": "en",
+    "size": "4-pack (4 × 5.3 oz cups, 21.2 oz / 1 lb 5.2 oz)"
   },
   {
     "code": "0072830081368",
     "brand": "Tillamook",
-    "name": "Campfire Peanut Butter Cup Ice Cream",
+    "name": "Salty Caramel Pretzel Ice Cream",
     "image_url": "https://images.openfoodfacts.org/images/products/007/283/008/1368/front_en.92.400.jpg",
     "file": "img/0072830081368.jpg",
     "brand_raw": "Tillamook",
     "category": "frozen_dessert",
     "price": 5.99,
-    "lang": "en"
+    "lang": "en",
+    "size": "48 fl oz (1.5 qt) tub"
   },
   {
     "code": "00960083",
     "brand": "Trader Joe's",
-    "name": "Organic Strawberries",
+    "name": "Organic Frozen Strawberries (12 oz)",
     "image_url": "https://images.openfoodfacts.org/images/products/000/000/096/0083/front_en.3.400.jpg",
     "file": "img/00960083.jpg",
     "brand_raw": "Trader Joe's",
     "category": "pantry",
-    "price": 4.49,
-    "lang": "en"
+    "price": 2.99,
+    "lang": "en",
+    "size": "12 oz (340 g) frozen bag"
   },
   {
     "code": "0016000466791",
@@ -196,8 +201,9 @@
     "file": "img/0016000466791.jpg",
     "brand_raw": "Nature Valley",
     "category": "cereal_bars",
-    "price": 4.29,
-    "lang": "en"
+    "price": 3.99,
+    "lang": "en",
+    "size": "5 pouches (6.75 oz total) box"
   },
   {
     "code": "0024100788873",
@@ -207,41 +213,33 @@
     "file": "img/0024100788873.jpg",
     "brand_raw": "Cheez-It",
     "category": "snacks",
-    "price": 4.49,
-    "lang": "en"
+    "price": 3.99,
+    "lang": "en",
+    "size": "12.4 oz (351 g) box"
   },
   {
     "code": "0021130187225",
     "brand": "Signature Select",
-    "name": "Kona Blend Ground Coffee Medium Roast",
+    "name": "Kona Blend Ground Coffee Medium Roast (18 oz)",
     "image_url": "https://images.openfoodfacts.org/images/products/002/113/018/7225/front_en.3.400.jpg",
     "file": "img/0021130187225.jpg",
     "brand_raw": "Signature Select",
     "category": "beverages",
-    "price": 9.99,
-    "lang": "en"
+    "price": 11.99,
+    "lang": "en",
+    "size": "18 oz (1 lb 2 oz) bag"
   },
   {
     "code": "0842096160615",
     "brand": "Aloha",
-    "name": "Blueberry Organic Protein Bars",
+    "name": "Blueberry Organic Protein Bars (12-Pack)",
     "image_url": "https://images.openfoodfacts.org/images/products/084/209/616/0615/front_en.3.400.jpg",
     "file": "img/0842096160615.jpg",
     "brand_raw": "Aloha",
     "category": "cereal_bars",
-    "price": 11.99,
-    "lang": "en"
-  },
-  {
-    "code": "0030223063148",
-    "brand": "Taylor Farms",
-    "name": "Asian Crunch Chopped Kit",
-    "image_url": "https://images.openfoodfacts.org/images/products/003/022/306/3148/front_en.16.400.jpg",
-    "file": "img/0030223063148.jpg",
-    "brand_raw": "Taylor Farms",
-    "category": "pantry",
-    "price": 4.29,
-    "lang": "en"
+    "price": 34.99,
+    "lang": "en",
+    "size": "12 bars (1.98 oz each, 1.48 lbs total) box"
   },
   {
     "code": "0816925020661",
@@ -251,8 +249,9 @@
     "file": "img/0816925020661.jpg",
     "brand_raw": "Skinny Pop",
     "category": "snacks",
-    "price": 4.29,
-    "lang": "en"
+    "price": 3.59,
+    "lang": "en",
+    "size": "4.4 oz (125 g) bag"
   },
   {
     "code": "0074570305445",
@@ -263,8 +262,9 @@
     "brand_raw": "Häagen-Dazs",
     "name_raw": "salted brown butter cookie ice cream",
     "category": "frozen_dessert",
-    "price": 5.49,
-    "lang": "en"
+    "price": 4.64,
+    "lang": "en",
+    "size": "14 fl oz (414 mL) pint"
   },
   {
     "code": "0021130320561",
@@ -274,19 +274,9 @@
     "file": "img/0021130320561.jpg",
     "brand_raw": "Safeway Kitchens",
     "category": "pantry",
-    "price": 1.49,
-    "lang": "en"
-  },
-  {
-    "code": "0014113701600",
-    "brand": "Wonderful",
-    "name": "Jalapeño Lime Pistachios No Shells",
-    "image_url": "https://images.openfoodfacts.org/images/products/001/411/370/1600/front_es.7.400.jpg",
-    "file": "img/0014113701600.jpg",
-    "brand_raw": "Wonderful",
-    "category": "snacks",
-    "price": 6.99,
-    "lang": "es"
+    "price": 1.5,
+    "lang": "en",
+    "size": "14.5 oz (411 g) can"
   },
   {
     "code": "0039978013736",
@@ -296,8 +286,9 @@
     "file": "img/0039978013736.jpg",
     "brand_raw": "Bob's Red Mill",
     "category": "cereal_bars",
-    "price": 5.99,
-    "lang": "en"
+    "price": 5.36,
+    "lang": "en",
+    "size": "24 oz (1 lb 8 oz) bag"
   },
   {
     "code": "0602652670657",
@@ -309,42 +300,34 @@
     "name_raw": "Healthy grains energy mixed berry",
     "category": "cereal_bars",
     "price": 5.29,
-    "lang": "en"
-  },
-  {
-    "code": "0028000268930",
-    "brand": "Nescafé",
-    "name": "Instant Coffee",
-    "image_url": "https://images.openfoodfacts.org/images/products/002/800/026/8930/front_fr.3.400.jpg",
-    "file": "img/0028000268930.jpg",
-    "brand_raw": "Nescafé",
-    "category": "beverages",
-    "price": 7.49,
-    "lang": "fr"
+    "lang": "en",
+    "size": "5 bars (7.1 oz total) box"
   },
   {
     "code": "0687456215587",
     "brand": "MadeGood",
-    "name": "Organic Chewy Granola Bars Chocolate Chip",
+    "name": "Organic Chewy Granola Bars Chocolate Chip (24-Pack)",
     "image_url": "https://images.openfoodfacts.org/images/products/068/745/621/5587/front_en.97.400.jpg",
     "file": "img/0687456215587.jpg",
     "brand_raw": "MadeGood",
     "name_raw": "Organic Chewy Granola Bars chocolate chip",
     "category": "cereal_bars",
-    "price": 4.99,
-    "lang": "en"
+    "price": 13.49,
+    "lang": "en",
+    "size": "24 bars (0.85 oz each, 20.4 oz total) box"
   },
   {
     "code": "0009800120499",
     "brand": "Ferrero Rocher",
-    "name": "Fine Hazelnut Chocolates",
+    "name": "Fine Hazelnut Chocolates (48-Count)",
     "image_url": "https://images.openfoodfacts.org/images/products/000/980/012/0499/front_en.7.400.jpg",
     "file": "img/0009800120499.jpg",
     "brand_raw": "Ferrero Rocher",
     "name_raw": "Fine Hazel Nut Chocolates",
     "category": "sweets_baking",
-    "price": 6.49,
-    "lang": "en"
+    "price": 17.99,
+    "lang": "en",
+    "size": "48 count (21.2 oz / 1 lb 5.2 oz) box"
   },
   {
     "code": "0744473476213",
@@ -355,7 +338,8 @@
     "brand_raw": "So Delicious",
     "category": "frozen_dessert",
     "price": 5.99,
-    "lang": "en"
+    "lang": "en",
+    "size": "1 pint (16 fl oz / 473 mL)"
   },
   {
     "code": "0013409351505",
@@ -365,8 +349,9 @@
     "file": "img/0013409351505.jpg",
     "brand_raw": "Sweet Baby Ray's",
     "category": "sauces_spices",
-    "price": 3.49,
-    "lang": "en"
+    "price": 2.59,
+    "lang": "en",
+    "size": "18 oz (1 lb 2 oz) bottle"
   },
   {
     "code": "0075856011135",
@@ -376,8 +361,9 @@
     "file": "img/0075856011135.jpg",
     "brand_raw": "Unilever",
     "category": "frozen_dessert",
-    "price": 5.29,
-    "lang": "en"
+    "price": 4.29,
+    "lang": "en",
+    "size": "6-pack box"
   },
   {
     "code": "0193908005113",
@@ -387,8 +373,9 @@
     "file": "img/0193908005113.jpg",
     "brand_raw": "RXBAR",
     "category": "cereal_bars",
-    "price": 2.49,
-    "lang": "en"
+    "price": 1.99,
+    "lang": "en",
+    "size": "1 bar (1.9 oz / 55 g)"
   },
   {
     "code": "0190569522218",
@@ -398,19 +385,9 @@
     "file": "img/0190569522218.jpg",
     "brand_raw": "Green Giant",
     "category": "frozen_meals",
-    "price": 2.79,
-    "lang": "en"
-  },
-  {
-    "code": "0013000001243",
-    "brand": "Heinz",
-    "name": "Tomato Ketchup",
-    "image_url": "https://images.openfoodfacts.org/images/products/001/300/000/1243/front_es.20.400.jpg",
-    "file": "img/0013000001243.jpg",
-    "brand_raw": "Heinz",
-    "category": "sauces_spices",
-    "price": 4.49,
-    "lang": "es"
+    "price": 2.19,
+    "lang": "en",
+    "size": "8 oz (226 g) box"
   },
   {
     "code": "0850011443200",
@@ -420,8 +397,9 @@
     "file": "img/0850011443200.jpg",
     "brand_raw": "Banza",
     "category": "frozen_meals",
-    "price": 9.99,
-    "lang": "en"
+    "price": 7.99,
+    "lang": "en",
+    "size": "10.9 oz (310 g) box"
   },
   {
     "code": "0818617026784",
@@ -431,19 +409,21 @@
     "file": "img/0818617026784.jpg",
     "brand_raw": "suja organic",
     "category": "beverages",
-    "price": 3.99,
-    "lang": "en"
+    "price": 3.69,
+    "lang": "en",
+    "size": "12 fl oz (354 mL) bottle"
   },
   {
     "code": "0029700021313",
     "brand": "Idahoan",
-    "name": "Buttery Homestyle Mashed Potatoes",
+    "name": "Buttery Homestyle Mashed Potatoes Reduced Sodium (4 oz)",
     "image_url": "https://images.openfoodfacts.org/images/products/002/970/002/1313/front_en.6.400.jpg",
     "file": "img/0029700021313.jpg",
     "brand_raw": "Idahoan",
     "category": "pantry",
-    "price": 1.79,
-    "lang": "en"
+    "price": 1.49,
+    "lang": "en",
+    "size": "4 oz pouch"
   },
   {
     "code": "0099482448714",
@@ -454,7 +434,8 @@
     "brand_raw": "365",
     "category": "cereal_bars",
     "price": 5.49,
-    "lang": "en"
+    "lang": "en",
+    "size": "17 oz (1 lb 1 oz) box"
   },
   {
     "code": "0038000199929",
@@ -464,55 +445,47 @@
     "file": "img/0038000199929.jpg",
     "brand_raw": "Kellogg's",
     "category": "cereal_bars",
-    "price": 5.99,
-    "lang": "en"
+    "price": 3.99,
+    "lang": "en",
+    "size": "9 oz (255 g) box"
   },
   {
     "code": "0031604031930",
     "brand": "Nature Made",
-    "name": "Vitamin D3 5000 IU Gummy",
+    "name": "Vitamin D3 5000 IU Gummy (150 Count)",
     "image_url": "https://images.openfoodfacts.org/images/products/003/160/403/1930/front_en.3.400.jpg",
     "file": "img/0031604031930.jpg",
     "brand_raw": "NatureMade",
     "name_raw": "Vitamin D3 5000 IU Gummy Viramin",
     "category": "pantry",
-    "price": 12.99,
-    "lang": "en"
-  },
-  {
-    "code": "0034000134809",
-    "brand": "Hershey's",
-    "name": "Kisses Milk Chocolate",
-    "image_url": "https://images.openfoodfacts.org/images/products/003/400/013/4809/front_es.22.400.jpg",
-    "file": "img/0034000134809.jpg",
-    "brand_raw": "HERSHEYS",
-    "name_raw": "Chocolates Hersheys Con Leche",
-    "category": "sweets_baking",
-    "price": 5.49,
-    "lang": "es"
+    "price": 14.49,
+    "lang": "en",
+    "size": "150 gummies (Value Size bottle)"
   },
   {
     "code": "0829696001005",
     "brand": "Wild Planet",
-    "name": "Albacore Wild Tuna",
+    "name": "Albacore Wild Tuna (6-Pack)",
     "image_url": "https://images.openfoodfacts.org/images/products/082/969/600/1005/front_en.24.400.jpg",
     "file": "img/0829696001005.jpg",
     "brand_raw": "Wild Planet",
     "category": "pantry",
-    "price": 4.49,
-    "lang": "en"
+    "price": 17.99,
+    "lang": "en",
+    "size": "6-pack (6 × 5 oz cans, 30 oz total)"
   },
   {
     "code": "0012000173233",
     "brand": "Pepsi",
-    "name": "Diet Pepsi",
+    "name": "Diet Pepsi (12-Pack)",
     "image_url": "https://images.openfoodfacts.org/images/products/001/200/017/3233/front_en.3.400.jpg",
     "file": "img/0012000173233.jpg",
     "brand_raw": "Pepsi",
     "name_raw": "Diet soda",
     "category": "beverages",
-    "price": 6.99,
-    "lang": "en"
+    "price": 8.97,
+    "lang": "en",
+    "size": "12-pack (12 × 12 fl oz cans, 144 fl oz total)"
   },
   {
     "code": "0021130046003",
@@ -522,7 +495,8 @@
     "file": "img/0021130046003.jpg",
     "category": "dairy",
     "price": 3.99,
-    "lang": "en"
+    "lang": "en",
+    "size": "8 oz (10 slices) pack"
   },
   {
     "code": "0078742369365",
@@ -531,18 +505,9 @@
     "image_url": "https://images.openfoodfacts.org/images/products/007/874/236/9365/front_en.3.400.jpg",
     "file": "img/0078742369365.jpg",
     "category": "sauces_spices",
-    "price": 1.49,
-    "lang": "en"
-  },
-  {
-    "code": "0052100006567",
-    "brand": "McCormick",
-    "name": "Onion Salt",
-    "image_url": "https://images.openfoodfacts.org/images/products/005/210/000/6567/front_da.4.400.jpg",
-    "file": "img/0052100006567.jpg",
-    "category": "sauces_spices",
-    "price": 4.29,
-    "lang": "da"
+    "price": 2.14,
+    "lang": "en",
+    "size": "2 oz (57 g) jar"
   },
   {
     "code": "0042272008018",
@@ -551,88 +516,64 @@
     "image_url": "https://images.openfoodfacts.org/images/products/004/227/200/8018/front_en.12.400.jpg",
     "file": "img/0042272008018.jpg",
     "category": "frozen_meals",
-    "price": 11.24,
-    "lang": "en"
+    "price": 9.16,
+    "lang": "en",
+    "size": "13.5 oz (383 g) box"
   },
   {
     "code": "0818290010896",
     "brand": "Chobani",
-    "name": "Coffee Creamer",
+    "name": "Salted Caramel Zero Sugar Coffee Creamer (24 oz)",
     "image_url": "https://images.openfoodfacts.org/images/products/081/829/001/0896/front_en.102.400.jpg",
     "file": "img/0818290010896.jpg",
     "category": "dairy",
-    "price": 4.99,
-    "lang": "en"
+    "price": 5.39,
+    "lang": "en",
+    "size": "24 fl oz (710 mL) carton"
   },
   {
     "code": "0021000658947",
     "brand": "Kraft",
-    "name": "Original Macaroni & Cheese",
+    "name": "Original Macaroni & Cheese Family Size (14.5 oz)",
     "image_url": "https://images.openfoodfacts.org/images/products/002/100/065/8947/front_en.42.400.jpg",
     "file": "img/0021000658947.jpg",
     "category": "pantry",
-    "price": 1.99,
-    "lang": "en"
+    "price": 2.25,
+    "lang": "en",
+    "size": "14.5 oz Family Size box"
   },
   {
     "code": "0051000153180",
     "brand": "Campbell's",
-    "name": "100% Original Vegetable Juice",
+    "name": "V8 100% Original Vegetable Juice (6-Pack Cans)",
     "image_url": "https://images.openfoodfacts.org/images/products/005/100/015/3180/front_en.9.400.jpg",
     "file": "img/0051000153180.jpg",
     "category": "beverages",
-    "price": 4.79,
-    "lang": "en"
-  },
-  {
-    "code": "0024000034216",
-    "brand": "Del Monte",
-    "name": "Mandarin Oranges Light Syrup",
-    "image_url": "https://images.openfoodfacts.org/images/products/002/400/003/4216/front_en.5.400.jpg",
-    "file": "img/0024000034216.jpg",
-    "category": "pantry",
-    "price": 2.29,
-    "lang": "en"
+    "price": 5.98,
+    "lang": "en",
+    "size": "6-pack (6 × 11.5 fl oz cans, 69 fl oz total)"
   },
   {
     "code": "0072554302046",
     "brand": "Nestlé",
-    "name": "Drumstick Mini Vanilla Cones",
+    "name": "Drumstick Mini Vanilla Cones (20-Count)",
     "image_url": "https://images.openfoodfacts.org/images/products/007/255/430/2046/front_en.4.400.jpg",
     "file": "img/0072554302046.jpg",
     "category": "frozen_dessert",
     "price": 6.99,
-    "lang": "en"
-  },
-  {
-    "code": "0078895740042",
-    "brand": "Lee Kum Kee",
-    "name": "Char Siu Sauce",
-    "image_url": "https://images.openfoodfacts.org/images/products/007/889/574/0042/front_en.11.400.jpg",
-    "file": "img/0078895740042.jpg",
-    "category": "sauces_spices",
-    "price": 4.49,
-    "lang": "en"
-  },
-  {
-    "code": "0014100074441",
-    "brand": "Pepperidge Farm",
-    "name": "Dublin Shortbread",
-    "image_url": "https://images.openfoodfacts.org/images/products/001/410/007/4441/front_en.12.400.jpg",
-    "file": "img/0014100074441.jpg",
-    "category": "sweets_baking",
-    "price": 4.79,
-    "lang": "en"
+    "lang": "en",
+    "size": "20 mini cones (16.9 fl oz / 500 mL box)"
   },
   {
     "code": "0071169337139",
     "brand": "Betty Crocker",
-    "name": "Fusion Sprinkles",
+    "name": "Fusion Sprinkles Neon Mix (2.6 oz)",
     "image_url": "https://images.openfoodfacts.org/images/products/007/116/933/7139/front_en.3.400.jpg",
     "file": "img/0071169337139.jpg",
     "category": "sweets_baking",
-    "price": 4.29,
-    "lang": "en"
+    "price": 5.99,
+    "lang": "en",
+    "size": "2.6 oz (73 g) bottle"
   },
   {
     "code": "0016000171138",
@@ -642,7 +583,8 @@
     "file": "img/0016000171138.jpg",
     "category": "cereal_bars",
     "price": 5.29,
-    "lang": "en"
+    "lang": "en",
+    "size": "18.8 oz Family Size box"
   },
   {
     "code": "0013800551313",
@@ -651,8 +593,9 @@
     "image_url": "https://images.openfoodfacts.org/images/products/001/380/055/1313/front_en.33.400.jpg",
     "file": "img/0013800551313.jpg",
     "category": "frozen_meals",
-    "price": 18.99,
-    "lang": "en"
+    "price": 16.99,
+    "lang": "en",
+    "size": "90 oz (5 lb 10 oz) Party Size box"
   },
   {
     "code": "0077900001840",
@@ -661,8 +604,9 @@
     "image_url": "https://images.openfoodfacts.org/images/products/007/790/000/1840/front_en.42.400.jpg",
     "file": "img/0077900001840.jpg",
     "category": "frozen_meals",
-    "price": 4.99,
-    "lang": "en"
+    "price": 3.46,
+    "lang": "en",
+    "size": "4 oz (2 egg bites) pack"
   },
   {
     "code": "0076808008470",
@@ -671,8 +615,9 @@
     "image_url": "https://images.openfoodfacts.org/images/products/007/680/800/8470/front_en.109.400.jpg",
     "file": "img/0076808008470.jpg",
     "category": "pantry",
-    "price": 3.79,
-    "lang": "en"
+    "price": 2.99,
+    "lang": "en",
+    "size": "8.8 oz (250 g) box"
   },
   {
     "code": "0041390010408",
@@ -681,8 +626,9 @@
     "image_url": "https://images.openfoodfacts.org/images/products/004/139/001/0408/front_en.17.400.jpg",
     "file": "img/0041390010408.jpg",
     "category": "sauces_spices",
-    "price": 4.69,
-    "lang": "en"
+    "price": 4.19,
+    "lang": "en",
+    "size": "10 fl oz (296 mL) bottle"
   },
   {
     "code": "0021131905323",
@@ -691,8 +637,9 @@
     "image_url": "https://images.openfoodfacts.org/images/products/002/113/190/5323/front_en.11.400.jpg",
     "file": "img/0021131905323.jpg",
     "category": "frozen_meals",
-    "price": 4.49,
-    "lang": "en"
+    "price": 3.77,
+    "lang": "en",
+    "size": "12.4 oz (351 g) box"
   },
   {
     "code": "0030000061534",
@@ -701,8 +648,9 @@
     "image_url": "https://images.openfoodfacts.org/images/products/003/000/006/1534/front_en.4.400.jpg",
     "file": "img/0030000061534.jpg",
     "category": "cereal_bars",
-    "price": 5.99,
-    "lang": "en"
+    "price": 3.99,
+    "lang": "en",
+    "size": "14.5 oz (411 g) box"
   },
   {
     "code": "0041196110647",
@@ -711,8 +659,9 @@
     "image_url": "https://images.openfoodfacts.org/images/products/004/119/611/0647/front_en.42.400.jpg",
     "file": "img/0041196110647.jpg",
     "category": "pantry",
-    "price": 3.29,
-    "lang": "en"
+    "price": 1.99,
+    "lang": "en",
+    "size": "18.5 oz (1 lb 2.5 oz) can"
   },
   {
     "code": "0013800366047",
@@ -721,18 +670,20 @@
     "image_url": "https://images.openfoodfacts.org/images/products/001/380/036/6047/front_en.89.400.jpg",
     "file": "img/0013800366047.jpg",
     "category": "frozen_meals",
-    "price": 3.99,
-    "lang": "en"
+    "price": 3.49,
+    "lang": "en",
+    "size": "8 oz box"
   },
   {
     "code": "0711381034316",
     "brand": "Stonewall Kitchen",
-    "name": "Bruschetta Spread",
+    "name": "Tomato Herb Bruschetta Spread (8 oz)",
     "image_url": "https://images.openfoodfacts.org/images/products/071/138/103/4316/front_en.5.400.jpg",
     "file": "img/0711381034316.jpg",
     "category": "sauces_spices",
     "price": 6.99,
-    "lang": "en"
+    "lang": "en",
+    "size": "8 oz (227 g) jar"
   },
   {
     "code": "0041512141997",
@@ -741,18 +692,9 @@
     "image_url": "https://images.openfoodfacts.org/images/products/004/151/214/1997/front_en.3.400.jpg",
     "file": "img/0041512141997.jpg",
     "category": "sauces_spices",
-    "price": 2.99,
-    "lang": "en"
-  },
-  {
-    "code": "0874875004278",
-    "brand": "Sprouts",
-    "name": "Turmeric Powder, Organic",
-    "image_url": "https://images.openfoodfacts.org/images/products/087/487/500/4278/front_en.3.400.jpg",
-    "file": "img/0874875004278.jpg",
-    "category": "sauces_spices",
-    "price": 4.99,
-    "lang": "en"
+    "price": 8.99,
+    "lang": "en",
+    "size": "6 oz (170 g) jar"
   },
   {
     "code": "0076840002276",
@@ -761,28 +703,20 @@
     "image_url": "https://images.openfoodfacts.org/images/products/007/684/000/2276/front_en.12.400.jpg",
     "file": "img/0076840002276.jpg",
     "category": "frozen_dessert",
-    "price": 5.57,
-    "lang": "en"
-  },
-  {
-    "code": "0062646070229",
-    "brand": "Knorr",
-    "name": "Pork Bouillon Cubes",
-    "image_url": "https://images.openfoodfacts.org/images/products/006/264/607/0229/front_fr.3.400.jpg",
-    "file": "img/0062646070229.jpg",
-    "category": "sauces_spices",
-    "price": 2.49,
-    "lang": "fr"
+    "price": 5.19,
+    "lang": "en",
+    "size": "1 pint (16 fl oz / 473 mL)"
   },
   {
     "code": "0025000136481",
     "brand": "Coca-Cola",
-    "name": "Minute Maid Mini",
+    "name": "Minute Maid Lemonade Mini (10-Pack)",
     "image_url": "https://images.openfoodfacts.org/images/products/002/500/013/6481/front_en.3.400.jpg",
     "file": "img/0025000136481.jpg",
     "category": "beverages",
-    "price": 3.49,
-    "lang": "en"
+    "price": 6.99,
+    "lang": "en",
+    "size": "10 mini cans (7.5 fl oz each, 75 fl oz total)"
   },
   {
     "code": "0071100005721",
@@ -791,8 +725,9 @@
     "image_url": "https://images.openfoodfacts.org/images/products/007/110/000/5721/front_en.3.400.jpg",
     "file": "img/0071100005721.jpg",
     "category": "sauces_spices",
-    "price": 4.49,
-    "lang": "en"
+    "price": 3.97,
+    "lang": "en",
+    "size": "16 fl oz (1 pt / 473 mL) bottle"
   },
   {
     "code": "0072655001244",
@@ -802,27 +737,30 @@
     "file": "img/0072655001244.jpg",
     "category": "frozen_meals",
     "price": 3.99,
-    "lang": "en"
+    "lang": "en",
+    "size": "9.15 oz (259 g) box"
   },
   {
     "code": "0013300602355",
     "brand": "Pillsbury",
-    "name": "Yellow Cake Mix",
+    "name": "Yellow Cake Mix (15.25 oz)",
     "image_url": "https://images.openfoodfacts.org/images/products/001/330/060/2355/front_en.10.400.jpg",
     "file": "img/0013300602355.jpg",
     "category": "sweets_baking",
-    "price": 2.19,
-    "lang": "en"
+    "price": 2.29,
+    "lang": "en",
+    "size": "15.25 oz (432 g) box"
   },
   {
     "code": "0028400310444",
     "brand": "Lay's",
-    "name": "Sour Cream & Onion Chips",
+    "name": "Sour Cream & Onion Chips Party Size (12.5 oz)",
     "image_url": "https://images.openfoodfacts.org/images/products/002/840/031/0444/front_en.11.400.jpg",
     "file": "img/0028400310444.jpg",
     "category": "snacks",
-    "price": 4.99,
-    "lang": "en"
+    "price": 5.27,
+    "lang": "en",
+    "size": "12.5 oz Party Size bag"
   },
   {
     "code": "0025293002289",
@@ -831,8 +769,9 @@
     "image_url": "https://images.openfoodfacts.org/images/products/002/529/300/2289/front_en.40.400.jpg",
     "file": "img/0025293002289.jpg",
     "category": "beverages",
-    "price": 3.99,
-    "lang": "en"
+    "price": 4.99,
+    "lang": "en",
+    "size": "64 fl oz (2 qt / half gallon) carton"
   },
   {
     "code": "0093966010404",
@@ -841,8 +780,9 @@
     "image_url": "https://images.openfoodfacts.org/images/products/009/396/601/0404/front_en.17.400.jpg",
     "file": "img/0093966010404.jpg",
     "category": "dairy",
-    "price": 5.49,
-    "lang": "en"
+    "price": 5.39,
+    "lang": "en",
+    "size": "32 fl oz (1 quart) carton"
   },
   {
     "code": "0862871000332",
@@ -851,7 +791,80 @@
     "image_url": "https://images.openfoodfacts.org/images/products/086/287/100/0332/front_en.9.400.jpg",
     "file": "img/0862871000332.jpg",
     "category": "frozen_meals",
-    "price": 8.99,
-    "lang": "en"
+    "price": 8.29,
+    "lang": "en",
+    "size": "11.85 oz (336 g) box"
+  },
+  {
+    "code": "0014100085478",
+    "brand": "Goldfish",
+    "name": "Cheddar Baked Snack Crackers",
+    "image_url": "https://images.openfoodfacts.org/images/products/001/410/008/5478/front_en.48.400.jpg",
+    "file": "img/0014100085478.jpg",
+    "brand_raw": "Goldfish",
+    "category": "snacks",
+    "price": 2.87,
+    "lang": "en",
+    "size": "6.6 oz (187 g) bag"
+  },
+  {
+    "code": "0037600110754",
+    "brand": "Skippy",
+    "name": "Creamy Peanut Butter",
+    "image_url": "https://images.openfoodfacts.org/images/products/003/760/011/0754/front_en.105.400.jpg",
+    "file": "img/0037600110754.jpg",
+    "brand_raw": "Skippy",
+    "category": "pantry",
+    "price": 2.98,
+    "lang": "en",
+    "size": "16.3 oz (462 g) jar"
+  },
+  {
+    "code": "0037600138727",
+    "brand": "SPAM",
+    "name": "Classic",
+    "image_url": "https://images.openfoodfacts.org/images/products/003/760/013/8727/front_en.66.400.jpg",
+    "file": "img/0037600138727.jpg",
+    "brand_raw": "SPAM",
+    "category": "pantry",
+    "price": 4,
+    "lang": "en",
+    "size": "12 oz (340 g) can"
+  },
+  {
+    "code": "0041500805023",
+    "brand": "Frank's RedHot",
+    "name": "Original Cayenne Pepper Sauce",
+    "image_url": "https://images.openfoodfacts.org/images/products/004/150/080/5023/front_en.93.400.jpg",
+    "file": "img/0041500805023.jpg",
+    "brand_raw": "Frank's RedHot",
+    "category": "sauces_spices",
+    "price": 3.97,
+    "lang": "en",
+    "size": "12 fl oz (354 mL) bottle"
+  },
+  {
+    "code": "0041500000251",
+    "brand": "French's",
+    "name": "Classic Yellow Mustard",
+    "image_url": "https://images.openfoodfacts.org/images/products/004/150/000/0251/front_en.52.400.jpg",
+    "file": "img/0041500000251.jpg",
+    "brand_raw": "French's",
+    "category": "sauces_spices",
+    "price": 2.18,
+    "lang": "en",
+    "size": "14 oz (396 g) bottle"
+  },
+  {
+    "code": "0044000032197",
+    "brand": "Chips Ahoy!",
+    "name": "Original Chocolate Chip Cookies",
+    "image_url": "https://images.openfoodfacts.org/images/products/004/400/003/2197/front_en.50.400.jpg",
+    "file": "img/0044000032197.jpg",
+    "brand_raw": "Nabisco",
+    "category": "sweets_baking",
+    "price": 3.92,
+    "lang": "en",
+    "size": "13 oz (368 g) pack"
   }
 ]

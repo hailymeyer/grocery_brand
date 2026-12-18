@@ -64,16 +64,16 @@
    "id": 5,
    "round": 1,
    "type": "mc",
-   "img": "img/0013000001243.jpg",
+   "img": "img/0071100005721.jpg",
    "options": [
-    "Hunt's",
-    "Heinz",
-    "French's",
-    "Del Monte"
+    "Kraft",
+    "Hidden Valley",
+    "Ken's",
+    "Newman's Own"
    ],
    "letter": "B",
-   "correct": "Heinz",
-   "product": "Tomato Ketchup"
+   "correct": "Hidden Valley",
+   "product": "Ranch Dressing Bacon"
   },
   {
    "id": 6,
@@ -118,7 +118,7 @@
    ],
    "letter": "D",
    "correct": "Pepsi",
-   "product": "Diet Pepsi"
+   "product": "Diet Pepsi (12-Pack)"
   },
   {
    "id": 9,
@@ -161,70 +161,80 @@
      "brand": "Lucerne",
      "name": "Muenster Cheese Slices",
      "img": "img/0021130046003.jpg",
-     "price": 3.99
+     "price": 3.99,
+     "size": "8 oz (10 slices) pack"
     },
     {
      "code": "0042272008018",
      "brand": "Amy's",
      "name": "Pizza Vegan Margherita",
      "img": "img/0042272008018.jpg",
-     "price": 11.24
+     "price": 9.16,
+     "size": "13.5 oz (383 g) box"
     },
     {
      "code": "0013800551313",
      "brand": "Stouffer's",
      "name": "Classic Lasagna with Meat & Sauce",
      "img": "img/0013800551313.jpg",
-     "price": 18.99
+     "price": 16.99,
+     "size": "90 oz (5 lb 10 oz) Party Size box"
     },
     {
      "code": "0043000009505",
      "brand": "Cool Whip",
      "name": "Reduced Fat Whipped Topping",
      "img": "img/0043000009505.jpg",
-     "price": 2.24
+     "price": 2.22,
+     "size": "8 oz (226 g) tub"
     },
     {
-     "code": "0013000001243",
-     "brand": "Heinz",
-     "name": "Tomato Ketchup",
-     "img": "img/0013000001243.jpg",
-     "price": 4.49
+     "code": "0071100005721",
+     "brand": "Hidden Valley",
+     "name": "Ranch Dressing Bacon",
+     "img": "img/0071100005721.jpg",
+     "price": 3.97,
+     "size": "16 fl oz (1 pt / 473 mL) bottle"
     },
     {
      "code": "0030000061534",
      "brand": "Quaker",
      "name": "Oatmeal Squares Cereal Cinnamon",
      "img": "img/0030000061534.jpg",
-     "price": 5.99
+     "price": 3.99,
+     "size": "14.5 oz (411 g) box"
     },
     {
      "code": "0038000199929",
      "brand": "Kellogg's",
      "name": "Rice Krispies",
      "img": "img/0038000199929.jpg",
-     "price": 5.99
+     "price": 3.99,
+     "size": "9 oz (255 g) box"
     },
     {
      "code": "0012000173233",
      "brand": "Pepsi",
-     "name": "Diet Pepsi",
+     "name": "Diet Pepsi (12-Pack)",
      "img": "img/0012000173233.jpg",
-     "price": 6.99
+     "price": 8.97,
+     "size": "12-pack (12 × 12 fl oz cans, 144 fl oz total)"
     },
     {
      "code": "0076840002276",
      "brand": "Ben & Jerry's",
      "name": "Mint Chocolate Cookie Non Dairy Frozen Dessert",
      "img": "img/0076840002276.jpg",
-     "price": 5.57
+     "price": 5.19,
+     "size": "1 pint (16 fl oz / 473 mL)"
     },
     {
      "code": "0041390010408",
      "brand": "Kikkoman",
      "name": "Less Sodium Teriyaki Marinade & Sauce",
      "img": "img/0041390010408.jpg",
-     "price": 4.69
+     "price": 4.19,
+     "size": "10 fl oz (296 mL) bottle"
     }
    ]
   }
