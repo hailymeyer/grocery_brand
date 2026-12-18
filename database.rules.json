@@ -1,0 +1,60 @@
+{
+  "rules": {
+    "brandguess": {
+      ".read": false,
+      ".write": false,
+      "$roomCode": {
+        ".read": "$roomCode.matches(/^[A-Z]{4}$/)",
+        ".write": "$roomCode.matches(/^[A-Z]{4}$/)",
+        "phase": {
+          ".validate": "newData.isString() && newData.val().matches(/^(lobby|q|bonus|order|reveal|summary)$/)"
+        },
+        "step": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 20"
+        },
+        "runId": {
+          ".validate": "newData.isNumber()"
+        },
+        "hostOnline": {
+          ".validate": "newData.isBoolean()"
+        },
+        "ready": {
+          ".validate": "newData.isBoolean()"
+        },
+        "orderRev": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 20"
+        },
+        "hostKey": {
+          ".validate": "newData.isString() && newData.val().matches(/^(dawn|ryan|tyler|evan|heidi|haily|ella|aubry)$/)"
+        },
+        "settings": {
+          "useTypedBonus": { ".validate": "newData.isBoolean()" },
+          "showOptsOnPhone": { ".validate": "newData.isBoolean()" },
+          "includeIntl": { ".validate": "newData.isBoolean()" }
+        },
+        "cmd": {
+          "action": {
+            ".validate": "newData.isString() && newData.val().matches(/^(start|again)$/)"
+          },
+          "by": {
+            ".validate": "newData.isString() && newData.val().matches(/^(dawn|ryan|tyler|evan|heidi|haily|ella|aubry)$/)"
+          }
+        },
+        "players": {
+          "$playerKey": {
+            ".validate": "$playerKey.matches(/^(dawn|ryan|tyler|evan|heidi|haily|ella|aubry)$/)",
+            "score": {
+              ".validate": "newData.isNumber()"
+            },
+            "streak": {
+              ".validate": "newData.isNumber() && newData.val() >= 0"
+            },
+            "joinedAt": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        }
+      }
+    }
+  }
+}

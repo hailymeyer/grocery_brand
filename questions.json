@@ -6,12 +6,12 @@
    "type": "mc",
    "img": "img/0021130046003.jpg",
    "options": [
+    "Lucerne",
     "Land O'Lakes",
     "Kraft",
-    "Sargento",
-    "Lucerne"
+    "Sargento"
    ],
-   "letter": "D",
+   "letter": "A",
    "correct": "Lucerne",
    "product": "Muenster Cheese Slices"
   },
@@ -22,11 +22,11 @@
    "img": "img/0042272008018.jpg",
    "options": [
     "Tombstone",
-    "Red Baron",
     "Amy's",
+    "Red Baron",
     "DiGiorno"
    ],
-   "letter": "C",
+   "letter": "B",
    "correct": "Amy's",
    "product": "Pizza Vegan Margherita"
   },
@@ -67,11 +67,11 @@
    "img": "img/0013000001243.jpg",
    "options": [
     "Hunt's",
+    "Heinz",
     "French's",
-    "Del Monte",
-    "Heinz"
+    "Del Monte"
    ],
-   "letter": "D",
+   "letter": "B",
    "correct": "Heinz",
    "product": "Tomato Ketchup"
   },
@@ -81,12 +81,12 @@
    "type": "mc",
    "img": "img/0030000061534.jpg",
    "options": [
+    "Quaker",
     "Post",
     "Nature's Path",
-    "Kellogg's",
-    "Quaker"
+    "Kellogg's"
    ],
-   "letter": "D",
+   "letter": "A",
    "correct": "Quaker",
    "product": "Quaker oatmeal squares cereal cinnamon"
   },
@@ -113,10 +113,10 @@
    "options": [
     "Coca-Cola",
     "Mountain Dew",
-    "Pepsi",
-    "Dr Pepper"
+    "Dr Pepper",
+    "Pepsi"
    ],
-   "letter": "C",
+   "letter": "D",
    "correct": "Pepsi",
    "product": "Diet Pepsi"
   },
@@ -126,12 +126,12 @@
    "type": "mc",
    "img": "img/0076840002276.jpg",
    "options": [
-    "Ben & Jerry's",
     "Breyers",
     "Häagen-Dazs",
-    "Talenti"
+    "Talenti",
+    "Ben & Jerry's"
    ],
-   "letter": "A",
+   "letter": "D",
    "correct": "Ben & Jerry's",
    "product": "Mint Chocolate Cookie Non Dairy Frozen Dessert"
   },
@@ -141,12 +141,12 @@
    "type": "mc",
    "img": "img/0041390010408.jpg",
    "options": [
+    "Kikkoman",
     "Soy Vay",
     "Lawry's",
-    "Kikkoman",
     "Lee Kum Kee"
    ],
-   "letter": "C",
+   "letter": "A",
    "correct": "Kikkoman",
    "product": "Less Sodium Teriyaki Marinade & Sauce"
   },
@@ -180,7 +180,7 @@
     {
      "code": "0043000009505",
      "brand": "Cool Whip",
-     "name": "Cool Whip Reduced Fat Whipped Topping",
+     "name": "Reduced Fat Whipped Topping",
      "img": "img/0043000009505.jpg",
      "price": 2.24
     },
@@ -194,7 +194,7 @@
     {
      "code": "0030000061534",
      "brand": "Quaker",
-     "name": "Quaker oatmeal squares cereal cinnamon",
+     "name": "Oatmeal Squares Cereal Cinnamon",
      "img": "img/0030000061534.jpg",
      "price": 5.99
     },

@@ -5,7 +5,10 @@
     "name": "Crema Collection Premium Instant",
     "image_url": "https://images.openfoodfacts.org/images/products/005/000/032/4804/front_en.35.400.jpg",
     "file": "img/0050000324804.jpg",
-    "brand_raw": "Starbucks"
+    "brand_raw": "Starbucks",
+    "category": "beverages",
+    "price": 8.99,
+    "lang": "en"
   },
   {
     "code": "0096619189045",
@@ -13,7 +16,10 @@
     "name": "Evaporated Milk",
     "image_url": "https://images.openfoodfacts.org/images/products/009/661/918/9045/front_en.3.400.jpg",
     "file": "img/0096619189045.jpg",
-    "brand_raw": "Kirkland"
+    "brand_raw": "Kirkland",
+    "category": "dairy",
+    "price": 1.89,
+    "lang": "en"
   },
   {
     "code": "0018787505199",
@@ -21,7 +27,10 @@
     "name": "Golden Milk Chai Chocolate Bar",
     "image_url": "https://images.openfoodfacts.org/images/products/001/878/750/5199/front_en.3.400.jpg",
     "file": "img/0018787505199.jpg",
-    "brand_raw": "Dr. Bronner’s"
+    "brand_raw": "Dr. Bronner’s",
+    "category": "sweets_baking",
+    "price": 4.49,
+    "lang": "en"
   },
   {
     "code": "0860003055021",
@@ -29,15 +38,21 @@
     "name": "ORIGINAL Plant Chicken Pieces",
     "image_url": "https://images.openfoodfacts.org/images/products/086/000/305/5021/front_en.75.400.jpg",
     "file": "img/0860003055021.jpg",
-    "brand_raw": "Daring"
+    "brand_raw": "Daring",
+    "category": "frozen_meals",
+    "price": 6.49,
+    "lang": "en"
   },
   {
     "code": "0850060027017",
     "brand": "Barney Butter",
-    "name": "Peanut Butter crunchy",
+    "name": "Peanut Butter Crunchy",
     "image_url": "https://images.openfoodfacts.org/images/products/085/006/002/7017/front_en.43.400.jpg",
     "file": "img/0850060027017.jpg",
-    "brand_raw": "Barney Butter"
+    "brand_raw": "Barney Butter",
+    "category": "snacks",
+    "price": 8.99,
+    "lang": "en"
   },
   {
     "code": "0606541803010",
@@ -45,24 +60,33 @@
     "name": "Everything Gluten Free Crackers",
     "image_url": "https://images.openfoodfacts.org/images/products/060/654/180/3010/front_en.20.400.jpg",
     "file": "img/0606541803010.jpg",
-    "brand_raw": "Milton's"
+    "brand_raw": "Milton's",
+    "category": "snacks",
+    "price": 4.79,
+    "lang": "en"
   },
   {
     "code": "0043000009505",
     "brand": "Cool Whip",
-    "name": "Cool Whip Reduced Fat Whipped Topping",
+    "name": "Reduced Fat Whipped Topping",
     "image_url": "https://images.openfoodfacts.org/images/products/004/300/000/9505/front_en.13.400.jpg",
     "file": "img/0043000009505.jpg",
-    "brand_raw": "Cool Whip"
+    "brand_raw": "Cool Whip",
+    "category": "frozen_dessert",
+    "price": 2.24,
+    "lang": "en"
   },
   {
     "code": "0043000034187",
     "brand": "Stove Top",
-    "name": "Stove Top Stuffing Mix Turkey Twin Pack",
+    "name": "Stuffing Mix Turkey Twin Pack",
     "image_url": "https://images.openfoodfacts.org/images/products/004/300/003/4187/front_en.9.400.jpg",
     "file": "img/0043000034187.jpg",
     "brand_raw": "Stove Top",
-    "name_raw": "Stove top stuffing mix turkey twin"
+    "name_raw": "Stove top stuffing mix turkey twin",
+    "category": "pantry",
+    "price": 4.99,
+    "lang": "en"
   },
   {
     "code": "0074956284005",
@@ -70,7 +94,10 @@
     "name": "Bun Length Beef Franks",
     "image_url": "https://images.openfoodfacts.org/images/products/007/495/628/4005/front_en.12.400.jpg",
     "file": "img/0074956284005.jpg",
-    "brand_raw": "Hebrew National"
+    "brand_raw": "Hebrew National",
+    "category": "frozen_meals",
+    "price": 6.29,
+    "lang": "en"
   },
   {
     "code": "0079893406381",
@@ -79,7 +106,10 @@
     "image_url": "https://images.openfoodfacts.org/images/products/007/989/340/6381/front_en.7.400.jpg",
     "file": "img/0079893406381.jpg",
     "brand_raw": "O Organics",
-    "name_raw": "Roteni"
+    "name_raw": "Roteni",
+    "category": "pantry",
+    "price": 2.49,
+    "lang": "en"
   },
   {
     "code": "0894455000209",
@@ -87,7 +117,10 @@
     "name": "Maple Almond Butter",
     "image_url": "https://images.openfoodfacts.org/images/products/089/445/500/0209/front_en.18.400.jpg",
     "file": "img/0894455000209.jpg",
-    "brand_raw": "Justin's"
+    "brand_raw": "Justin's",
+    "category": "snacks",
+    "price": 11.49,
+    "lang": "en"
   },
   {
     "code": "0848860049858",
@@ -95,7 +128,10 @@
     "name": "Organic Apple Strawberry",
     "image_url": "https://images.openfoodfacts.org/images/products/084/886/004/9858/front_en.23.400.jpg",
     "file": "img/0848860049858.jpg",
-    "brand_raw": "GoGo squeeZ"
+    "brand_raw": "GoGo squeeZ",
+    "category": "snacks",
+    "price": 3.99,
+    "lang": "en"
   },
   {
     "code": "0747599308949",
@@ -103,15 +139,21 @@
     "name": "Intense Dark Chocolate, 86% Cacao, Midnight Reverie",
     "image_url": "https://images.openfoodfacts.org/images/products/074/759/930/8949/front_en.10.400.jpg",
     "file": "img/0747599308949.jpg",
-    "brand_raw": "Ghirardelli"
+    "brand_raw": "Ghirardelli",
+    "category": "sweets_baking",
+    "price": 3.99,
+    "lang": "en"
   },
   {
     "code": "0044000072902",
     "brand": "Chicken in a Biskit",
-    "name": "Chicken in a Biskit Ranch Baked Snack Crackers",
+    "name": "Ranch Baked Snack Crackers",
     "image_url": "https://images.openfoodfacts.org/images/products/004/400/007/2902/front_en.16.400.jpg",
     "file": "img/0044000072902.jpg",
-    "brand_raw": "Chicken in a Biskit"
+    "brand_raw": "Chicken in a Biskit",
+    "category": "snacks",
+    "price": 4.29,
+    "lang": "en"
   },
   {
     "code": "0070470222196",
@@ -119,15 +161,21 @@
     "name": "Protein Vanilla Yogurt",
     "image_url": "https://images.openfoodfacts.org/images/products/007/047/022/2196/front_en.25.400.jpg",
     "file": "img/0070470222196.jpg",
-    "brand_raw": "Ratio"
+    "brand_raw": "Ratio",
+    "category": "dairy",
+    "price": 2.19,
+    "lang": "en"
   },
   {
     "code": "0072830081368",
     "brand": "Tillamook",
-    "name": "Tillamook Campfire Peanut Butter Cup Ice Cream",
+    "name": "Campfire Peanut Butter Cup Ice Cream",
     "image_url": "https://images.openfoodfacts.org/images/products/007/283/008/1368/front_en.92.400.jpg",
     "file": "img/0072830081368.jpg",
-    "brand_raw": "Tillamook"
+    "brand_raw": "Tillamook",
+    "category": "frozen_dessert",
+    "price": 5.99,
+    "lang": "en"
   },
   {
     "code": "00960083",
@@ -135,7 +183,10 @@
     "name": "Organic Strawberries",
     "image_url": "https://images.openfoodfacts.org/images/products/000/000/096/0083/front_en.3.400.jpg",
     "file": "img/00960083.jpg",
-    "brand_raw": "Trader Joe's"
+    "brand_raw": "Trader Joe's",
+    "category": "pantry",
+    "price": 4.49,
+    "lang": "en"
   },
   {
     "code": "0016000466791",
@@ -143,7 +194,10 @@
     "name": "Peanut Butter Honey Biscuits with Peanut Butter Filling",
     "image_url": "https://images.openfoodfacts.org/images/products/001/600/046/6791/front_en.15.400.jpg",
     "file": "img/0016000466791.jpg",
-    "brand_raw": "Nature Valley"
+    "brand_raw": "Nature Valley",
+    "category": "cereal_bars",
+    "price": 4.29,
+    "lang": "en"
   },
   {
     "code": "0024100788873",
@@ -151,7 +205,10 @@
     "name": "Cheddar Jack Baked Snack Crackers",
     "image_url": "https://images.openfoodfacts.org/images/products/002/410/078/8873/front_en.20.400.jpg",
     "file": "img/0024100788873.jpg",
-    "brand_raw": "Cheez-It"
+    "brand_raw": "Cheez-It",
+    "category": "snacks",
+    "price": 4.49,
+    "lang": "en"
   },
   {
     "code": "0021130187225",
@@ -159,7 +216,10 @@
     "name": "Kona Blend Ground Coffee Medium Roast",
     "image_url": "https://images.openfoodfacts.org/images/products/002/113/018/7225/front_en.3.400.jpg",
     "file": "img/0021130187225.jpg",
-    "brand_raw": "Signature Select"
+    "brand_raw": "Signature Select",
+    "category": "beverages",
+    "price": 9.99,
+    "lang": "en"
   },
   {
     "code": "0842096160615",
@@ -167,7 +227,10 @@
     "name": "Blueberry Organic Protein Bars",
     "image_url": "https://images.openfoodfacts.org/images/products/084/209/616/0615/front_en.3.400.jpg",
     "file": "img/0842096160615.jpg",
-    "brand_raw": "Aloha"
+    "brand_raw": "Aloha",
+    "category": "cereal_bars",
+    "price": 11.99,
+    "lang": "en"
   },
   {
     "code": "0030223063148",
@@ -175,7 +238,10 @@
     "name": "Asian Crunch Chopped Kit",
     "image_url": "https://images.openfoodfacts.org/images/products/003/022/306/3148/front_en.16.400.jpg",
     "file": "img/0030223063148.jpg",
-    "brand_raw": "Taylor Farms"
+    "brand_raw": "Taylor Farms",
+    "category": "pantry",
+    "price": 4.29,
+    "lang": "en"
   },
   {
     "code": "0816925020661",
@@ -183,7 +249,10 @@
     "name": "Butter Popcorn",
     "image_url": "https://images.openfoodfacts.org/images/products/081/692/502/0661/front_en.35.400.jpg",
     "file": "img/0816925020661.jpg",
-    "brand_raw": "Skinny Pop"
+    "brand_raw": "Skinny Pop",
+    "category": "snacks",
+    "price": 4.29,
+    "lang": "en"
   },
   {
     "code": "0074570305445",
@@ -192,7 +261,10 @@
     "image_url": "https://images.openfoodfacts.org/images/products/007/457/030/5445/front_en.6.400.jpg",
     "file": "img/0074570305445.jpg",
     "brand_raw": "Häagen-Dazs",
-    "name_raw": "salted brown butter cookie ice cream"
+    "name_raw": "salted brown butter cookie ice cream",
+    "category": "frozen_dessert",
+    "price": 5.49,
+    "lang": "en"
   },
   {
     "code": "0021130320561",
@@ -200,7 +272,10 @@
     "name": "Italian Style Diced Tomatoes",
     "image_url": "https://images.openfoodfacts.org/images/products/002/113/032/0561/front_en.7.400.jpg",
     "file": "img/0021130320561.jpg",
-    "brand_raw": "Safeway Kitchens"
+    "brand_raw": "Safeway Kitchens",
+    "category": "pantry",
+    "price": 1.49,
+    "lang": "en"
   },
   {
     "code": "0014113701600",
@@ -208,7 +283,10 @@
     "name": "Jalapeño Lime Pistachios No Shells",
     "image_url": "https://images.openfoodfacts.org/images/products/001/411/370/1600/front_es.7.400.jpg",
     "file": "img/0014113701600.jpg",
-    "brand_raw": "Wonderful"
+    "brand_raw": "Wonderful",
+    "category": "snacks",
+    "price": 6.99,
+    "lang": "es"
   },
   {
     "code": "0039978013736",
@@ -216,7 +294,10 @@
     "name": "Gluten Free Steel Cut Oats",
     "image_url": "https://images.openfoodfacts.org/images/products/003/997/801/3736/front_en.13.400.jpg",
     "file": "img/0039978013736.jpg",
-    "brand_raw": "Bob's Red Mill"
+    "brand_raw": "Bob's Red Mill",
+    "category": "cereal_bars",
+    "price": 5.99,
+    "lang": "en"
   },
   {
     "code": "0602652670657",
@@ -225,15 +306,21 @@
     "image_url": "https://images.openfoodfacts.org/images/products/060/265/267/0657/front_en.14.400.jpg",
     "file": "img/0602652670657.jpg",
     "brand_raw": "Kind",
-    "name_raw": "Healthy grains energy mixed berry"
+    "name_raw": "Healthy grains energy mixed berry",
+    "category": "cereal_bars",
+    "price": 5.29,
+    "lang": "en"
   },
   {
     "code": "0028000268930",
     "brand": "Nescafé",
-    "name": "Nescafé",
+    "name": "Instant Coffee",
     "image_url": "https://images.openfoodfacts.org/images/products/002/800/026/8930/front_fr.3.400.jpg",
     "file": "img/0028000268930.jpg",
-    "brand_raw": "Nescafé"
+    "brand_raw": "Nescafé",
+    "category": "beverages",
+    "price": 7.49,
+    "lang": "fr"
   },
   {
     "code": "0687456215587",
@@ -242,7 +329,10 @@
     "image_url": "https://images.openfoodfacts.org/images/products/068/745/621/5587/front_en.97.400.jpg",
     "file": "img/0687456215587.jpg",
     "brand_raw": "MadeGood",
-    "name_raw": "Organic Chewy Granola Bars chocolate chip"
+    "name_raw": "Organic Chewy Granola Bars chocolate chip",
+    "category": "cereal_bars",
+    "price": 4.99,
+    "lang": "en"
   },
   {
     "code": "0009800120499",
@@ -251,7 +341,10 @@
     "image_url": "https://images.openfoodfacts.org/images/products/000/980/012/0499/front_en.7.400.jpg",
     "file": "img/0009800120499.jpg",
     "brand_raw": "Ferrero Rocher",
-    "name_raw": "Fine Hazel Nut Chocolates"
+    "name_raw": "Fine Hazel Nut Chocolates",
+    "category": "sweets_baking",
+    "price": 6.49,
+    "lang": "en"
   },
   {
     "code": "0744473476213",
@@ -259,7 +352,10 @@
     "name": "Cashew Milk Non Dairy Frozen Dessert Dark Chocolate Truffle",
     "image_url": "https://images.openfoodfacts.org/images/products/074/447/347/6213/front_en.11.400.jpg",
     "file": "img/0744473476213.jpg",
-    "brand_raw": "So Delicious"
+    "brand_raw": "So Delicious",
+    "category": "frozen_dessert",
+    "price": 5.99,
+    "lang": "en"
   },
   {
     "code": "0013409351505",
@@ -267,15 +363,21 @@
     "name": "Hickory & Brown Sugar Barbecue Sauce",
     "image_url": "https://images.openfoodfacts.org/images/products/001/340/935/1505/front_en.39.400.jpg",
     "file": "img/0013409351505.jpg",
-    "brand_raw": "Sweet Baby Ray's"
+    "brand_raw": "Sweet Baby Ray's",
+    "category": "sauces_spices",
+    "price": 3.49,
+    "lang": "en"
   },
   {
     "code": "0075856011135",
     "brand": "Klondike",
-    "name": "Heath frozen ice cream bars",
+    "name": "Heath Frozen Ice Cream Bars",
     "image_url": "https://images.openfoodfacts.org/images/products/007/585/601/1135/front_en.6.400.jpg",
     "file": "img/0075856011135.jpg",
-    "brand_raw": "Unilever"
+    "brand_raw": "Unilever",
+    "category": "frozen_dessert",
+    "price": 5.29,
+    "lang": "en"
   },
   {
     "code": "0193908005113",
@@ -283,7 +385,10 @@
     "name": "Nut Butter & Oat",
     "image_url": "https://images.openfoodfacts.org/images/products/019/390/800/5113/front_en.58.400.jpg",
     "file": "img/0193908005113.jpg",
-    "brand_raw": "RXBAR"
+    "brand_raw": "RXBAR",
+    "category": "cereal_bars",
+    "price": 2.49,
+    "lang": "en"
   },
   {
     "code": "0190569522218",
@@ -291,7 +396,10 @@
     "name": "Sauced Veggies Corn & Butter Sauce",
     "image_url": "https://images.openfoodfacts.org/images/products/019/056/952/2218/front_en.41.400.jpg",
     "file": "img/0190569522218.jpg",
-    "brand_raw": "Green Giant"
+    "brand_raw": "Green Giant",
+    "category": "frozen_meals",
+    "price": 2.79,
+    "lang": "en"
   },
   {
     "code": "0013000001243",
@@ -299,7 +407,10 @@
     "name": "Tomato Ketchup",
     "image_url": "https://images.openfoodfacts.org/images/products/001/300/000/1243/front_es.20.400.jpg",
     "file": "img/0013000001243.jpg",
-    "brand_raw": "Heinz"
+    "brand_raw": "Heinz",
+    "category": "sauces_spices",
+    "price": 4.49,
+    "lang": "es"
   },
   {
     "code": "0850011443200",
@@ -307,7 +418,10 @@
     "name": "Four Cheese Pizza",
     "image_url": "https://images.openfoodfacts.org/images/products/085/001/144/3200/front_en.30.400.jpg",
     "file": "img/0850011443200.jpg",
-    "brand_raw": "Banza"
+    "brand_raw": "Banza",
+    "category": "frozen_meals",
+    "price": 9.99,
+    "lang": "en"
   },
   {
     "code": "0818617026784",
@@ -315,7 +429,10 @@
     "name": "Watermelon Love",
     "image_url": "https://images.openfoodfacts.org/images/products/081/861/702/6784/front_en.4.400.jpg",
     "file": "img/0818617026784.jpg",
-    "brand_raw": "suja organic"
+    "brand_raw": "suja organic",
+    "category": "beverages",
+    "price": 3.99,
+    "lang": "en"
   },
   {
     "code": "0029700021313",
@@ -323,7 +440,10 @@
     "name": "Buttery Homestyle Mashed Potatoes",
     "image_url": "https://images.openfoodfacts.org/images/products/002/970/002/1313/front_en.6.400.jpg",
     "file": "img/0029700021313.jpg",
-    "brand_raw": "Idahoan"
+    "brand_raw": "Idahoan",
+    "category": "pantry",
+    "price": 1.79,
+    "lang": "en"
   },
   {
     "code": "0099482448714",
@@ -331,7 +451,10 @@
     "name": "Organic Fruit & Nut Granola",
     "image_url": "https://images.openfoodfacts.org/images/products/009/948/244/8714/front_en.20.400.jpg",
     "file": "img/0099482448714.jpg",
-    "brand_raw": "365"
+    "brand_raw": "365",
+    "category": "cereal_bars",
+    "price": 5.49,
+    "lang": "en"
   },
   {
     "code": "0038000199929",
@@ -339,7 +462,10 @@
     "name": "Rice Krispies",
     "image_url": "https://images.openfoodfacts.org/images/products/003/800/019/9929/front_en.37.400.jpg",
     "file": "img/0038000199929.jpg",
-    "brand_raw": "Kellogg's"
+    "brand_raw": "Kellogg's",
+    "category": "cereal_bars",
+    "price": 5.99,
+    "lang": "en"
   },
   {
     "code": "0031604031930",
@@ -348,7 +474,10 @@
     "image_url": "https://images.openfoodfacts.org/images/products/003/160/403/1930/front_en.3.400.jpg",
     "file": "img/0031604031930.jpg",
     "brand_raw": "NatureMade",
-    "name_raw": "Vitamin D3 5000 IU Gummy Viramin"
+    "name_raw": "Vitamin D3 5000 IU Gummy Viramin",
+    "category": "pantry",
+    "price": 12.99,
+    "lang": "en"
   },
   {
     "code": "0034000134809",
@@ -357,7 +486,10 @@
     "image_url": "https://images.openfoodfacts.org/images/products/003/400/013/4809/front_es.22.400.jpg",
     "file": "img/0034000134809.jpg",
     "brand_raw": "HERSHEYS",
-    "name_raw": "Chocolates Hersheys Con Leche"
+    "name_raw": "Chocolates Hersheys Con Leche",
+    "category": "sweets_baking",
+    "price": 5.49,
+    "lang": "es"
   },
   {
     "code": "0829696001005",
@@ -365,7 +497,10 @@
     "name": "Albacore Wild Tuna",
     "image_url": "https://images.openfoodfacts.org/images/products/082/969/600/1005/front_en.24.400.jpg",
     "file": "img/0829696001005.jpg",
-    "brand_raw": "Wild Planet"
+    "brand_raw": "Wild Planet",
+    "category": "pantry",
+    "price": 4.49,
+    "lang": "en"
   },
   {
     "code": "0012000173233",
@@ -374,244 +509,349 @@
     "image_url": "https://images.openfoodfacts.org/images/products/001/200/017/3233/front_en.3.400.jpg",
     "file": "img/0012000173233.jpg",
     "brand_raw": "Pepsi",
-    "name_raw": "Diet soda"
+    "name_raw": "Diet soda",
+    "category": "beverages",
+    "price": 6.99,
+    "lang": "en"
   },
   {
     "code": "0021130046003",
     "brand": "Lucerne",
     "name": "Muenster Cheese Slices",
     "image_url": "https://images.openfoodfacts.org/images/products/002/113/004/6003/front_en.4.400.jpg",
-    "file": "img/0021130046003.jpg"
+    "file": "img/0021130046003.jpg",
+    "category": "dairy",
+    "price": 3.99,
+    "lang": "en"
   },
   {
     "code": "0078742369365",
     "brand": "Great Value",
     "name": "Smoked Paprika",
     "image_url": "https://images.openfoodfacts.org/images/products/007/874/236/9365/front_en.3.400.jpg",
-    "file": "img/0078742369365.jpg"
+    "file": "img/0078742369365.jpg",
+    "category": "sauces_spices",
+    "price": 1.49,
+    "lang": "en"
   },
   {
     "code": "0052100006567",
     "brand": "McCormick",
     "name": "Onion Salt",
     "image_url": "https://images.openfoodfacts.org/images/products/005/210/000/6567/front_da.4.400.jpg",
-    "file": "img/0052100006567.jpg"
+    "file": "img/0052100006567.jpg",
+    "category": "sauces_spices",
+    "price": 4.29,
+    "lang": "da"
   },
   {
     "code": "0042272008018",
     "brand": "Amy's",
     "name": "Pizza Vegan Margherita",
     "image_url": "https://images.openfoodfacts.org/images/products/004/227/200/8018/front_en.12.400.jpg",
-    "file": "img/0042272008018.jpg"
+    "file": "img/0042272008018.jpg",
+    "category": "frozen_meals",
+    "price": 11.24,
+    "lang": "en"
   },
   {
     "code": "0818290010896",
     "brand": "Chobani",
     "name": "Coffee Creamer",
     "image_url": "https://images.openfoodfacts.org/images/products/081/829/001/0896/front_en.102.400.jpg",
-    "file": "img/0818290010896.jpg"
+    "file": "img/0818290010896.jpg",
+    "category": "dairy",
+    "price": 4.99,
+    "lang": "en"
   },
   {
     "code": "0021000658947",
     "brand": "Kraft",
-    "name": "original flavor macaroni & cheese sauce mix",
+    "name": "Original Macaroni & Cheese",
     "image_url": "https://images.openfoodfacts.org/images/products/002/100/065/8947/front_en.42.400.jpg",
-    "file": "img/0021000658947.jpg"
+    "file": "img/0021000658947.jpg",
+    "category": "pantry",
+    "price": 1.99,
+    "lang": "en"
   },
   {
     "code": "0051000153180",
     "brand": "Campbell's",
-    "name": "100% original vegetable juice",
+    "name": "100% Original Vegetable Juice",
     "image_url": "https://images.openfoodfacts.org/images/products/005/100/015/3180/front_en.9.400.jpg",
-    "file": "img/0051000153180.jpg"
+    "file": "img/0051000153180.jpg",
+    "category": "beverages",
+    "price": 4.79,
+    "lang": "en"
   },
   {
     "code": "0024000034216",
     "brand": "Del Monte",
     "name": "Mandarin Oranges Light Syrup",
     "image_url": "https://images.openfoodfacts.org/images/products/002/400/003/4216/front_en.5.400.jpg",
-    "file": "img/0024000034216.jpg"
+    "file": "img/0024000034216.jpg",
+    "category": "pantry",
+    "price": 2.29,
+    "lang": "en"
   },
   {
     "code": "0072554302046",
     "brand": "Nestlé",
-    "name": "Drumstick Mini Mini Drums Vanilla",
+    "name": "Drumstick Mini Vanilla Cones",
     "image_url": "https://images.openfoodfacts.org/images/products/007/255/430/2046/front_en.4.400.jpg",
-    "file": "img/0072554302046.jpg"
+    "file": "img/0072554302046.jpg",
+    "category": "frozen_dessert",
+    "price": 6.99,
+    "lang": "en"
   },
   {
     "code": "0078895740042",
     "brand": "Lee Kum Kee",
-    "name": "16000545 Lkk CHAR siu sauce",
+    "name": "Char Siu Sauce",
     "image_url": "https://images.openfoodfacts.org/images/products/007/889/574/0042/front_en.11.400.jpg",
-    "file": "img/0078895740042.jpg"
+    "file": "img/0078895740042.jpg",
+    "category": "sauces_spices",
+    "price": 4.49,
+    "lang": "en"
   },
   {
     "code": "0014100074441",
     "brand": "Pepperidge Farm",
     "name": "Dublin Shortbread",
     "image_url": "https://images.openfoodfacts.org/images/products/001/410/007/4441/front_en.12.400.jpg",
-    "file": "img/0014100074441.jpg"
+    "file": "img/0014100074441.jpg",
+    "category": "sweets_baking",
+    "price": 4.79,
+    "lang": "en"
   },
   {
     "code": "0071169337139",
     "brand": "Betty Crocker",
     "name": "Fusion Sprinkles",
     "image_url": "https://images.openfoodfacts.org/images/products/007/116/933/7139/front_en.3.400.jpg",
-    "file": "img/0071169337139.jpg"
+    "file": "img/0071169337139.jpg",
+    "category": "sweets_baking",
+    "price": 4.29,
+    "lang": "en"
   },
   {
     "code": "0016000171138",
     "brand": "General Mills",
     "name": "Cinnamon Toast Crunch",
     "image_url": "https://images.openfoodfacts.org/images/products/001/600/017/1138/front_en.42.400.jpg",
-    "file": "img/0016000171138.jpg"
+    "file": "img/0016000171138.jpg",
+    "category": "cereal_bars",
+    "price": 5.29,
+    "lang": "en"
   },
   {
     "code": "0013800551313",
     "brand": "Stouffer's",
     "name": "Classic Lasagna with Meat & Sauce",
     "image_url": "https://images.openfoodfacts.org/images/products/001/380/055/1313/front_en.33.400.jpg",
-    "file": "img/0013800551313.jpg"
+    "file": "img/0013800551313.jpg",
+    "category": "frozen_meals",
+    "price": 18.99,
+    "lang": "en"
   },
   {
     "code": "0077900001840",
     "brand": "Jimmy Dean",
     "name": "Egg Bites Sausage & Three Cheese",
     "image_url": "https://images.openfoodfacts.org/images/products/007/790/000/1840/front_en.42.400.jpg",
-    "file": "img/0077900001840.jpg"
+    "file": "img/0077900001840.jpg",
+    "category": "frozen_meals",
+    "price": 4.99,
+    "lang": "en"
   },
   {
     "code": "0076808008470",
     "brand": "Barilla",
     "name": "Red Lentil Rotini",
     "image_url": "https://images.openfoodfacts.org/images/products/007/680/800/8470/front_en.109.400.jpg",
-    "file": "img/0076808008470.jpg"
+    "file": "img/0076808008470.jpg",
+    "category": "pantry",
+    "price": 3.79,
+    "lang": "en"
   },
   {
     "code": "0041390010408",
     "brand": "Kikkoman",
     "name": "Less Sodium Teriyaki Marinade & Sauce",
     "image_url": "https://images.openfoodfacts.org/images/products/004/139/001/0408/front_en.17.400.jpg",
-    "file": "img/0041390010408.jpg"
+    "file": "img/0041390010408.jpg",
+    "category": "sauces_spices",
+    "price": 4.69,
+    "lang": "en"
   },
   {
     "code": "0021131905323",
     "brand": "Marie Callender's",
     "name": "Meat Loaf & Gravy",
     "image_url": "https://images.openfoodfacts.org/images/products/002/113/190/5323/front_en.11.400.jpg",
-    "file": "img/0021131905323.jpg"
+    "file": "img/0021131905323.jpg",
+    "category": "frozen_meals",
+    "price": 4.49,
+    "lang": "en"
   },
   {
     "code": "0030000061534",
     "brand": "Quaker",
-    "name": "Quaker oatmeal squares cereal cinnamon",
+    "name": "Oatmeal Squares Cereal Cinnamon",
     "image_url": "https://images.openfoodfacts.org/images/products/003/000/006/1534/front_en.4.400.jpg",
-    "file": "img/0030000061534.jpg"
+    "file": "img/0030000061534.jpg",
+    "category": "cereal_bars",
+    "price": 5.99,
+    "lang": "en"
   },
   {
     "code": "0041196110647",
     "brand": "Progresso",
     "name": "Lasagna-Style Soup with Italian Sausage",
     "image_url": "https://images.openfoodfacts.org/images/products/004/119/611/0647/front_en.42.400.jpg",
-    "file": "img/0041196110647.jpg"
+    "file": "img/0041196110647.jpg",
+    "category": "pantry",
+    "price": 3.29,
+    "lang": "en"
   },
   {
     "code": "0013800366047",
     "brand": "Lean Cuisine",
     "name": "Vermont White Cheddar Mac & Cheese",
     "image_url": "https://images.openfoodfacts.org/images/products/001/380/036/6047/front_en.89.400.jpg",
-    "file": "img/0013800366047.jpg"
+    "file": "img/0013800366047.jpg",
+    "category": "frozen_meals",
+    "price": 3.99,
+    "lang": "en"
   },
   {
     "code": "0711381034316",
     "brand": "Stonewall Kitchen",
-    "name": "Bruschetta spread",
+    "name": "Bruschetta Spread",
     "image_url": "https://images.openfoodfacts.org/images/products/071/138/103/4316/front_en.5.400.jpg",
-    "file": "img/0711381034316.jpg"
+    "file": "img/0711381034316.jpg",
+    "category": "sauces_spices",
+    "price": 6.99,
+    "lang": "en"
   },
   {
     "code": "0041512141997",
     "brand": "First Street",
-    "name": "Whole Italian seasoning",
+    "name": "Whole Italian Seasoning",
     "image_url": "https://images.openfoodfacts.org/images/products/004/151/214/1997/front_en.3.400.jpg",
-    "file": "img/0041512141997.jpg"
+    "file": "img/0041512141997.jpg",
+    "category": "sauces_spices",
+    "price": 2.99,
+    "lang": "en"
   },
   {
     "code": "0874875004278",
     "brand": "Sprouts",
     "name": "Turmeric Powder, Organic",
     "image_url": "https://images.openfoodfacts.org/images/products/087/487/500/4278/front_en.3.400.jpg",
-    "file": "img/0874875004278.jpg"
+    "file": "img/0874875004278.jpg",
+    "category": "sauces_spices",
+    "price": 4.99,
+    "lang": "en"
   },
   {
     "code": "0076840002276",
     "brand": "Ben & Jerry's",
     "name": "Mint Chocolate Cookie Non Dairy Frozen Dessert",
     "image_url": "https://images.openfoodfacts.org/images/products/007/684/000/2276/front_en.12.400.jpg",
-    "file": "img/0076840002276.jpg"
+    "file": "img/0076840002276.jpg",
+    "category": "frozen_dessert",
+    "price": 5.57,
+    "lang": "en"
   },
   {
     "code": "0062646070229",
     "brand": "Knorr",
-    "name": "Pork boulillon cubes",
+    "name": "Pork Bouillon Cubes",
     "image_url": "https://images.openfoodfacts.org/images/products/006/264/607/0229/front_fr.3.400.jpg",
-    "file": "img/0062646070229.jpg"
+    "file": "img/0062646070229.jpg",
+    "category": "sauces_spices",
+    "price": 2.49,
+    "lang": "fr"
   },
   {
     "code": "0025000136481",
     "brand": "Coca-Cola",
-    "name": "minute maid mini",
+    "name": "Minute Maid Mini",
     "image_url": "https://images.openfoodfacts.org/images/products/002/500/013/6481/front_en.3.400.jpg",
-    "file": "img/0025000136481.jpg"
+    "file": "img/0025000136481.jpg",
+    "category": "beverages",
+    "price": 3.49,
+    "lang": "en"
   },
   {
     "code": "0071100005721",
     "brand": "Hidden Valley",
-    "name": "Hidden Valley Ranch Dressing Bacon",
+    "name": "Ranch Dressing Bacon",
     "image_url": "https://images.openfoodfacts.org/images/products/007/110/000/5721/front_en.3.400.jpg",
-    "file": "img/0071100005721.jpg"
+    "file": "img/0071100005721.jpg",
+    "category": "sauces_spices",
+    "price": 4.49,
+    "lang": "en"
   },
   {
     "code": "0072655001244",
     "brand": "Healthy Choice",
     "name": "Grilled Chicken & Broccoli Alfredo",
     "image_url": "https://images.openfoodfacts.org/images/products/007/265/500/1244/front_en.141.400.jpg",
-    "file": "img/0072655001244.jpg"
+    "file": "img/0072655001244.jpg",
+    "category": "frozen_meals",
+    "price": 3.99,
+    "lang": "en"
   },
   {
     "code": "0013300602355",
     "brand": "Pillsbury",
-    "name": "pillsbury yellow cake mix",
+    "name": "Yellow Cake Mix",
     "image_url": "https://images.openfoodfacts.org/images/products/001/330/060/2355/front_en.10.400.jpg",
-    "file": "img/0013300602355.jpg"
+    "file": "img/0013300602355.jpg",
+    "category": "sweets_baking",
+    "price": 2.19,
+    "lang": "en"
   },
   {
     "code": "0028400310444",
     "brand": "Lay's",
-    "name": "Sour Cream & Onion Flavored",
+    "name": "Sour Cream & Onion Chips",
     "image_url": "https://images.openfoodfacts.org/images/products/002/840/031/0444/front_en.11.400.jpg",
-    "file": "img/0028400310444.jpg"
+    "file": "img/0028400310444.jpg",
+    "category": "snacks",
+    "price": 4.99,
+    "lang": "en"
   },
   {
     "code": "0025293002289",
     "brand": "Silk",
-    "name": "Silk Coconut Unsweet",
+    "name": "Coconut Unsweetened",
     "image_url": "https://images.openfoodfacts.org/images/products/002/529/300/2289/front_en.40.400.jpg",
-    "file": "img/0025293002289.jpg"
+    "file": "img/0025293002289.jpg",
+    "category": "beverages",
+    "price": 3.99,
+    "lang": "en"
   },
   {
     "code": "0093966010404",
     "brand": "Organic Valley",
     "name": "French Vanilla Creamer",
     "image_url": "https://images.openfoodfacts.org/images/products/009/396/601/0404/front_en.17.400.jpg",
-    "file": "img/0093966010404.jpg"
+    "file": "img/0093966010404.jpg",
+    "category": "dairy",
+    "price": 5.49,
+    "lang": "en"
   },
   {
     "code": "0862871000332",
     "brand": "Caulipower",
     "name": "Roasted Veggie Thin & Crispy Cauliflower Crust Pizza",
     "image_url": "https://images.openfoodfacts.org/images/products/086/287/100/0332/front_en.9.400.jpg",
-    "file": "img/0862871000332.jpg"
+    "file": "img/0862871000332.jpg",
+    "category": "frozen_meals",
+    "price": 8.99,
+    "lang": "en"
   }
 ]

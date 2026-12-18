@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Checkout Challenge</title>
+<meta name="description" content="Multiplayer grocery brand trivia game hosted on a TV screen and played from phones.">
+<meta property="og:title" content="Checkout Challenge">
+<meta property="og:description" content="Multiplayer grocery brand trivia game hosted on a TV screen and played from phones.">
 <style>
 :root{--paper:#d9b98a;--green:#2f4a3a;--red:#b5651d;--dim:#5a4a36;--card:#f4f0e6;--wood:#8a5a2b;--gold:#f1c40f}
 *{box-sizing:border-box}
@@ -15,20 +18,38 @@ p{font-size:20px;line-height:1.4;margin:8px 0}
 button{font:inherit;font-size:22px;padding:14px 22px;border:2px solid var(--green);border-radius:6px;cursor:pointer;background:var(--card);color:var(--green)}
 button.pri{background:var(--green);color:var(--paper)}
 button:disabled{opacity:.4;cursor:not-allowed}
+.btn-sm{font-size:16px;padding:6px 12px}
 input{font:inherit;font-size:24px;padding:10px;border-radius:6px;border:2px solid var(--green);background:var(--card);color:var(--green)}
 .card{background:var(--card);border:6px solid var(--wood);border-radius:6px;padding:18px;margin:12px 0}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.char{background:var(--card);border-radius:6px;padding:10px;text-align:center;cursor:pointer;border:2px solid var(--green)}
+.char{position:relative;background:var(--card);border-radius:6px;padding:10px;text-align:center;cursor:pointer;border:2px solid var(--green)}
 .grid.picker{grid-template-columns:repeat(2,minmax(0,1fr))}
 .char.taken{opacity:.35;cursor:not-allowed}
 .char svg{width:90px;height:auto;display:block;margin:0 auto}
+.kick{position:absolute;top:4px;right:4px;font-size:14px;line-height:1;padding:2px 6px;border-radius:4px;border:1px solid var(--dim);background:var(--paper);color:var(--dim);cursor:pointer}
+.kick:hover{color:var(--red);border-color:var(--red)}
 .who{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--green);border-radius:6px;padding:8px 14px;margin:8px 0;font-size:22px}
 .who svg{width:56px;height:auto;flex:0 0 auto}
-.who .end{margin-left:auto;display:flex;gap:10px;align-items:center}
+.who .end{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .small{font-size:16px;color:var(--dim)}
 .ok{color:var(--green);font-weight:bold}.no{color:var(--red);font-weight:bold}
-.code{font-size:72px;letter-spacing:10px;color:var(--red)}
+.code{font-size:72px;letter-spacing:10px;color:var(--red);line-height:1.1}
+.lobby-top{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.qrbox{background:#fff;border:3px solid var(--green);border-radius:6px;padding:8px;text-align:center;flex:0 0 auto}
+.qrbox svg{display:block;width:148px;height:148px}
+.opts-row{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.opts-row label{display:flex;gap:8px;align-items:center;font-size:18px;cursor:pointer}
+.opts-row input[type=checkbox]{width:20px;height:20px;cursor:pointer}
+.tvhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.chipbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.chip{display:flex;align-items:center;gap:6px;padding:4px 8px;border:2px solid var(--dim);border-radius:6px;background:var(--paper);opacity:.58;font-size:16px}
+.chip.locked{opacity:1;border-color:var(--green);background:#dfe8dc}
+.chip svg{width:30px;height:auto;flex:0 0 auto}
+.chip .ck{color:var(--green);font-weight:bold}
+.chip .xbtn{font-size:13px;padding:1px 5px;border:1px solid var(--dim);background:var(--card);color:var(--dim);border-radius:4px;cursor:pointer;margin-left:2px}
+.chip .xbtn:hover{color:var(--red);border-color:var(--red)}
+.streak{color:var(--red);font-weight:bold;font-size:18px}
 .qwrap{display:flex;gap:28px;align-items:center}
 .qleft{flex:0 0 48%}
 .qleft .pic{max-height:none;width:100%;height:auto}
@@ -37,15 +58,63 @@ input{font:inherit;font-size:24px;padding:10px;border-radius:6px;border:2px soli
 .opt{border:3px solid var(--gold);border-radius:6px;padding:14px;font-size:26px;background:var(--card)}
 .opt b{color:var(--red);margin-right:8px}
 .opt.right{background:var(--green);color:var(--paper)}
+.opt.right b{color:var(--gold)}
 .pic{display:block;margin:0 auto;max-height:42vh;border:2px solid var(--green);border-radius:4px;background:#fff}
 .meter{height:22px;background:#1f4d2b26;margin:14px 0 6px;overflow:hidden}
 .meter div{height:100%;background:var(--red);width:100%}
 .phone{font-size:22px}
 .phone button{width:100%;margin:8px 0;font-size:30px}
+.phone .leave-btn{width:auto;margin:0;padding:4px 10px;font-size:15px}
 .big{font-size:30px}
 table{width:100%;border-collapse:collapse;font-size:26px}
 td{padding:8px;border-bottom:1px solid #1f4d2b33}
 td svg{width:50px;height:auto;vertical-align:middle}
+.order-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pos-num{font-weight:bold;color:var(--red);min-width:26px;text-align:center;font-size:18px}
+.host-warn{background:#f8e2c7;border:2px solid var(--red);border-radius:6px;padding:8px 12px;margin-bottom:10px;color:var(--red);font-size:17px}
+.phone button.opt-btn{font-size:22px;text-align:left;padding:12px 16px}
+.ord-spot{background:var(--paper);border:3px solid var(--green);border-radius:8px;padding:14px;margin-bottom:14px}
+.ord-spot-top{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ord-spot img{width:130px;height:130px;object-fit:contain;background:#fff;border:2px solid var(--green);border-radius:6px;padding:4px}
+.ord-price{font-size:40px;font-weight:bold;color:var(--green);line-height:1.1}
+.ord-badge{display:inline-block;background:var(--green);color:var(--paper);font-size:15px;font-weight:bold;padding:3px 10px;border-radius:4px;margin-bottom:6px}
+.ord-groups{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+.ord-group{flex:1;min-width:220px;background:var(--card);border:2px solid var(--dim);border-radius:6px;padding:10px}
+.ord-group.alive{border-color:var(--green)}
+.ord-group.out{border-color:var(--red)}
+.ord-group h3{margin:0 0 8px;font-size:17px}
+.ord-rev-list{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.ord-rev-row{display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--dim);border-radius:6px;padding:6px 8px;font-size:16px}
+.ord-rev-row img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:4px;flex:0 0 auto}
+.ord-rev-row .ord-info{flex:1;min-width:0}
+.ord-rev-row .ord-sub{font-size:13px;color:var(--dim);margin-top:2px}
+.ord-rev-row.ord-alive{border-color:var(--green);background:#e3ece0}
+.ord-rev-row.ord-out{border-color:var(--red);background:#f9e4ce}
+.ord-rev-row.ord-out .ord-sub{color:var(--red);font-weight:bold}
+.ord-rev-row.ord-muted{opacity:.6;border-style:dashed}
+.ord-pos{font-weight:bold;min-width:42px;text-align:center;font-size:15px;flex:0 0 auto}
+.ord-alive .ord-pos{color:var(--green)}
+.ord-out .ord-pos{color:var(--red)}
+.ord-tag{font-size:13px;font-weight:bold;white-space:nowrap;flex:0 0 auto}
+.ord-alive .ord-tag{color:var(--green)}
+.ord-out .ord-tag{color:var(--red)}
+.ord-muted .ord-tag{color:var(--dim)}
+.ord-mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+@media (max-width:760px){
+  #app{padding:12px}
+  h1{font-size:32px}
+  h2{font-size:24px}
+  .code{font-size:48px;letter-spacing:6px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qwrap{flex-direction:column;gap:16px}
+  .qleft{flex:none;width:100%}
+  .order-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ord-mini-grid{grid-template-columns:1fr}
+  .ord-price{font-size:30px}
+}
+@media (max-width:480px){
+  .order-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -55,6 +124,7 @@ td svg{width:50px;height:auto;vertical-align:middle}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="firebase-config.js"></script>
 <script src="cast.js"></script>
+<script src="qrcode.js"></script>
 <script>
 // ================= Setup =================
 firebase.initializeApp(firebaseConfig);
@@ -76,7 +146,41 @@ const show = h => { $('app').innerHTML = h; };
 const makeCode = () => Array.from({length: 4}, () => LETTERS_CODE[Math.floor(Math.random() * LETTERS_CODE.length)]).join('');
 const sprite = k => spriteSVG(lookOf(k));
 const joinUrl = () => location.href.split('?')[0].replace(/#.*$/, '');
-let QS = null;   // questions, loaded on the TV only
+let QS = null;   // base questions (fallback & original priced order items)
+let POOL = null; // full 80-product library from products.json
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function cleanProductName(brand, name) {
+  const b = (brand || '').trim();
+  let n = (name || '').trim();
+  if (!n) return b;
+  if (b && n.toLowerCase() === b.toLowerCase()) return '';
+  if (b && n.toLowerCase().startsWith(b.toLowerCase() + ' ')) {
+    n = n.slice(b.length).trim();
+  }
+  return n;
+}
+function itemLabel(brand, name) {
+  const b = (brand || '').trim();
+  const n = cleanProductName(b, name);
+  return n ? `${b} ${n}` : b;
+}
+function ordinal(n) {
+  const s = ['th', 'st', 'nd', 'rd'];
+  const v = n % 100;
+  return n + (s[(v - 20) % 10] || s[v] || s[0]);
+}
+function qrSvg(url) {
+  if (typeof qrcode !== 'function') return '';
+  try {
+    const qr = qrcode(0, 'M');
+    qr.addData(url);
+    qr.make();
+    return qr.createSvgTag({scalable: true, margin: 1});
+  } catch {
+    return '';
+  }
+}
+function wrongPenalty(dt) { return -Math.round(pts(dt) / 2); }
 
 // Scoring: speed-based, same for multiple choice and the typed bonus.
 function pts(dt) { return dt < LEAD ? TOP : Math.round(TOP - (TOP - END) * (dt - LEAD) / BAR); }
@@ -96,10 +200,20 @@ function textMatch(given, correct) {
   return lev(g, c) <= Math.max(1, Math.round(c.length / 4));   // allows small misspellings (about 1 letter per 4)
 }
 
-// Ordering round: 60 seconds, 100 points per item in the right place, halved by the end of the minute
+// Ordering round: 60 seconds, 100 points per consecutive item right starting from cheapest; stops at the first mistake
 const ORDER_SECS = 60, ORDER_PER_ITEM = 100;
+const ORDER_STEP_MS = 2400, ORDER_FAST_MS = 1200, ORDER_DONE_SHOW = 6000;
 function winLen(kind) { return kind == 'order' ? ORDER_SECS * 1000 : LEAD + BAR; }
 function inWin(dt, kind) { return dt >= 0 && dt < winLen(kind); }
+function sortOrderItems(items) {
+  return [...(items || [])].sort((a, b) => a.price - b.price);
+}
+function hasPriceTieAt(sortedItems, idx) {
+  const cur = sortedItems[idx];
+  if (!cur) return false;
+  return (idx > 0 && sortedItems[idx - 1].price === cur.price) ||
+         (idx + 1 < sortedItems.length && sortedItems[idx + 1].price === cur.price);
+}
 function orderCorrect(items, codes) {
   const price = {}; items.forEach(x => price[x.code] = x.price);
   const sorted = items.map(x => x.price).sort((a, b) => a - b);
@@ -107,99 +221,559 @@ function orderCorrect(items, codes) {
   codes.forEach((code, k) => { if (price[code] === sorted[k]) c++; });
   return c;
 }
+function orderPrefixStats(items, codes) {
+  const byCode = {};
+  (items || []).forEach(x => { byCode[x.code] = x; });
+  const sorted = sortOrderItems(items);
+  let prefix = 0;
+  let stoppedAt = -1;
+  for (let k = 0; k < sorted.length; k++) {
+    const picked = byCode[codes[k]];
+    const ok = !!(picked && picked.price === sorted[k].price);
+    if (ok) {
+      prefix++;
+    } else {
+      stoppedAt = k;
+      break;
+    }
+  }
+  return { prefix, n: sorted.length, stoppedAt, perfect: sorted.length > 0 && prefix === sorted.length };
+}
+function rankPlayers(playersObj) {
+  const entries = Object.values(playersObj || {}).sort((a, b) => (b.score || 0) - (a.score || 0));
+  const scores = entries.map(p => p.score || 0);
+  return entries.map(p => Object.assign({}, p, { rank: scores.indexOf(p.score || 0) + 1 }));
+}
 function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
 
+// ================= Wake Lock =================
+let WAKE_LOCK = null;
+let WAKE_WANTED = false;
+async function requestWakeLock() {
+  WAKE_WANTED = true;
+  if (!navigator.wakeLock || WAKE_LOCK) return;
+  try {
+    WAKE_LOCK = await navigator.wakeLock.request('screen');
+    WAKE_LOCK.addEventListener('release', () => { WAKE_LOCK = null; });
+  } catch {}
+}
+function releaseWakeLock() {
+  WAKE_WANTED = false;
+  if (WAKE_LOCK) { try { WAKE_LOCK.release(); } catch {} WAKE_LOCK = null; }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && WAKE_WANTED) requestWakeLock();
+});
+
 // ================= Landing =================
-function landing() {
+function landing(prefill) {
+  const code = (prefill || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
   show(`<h1>Checkout Challenge</h1>
   <div class="card"><h2>On the TV</h2><button class="pri big" data-act="host">Host on the TV</button></div>
   <div class="card"><h2>On your phone</h2><p>Type the room code from the TV.</p>
-    <div class="row"><input id="codeIn" maxlength="4" autocomplete="off" placeholder="ABCD" style="text-transform:uppercase;width:200px">
+    <div class="row"><input id="codeIn" maxlength="4" autocomplete="off" placeholder="ABCD" value="${esc(code)}" style="text-transform:uppercase;width:200px">
     <button class="pri big" data-act="join">Join</button></div></div>`);
 }
 
 // ================= TV (host) =================
-const TV = {code: null, phase: 'setup', players: {}, step: 0, answers: {}, qLocal: 0, raf: null, revealT: null, nextT: null};
+const TV = {
+  code: null, phase: 'setup', players: {}, step: 0, answers: {}, qLocal: 0,
+  raf: null, revealT: null, nextT: null, ansRef: null, playersRef: null, connRef: null,
+  hostRef: null, cmdRef: null, settingsRef: null, hostKey: null,
+  runId: 0, gameQs: [], recentCodes: [], orderItems: null, orderRev: 0, orderRevT: null, res: null,
+  preloaded: [], prevAnsCount: 0, lastTickSec: -1, confirmEnd: false,
+  useTypedBonus: false, includeIntl: false, showOptsOnPhone: false
+};
 
-function hostStart() {
-  TV.code = makeCode();
+function detachAnsListener() {
+  if (TV.ansRef) { TV.ansRef.off(); TV.ansRef = null; }
+}
+function detachPlayersListener() {
+  if (TV.playersRef) { TV.playersRef.off(); TV.playersRef = null; }
+}
+function detachConnListener() {
+  if (TV.connRef) { TV.connRef.off(); TV.connRef = null; }
+}
+function detachRoomMetaListeners() {
+  if (TV.hostRef) { TV.hostRef.off(); TV.hostRef = null; }
+  if (TV.cmdRef) { TV.cmdRef.off(); TV.cmdRef = null; }
+  if (TV.settingsRef) { TV.settingsRef.off(); TV.settingsRef = null; }
+}
+function clearTvTimers() {
+  clearTimeout(TV.revealT); TV.revealT = null;
+  clearTimeout(TV.orderRevT); TV.orderRevT = null;
+  clearTimeout(TV.nextT); TV.nextT = null;
+  cancelAnimationFrame(TV.raf); TV.raf = null;
+}
+function preloadImages(items) {
+  TV.preloaded = [];
+  if (typeof Image === 'undefined') return;
+  const seen = new Set();
+  for (const q of items) {
+    const urls = q.items ? q.items.map(x => x.img) : (q.img ? [q.img] : []);
+    for (const u of urls) {
+      if (!u || seen.has(u)) continue;
+      seen.add(u);
+      const im = new Image();
+      im.src = u;
+      TV.preloaded.push(im);
+    }
+  }
+}
+function pickDistractors(target, pool) {
+  const sameCat = pool.filter(x => x.brand.toLowerCase() !== target.brand.toLowerCase() && target.category && x.category === target.category);
+  const sameBrands = shuffle([...new Set(sameCat.map(x => x.brand))]);
+  const picks = sameBrands.slice(0, 3);
+  if (picks.length < 3) {
+    const used = new Set([target.brand.toLowerCase(), ...picks.map(b => b.toLowerCase())]);
+    const otherBrands = shuffle([...new Set(pool.filter(x => !used.has(x.brand.toLowerCase())).map(x => x.brand))]);
+    for (const b of otherBrands) {
+      if (picks.length >= 3) break;
+      picks.push(b);
+    }
+  }
+  return picks;
+}
+function buildGameQuestions() {
+  const orderBase = (QS && QS.items || []).find(q => q.type == 'order');
+  let roundItems = [];
+  let chosenPool = [];
+  if (Array.isArray(POOL) && POOL.length >= 10) {
+    const validAll = POOL.filter(p => p && p.brand && p.file);
+    const eligible = TV.includeIntl ? validAll : validAll.filter(p => !p.lang || p.lang === 'en');
+    const source = eligible.length >= 10 ? eligible : validAll;
+    let avail = source.filter(p => !TV.recentCodes.includes(p.code));
+    if (avail.length < 10) {
+      TV.recentCodes = [];
+      avail = source.slice();
+    }
+    chosenPool = shuffle(avail).slice(0, 10);
+    TV.recentCodes = TV.recentCodes.concat(chosenPool.map(p => p.code));
+    roundItems = chosenPool.map((p, idx) => {
+      const isTyped = TV.useTypedBonus && (idx === 4 || idx === 9);
+      const prodName = cleanProductName(p.brand, p.name) || p.name || '';
+      if (isTyped) {
+        return {
+          id: idx + 1,
+          round: idx < 5 ? 1 : 2,
+          type: 'text',
+          img: p.file,
+          correct: p.brand,
+          product: prodName
+        };
+      }
+      const options = shuffle([p.brand, ...pickDistractors(p, validAll)]);
+      return {
+        id: idx + 1,
+        round: idx < 5 ? 1 : 2,
+        type: 'mc',
+        img: p.file,
+        options,
+        letter: LETTERS[options.indexOf(p.brand)],
+        correct: p.brand,
+        product: prodName
+      };
+    });
+  } else {
+    roundItems = (QS && QS.items || []).filter(q => q.type == 'mc').map((q, idx) => {
+      const isTyped = TV.useTypedBonus && (idx === 4 || idx === 9);
+      const prodName = cleanProductName(q.correct, q.product) || q.product || '';
+      if (isTyped) {
+        return {
+          id: idx + 1,
+          round: idx < 5 ? 1 : 2,
+          type: 'text',
+          img: q.img,
+          correct: q.correct,
+          product: prodName
+        };
+      }
+      const options = shuffle(q.options);
+      return Object.assign({}, q, {
+        id: idx + 1,
+        options,
+        letter: LETTERS[options.indexOf(q.correct)],
+        product: prodName
+      });
+    });
+  }
+  const items = roundItems.slice();
+  const pricedFromChosen = chosenPool.filter(p => typeof p.price === 'number');
+  if (pricedFromChosen.length >= 8) {
+    items.push({
+      type: 'order',
+      round: 'Bonus',
+      title: 'Put these in order from least to most expensive',
+      seconds: ORDER_SECS,
+      estimatedPrices: true,
+      items: pricedFromChosen.map(p => ({
+        code: p.code,
+        brand: p.brand,
+        name: cleanProductName(p.brand, p.name) || p.name || '',
+        img: p.file,
+        price: p.price
+      }))
+    });
+  } else if (orderBase) {
+    items.push(Object.assign({}, orderBase, {
+      items: orderBase.items.map(x => Object.assign({}, x, { name: cleanProductName(x.brand, x.name) || x.name }))
+    }));
+  }
+  return items;
+}
+function activeQs() { return TV.gameQs.length ? TV.gameQs : (QS ? QS.items : []); }
+function mainCount() { return activeQs().filter(q => q.type != 'order').length || 10; }
+function hasPriceTie(items) {
+  const seen = new Set();
+  for (const x of items) { if (seen.has(x.price)) return true; seen.add(x.price); }
+  return false;
+}
+function whoStripHtml() {
+  return `<div class="chipbar" id="whoStrip">${Object.values(TV.players).map(p => {
+    const locked = !!TV.answers[p.key];
+    return `<span class="chip${locked ? ' locked' : ''}" data-pchip="${esc(p.key)}">${sprite(p.key)}<span>${esc(p.name)}</span><span class="ck">${locked ? '✓' : ''}</span><button class="xbtn" title="Remove player" data-act="tv-kick" data-k="${esc(p.key)}">×</button></span>`;
+  }).join('')}</div>`;
+}
+function updateWhoStrip() {
+  const answered = Object.keys(TV.answers).length;
+  const totalPlayers = Object.keys(TV.players).length;
+  const cnt = $('ansCount');
+  if (cnt) cnt.textContent = answered + ' of ' + totalPlayers + (TV.phase == 'order' ? ' locked in' : ' answered');
+  const strip = $('whoStrip');
+  if (!strip) return;
+  for (const chip of strip.querySelectorAll('[data-pchip]')) {
+    const k = chip.dataset.pchip;
+    const locked = !!TV.answers[k];
+    chip.classList.toggle('locked', locked);
+    const ck = chip.querySelector('.ck');
+    if (ck) ck.textContent = locked ? '✓' : '';
+  }
+}
+function hostControlsHtml(showReveal) {
+  return `<div class="row" style="gap:8px">${showReveal ? '<button class="btn-sm" data-act="tv-reveal">Reveal now</button>' : ''}<button class="btn-sm" data-act="music">♪ Music: ${MUS.on ? 'on' : 'off'}</button><button class="btn-sm" data-act="sfx">🔊 SFX: ${MUS.sfx ? 'on' : 'off'}</button></div>`;
+}
+
+async function pickUnusedCode() {
+  for (let attempt = 0; attempt < 10; attempt++) {
+    const code = makeCode();
+    try {
+      const snap = await db.ref(ROOT + code + '/phase').once('value');
+      if (!snap.val()) return code;
+    } catch {
+      return code;
+    }
+  }
+  return makeCode();
+}
+
+function pickNextHost(playersObj, excludeKey) {
+  const remaining = Object.values(playersObj || {}).filter(p => p && p.key !== excludeKey);
+  if (!remaining.length) return null;
+  remaining.sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
+  return remaining[0].key;
+}
+
+async function hostStart() {
+  detachAnsListener();
+  detachPlayersListener();
+  detachConnListener();
+  detachRoomMetaListeners();
+  clearTvTimers();
+  const code = await pickUnusedCode();
+  TV.code = code;
   TV.phase = 'lobby';
-  db.ref(ROOT + TV.code).set({phase: 'lobby'});
-  db.ref(ROOT + TV.code + '/players').on('value', s => {
+  TV.players = {};
+  TV.hostKey = null;
+  TV.recentCodes = [];
+  TV.gameQs = [];
+  TV.confirmEnd = false;
+  requestWakeLock();
+  const roomRef = db.ref(ROOT + TV.code);
+  await roomRef.set({
+    phase: 'lobby',
+    runId: 0,
+    hostOnline: true,
+    ready: !!QS,
+    settings: {
+      useTypedBonus: TV.useTypedBonus,
+      showOptsOnPhone: TV.showOptsOnPhone,
+      includeIntl: TV.includeIntl
+    },
+    createdAt: TS
+  });
+  TV.connRef = db.ref('.info/connected');
+  TV.connRef.on('value', s => {
+    if (!TV.code || s.val() !== true) return;
+    const onlineRef = db.ref(ROOT + TV.code + '/hostOnline');
+    onlineRef.onDisconnect().set(false);
+    onlineRef.set(true);
+  });
+  TV.playersRef = roomRef.child('players');
+  TV.playersRef.on('value', s => {
     TV.players = s.val() || {};
     if (TV.phase == 'lobby') tvRender();
+    else if (TV.phase == 'q' || TV.phase == 'bonus' || TV.phase == 'order') {
+      const strip = $('whoStrip');
+      if (strip) strip.outerHTML = whoStripHtml();
+      updateWhoStrip();
+    }
   });
-  fetch('questions.json', {cache: 'no-store'})
-    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(j => { QS = j; tvRender(); })
-    .catch(err => alert('Could not load questions.json: ' + err.message));
+  TV.hostRef = roomRef.child('hostKey');
+  TV.hostRef.on('value', s => {
+    TV.hostKey = s.val() || null;
+    if (TV.phase == 'lobby') tvRender();
+  });
+  TV.settingsRef = roomRef.child('settings');
+  TV.settingsRef.on('value', s => {
+    const cfg = s.val() || {};
+    TV.useTypedBonus = !!cfg.useTypedBonus;
+    TV.showOptsOnPhone = !!cfg.showOptsOnPhone;
+    TV.includeIntl = !!cfg.includeIntl;
+    if (TV.phase == 'lobby') tvRender();
+  });
+  TV.cmdRef = roomRef.child('cmd');
+  TV.cmdRef.on('value', s => {
+    const cmd = s.val();
+    if (!cmd || !cmd.action) return;
+    if (!TV.hostKey || cmd.by !== TV.hostKey) {
+      roomRef.child('cmd').set(null);
+      return;
+    }
+    roomRef.child('cmd').set(null);
+    if (cmd.action === 'start' && TV.phase == 'lobby' && QS && Object.keys(TV.players).length >= 1) {
+      tvBegin();
+    } else if (cmd.action === 'again' && TV.phase == 'summary') {
+      tvBackToLobby();
+    }
+  });
+  Promise.all([
+    fetch('questions.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
+    fetch('products.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null)
+  ])
+    .then(([j, p]) => {
+      QS = j; POOL = p;
+      if (TV.code) roomRef.update({ready: true});
+      tvRender();
+    })
+    .catch(err => {
+      show(`<h1>Checkout Challenge</h1><div class="card"><p class="no" id="loadErr"></p></div>`);
+      $('loadErr').textContent = 'Could not load questions.json: ' + err.message;
+    });
   tvRender();
 }
 
 function tvRender() {
   const n = Object.keys(TV.players).length;
+  const qs = activeQs();
   if (TV.phase == 'lobby') {
+    const link = joinUrl() + '?code=' + TV.code;
+    const qr = qrSvg(link);
+    const endLabel = TV.confirmEnd ? 'Confirm delete room?' : 'End & delete room';
+    const hostPlayer = TV.hostKey && TV.players[TV.hostKey];
+    const waitMsg = !n
+      ? 'Waiting for players to join… (first player becomes host)'
+      : !QS
+        ? 'Loading questions…'
+        : hostPlayer
+          ? `Waiting for 👑 ${esc(hostPlayer.name)} to start from their phone…`
+          : 'Waiting for the host to start from their phone…';
     show(`<h1>Checkout Challenge</h1>
-    <div class="card"><p>Phones: open <b>${joinUrl()}</b>, tap Join, and type this code:</p>
-      <div class="code">${TV.code}</div></div>
+    <div class="card"><div class="lobby-top">
+      <div style="flex:1;min-width:260px">
+        <p>Phones: scan the QR code, or open <b>${esc(joinUrl())}</b> and enter:</p>
+        <div class="code">${esc(TV.code)}</div>
+      </div>
+      ${qr ? `<div class="qrbox">${qr}<div class="small" style="margin-top:4px">Scan to join</div></div>` : ''}
+    </div></div>
     <div class="card"><h2>Who's in (${n}/8)</h2>
-      <div class="grid">${Object.values(TV.players).map(p => `<div class="char">${sprite(p.key)}<div>${p.name}</div></div>`).join('') || '<p class="small">Waiting for players…</p>'}</div></div>
-    <div class="row"><button class="pri big" data-act="tv-begin" ${QS && n >= 1 ? '' : 'disabled'}>Start game</button><button data-act="music" style="font-size:16px;padding:6px 12px;">♪ Music: ${MUS.on ? 'on' : 'off'}</button></div>`);
+      <div class="grid">${Object.values(TV.players).map(p => `<div class="char"><button class="kick" title="Remove ${esc(p.name)}" data-act="tv-kick" data-k="${esc(p.key)}">×</button>${sprite(p.key)}<div>${p.key === TV.hostKey ? '👑 ' : ''}${esc(p.name)}${p.key === TV.hostKey ? '<div class="small">Host</div>' : ''}</div></div>`).join('') || '<p class="small">Waiting for players…</p>'}</div></div>
+    <div class="card" style="padding:12px 18px"><p style="margin:0;text-align:center">${waitMsg}</p></div>
+    <div class="row">
+      ${hostControlsHtml(false)}
+      <button class="btn-sm" data-act="tv-end" style="margin-left:auto;color:var(--red);border-color:var(--red)">${endLabel}</button>
+    </div>`);
   } else if (TV.phase == 'q' || TV.phase == 'bonus') {
-    const q = QS.items[TV.step];
+    const q = qs[TV.step];
     const answered = Object.keys(TV.answers).length;
-    const head = `<div class="small">${q.round == 'Bonus' ? 'Bonus round' : 'Round ' + q.round + ' · question ' + (TV.step + 1) + ' of 10'} <button data-act="music" style="font-size:16px;padding:6px 12px;float:right">♪ Music: ${MUS.on ? 'on' : 'off'}</button></div>`;
+    const label = TV.phase == 'bonus' ? 'Typed bonus · question ' + (TV.step + 1) + ' of ' + mainCount() : 'Round ' + q.round + ' · question ' + (TV.step + 1) + ' of ' + mainCount();
+    const head = `<div class="tvhead"><div class="small">${label}</div>${hostControlsHtml(true)}</div>`;
     const opts = q.type == 'mc'
-      ? `<div class="tvq">${q.options.map((o, i) => `<div class="opt"><b>${LETTERS[i]}</b>${o}</div>`).join('')}</div>`
-      : `<p class="big" style="text-align:center">Type your answer on your phone.</p>`;
+      ? `<div class="tvq">${q.options.map((o, i) => `<div class="opt"><b>${LETTERS[i]}</b>${esc(o)}</div>`).join('')}</div>`
+      : `<div style="text-align:center"><h2 style="margin-bottom:8px">Name this brand</h2><p class="big">Type your answer on your phone.</p>${q.product ? `<p class="small">${esc(q.product)}</p>` : ''}</div>`;
     show(`${head}
-    <div class="card qwrap"><div class="qleft"><img class="pic" id="pic" src="${q.img}" alt="grocery product" style="filter:blur(28px)">
-      <div class="meter"><div id="bar"></div></div>
-      <p class="small">${answered} of ${n} answered</p></div>
-      <div class="qright">${opts}</div></div>`);
+    <div class="card">
+      <div class="qwrap"><div class="qleft"><img class="pic" id="pic" src="${esc(q.img)}" alt="grocery product" style="filter:blur(28px)">
+        <div class="meter"><div id="bar"></div></div>
+        <p class="small" id="ansCount">${answered} of ${n} answered</p></div>
+        <div class="qright">${opts}</div></div>
+      ${whoStripHtml()}
+    </div>`);
     animate();
   } else if (TV.phase == 'order') {
-    const q = QS.items[TV.step];
+    const q = qs[TV.step];
     const answered = Object.keys(TV.answers).length;
-    const cards = (TV.orderItems || q.items).map(x => `<div style="display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--wood);border-radius:6px;padding:6px 10px"><img src="${x.img}" alt="" style="width:64px;height:64px;object-fit:contain;background:#fff"><span style="font-size:20px">${x.brand} ${x.name}</span></div>`).join('');
-    show(`<div class="small">Bonus round</div>
-    <div class="card"><h2>${q.title}</h2>
-      <p class="big" style="text-align:center">60 seconds. Players drag their phones into order. ${answered} of ${n} locked in.</p>
-      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">${cards}</div></div>`);
+    const cards = (TV.orderItems || q.items).map(x => `<div style="display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--wood);border-radius:6px;padding:6px 10px"><img src="${esc(x.img)}" alt="" style="width:64px;height:64px;object-fit:contain;background:#fff"><span style="font-size:20px">${esc(itemLabel(x.brand, x.name))}</span></div>`).join('');
+    show(`<div class="tvhead"><div class="small">Bonus round</div>${hostControlsHtml(true)}</div>
+    <div class="card"><h2>${esc(q.title)}</h2>
+      <p class="small" style="text-align:center;margin-top:0">${ORDER_PER_ITEM} pts for each right item in a row starting from cheapest — stops at your first mistake.</p>
+      <p class="big" style="text-align:center"><b id="tvCd">${ORDER_SECS} s</b> left · <span id="ansCount">${answered} of ${n} locked in</span></p>
+      <div class="meter"><div id="bar"></div></div>
+      <div class="order-grid">${cards}</div>
+      ${whoStripHtml()}
+    </div>`);
+    animate();
   } else if (TV.phase == 'reveal') {
-    const q = QS.items[TV.step];
+    const q = qs[TV.step];
     const res = TV.res || {};
-    const answerLine = q.type == 'mc' ? `${q.letter}. ${q.correct}` : q.type == 'order' ? '' : q.correct;
-    const sortedList = q.type == 'order' ? `<ol style="font-size:20px">${[...q.items].sort((a, b) => a.price - b.price).map(x => `<li>${x.brand} ${x.name}: $${x.price.toFixed(2)}</li>`).join('')}</ol>` : '';
-    show(`<div class="small">${q.round == 'Bonus' ? 'Bonus round' : 'Round ' + q.round + ' · question ' + (TV.step + 1) + ' of 10'}</div>
-    <div class="card">${q.img ? `<img class="pic" src="${q.img}" alt="grocery product">` : ''}
-      <h2 style="margin-top:12px">${q.type == 'order' ? 'Correct order' : 'Answer: ' + answerLine}</h2>${sortedList}
-      ${Object.values(TV.players).map(p => {
-        const r = res[p.key] || {};
-        const txt = !r.answered ? 'No answer' : r.kind == 'order' ? (r.ok ? '✓ +' + r.delta : '+' + r.delta + ' (' + r.c + ' of ' + r.n + ' in place)') : (r.ok ? '✓ +' + r.delta : '✗ ' + r.delta);
-        return `<div class="who">${sprite(p.key)}<span>${p.name}</span><span class="end"><b class="${r.ok ? 'ok' : 'no'}">${txt}</b><span class="small">total ${p.score || 0}</span></span></div>`;
-      }).join('')}
-    </div>
-    <p class="small" style="text-align:center">${TV.step + 1 >= QS.items.length ? 'Final scores in a few seconds…' : 'Next question in a few seconds…'}</p>`);
+    const playerRows = rankPlayers(TV.players).map(p => {
+      const r = res[p.key] || {};
+      const txt = !r.answered ? 'No answer' : (r.ok ? '✓ +' + r.delta : '✗ ' + r.delta);
+      const streak = (r.streak || 0) >= 2 ? `<span class="streak">🔥 ${r.streak}</span>` : '';
+      return `<div class="who">${sprite(p.key)}<span>${esc(p.name)}</span><span class="end">${streak}<b class="${r.ok ? 'ok' : 'no'}">${txt}</b><span class="small">total ${p.score || 0}</span></span></div>`;
+    }).join('');
+    const nextMsg = TV.step + 1 >= qs.length ? 'Final scores in a few seconds…' : 'Next question in a few seconds…';
+    if (q.type == 'mc') {
+      const opts = `<div class="tvq">${q.options.map((o, i) => `<div class="opt${LETTERS[i] == q.letter ? ' right' : ''}"><b>${LETTERS[i]}</b>${esc(o)}</div>`).join('')}</div>`;
+      const prodLine = q.product ? `<p class="small" style="text-align:center;margin-top:8px">${esc(q.product)}</p>` : '';
+      show(`<div class="tvhead"><div class="small">Round ${q.round} · question ${TV.step + 1} of ${mainCount()}</div>${hostControlsHtml(false)}</div>
+      <div class="card">
+        <div class="qwrap"><div class="qleft"><img class="pic" src="${esc(q.img)}" alt="grocery product">${prodLine}</div>
+        <div class="qright"><h2 style="margin-top:0">Answer: ${esc(q.letter)}. ${esc(q.correct)}</h2>${opts}</div></div>
+        <div style="margin-top:14px">${playerRows}</div>
+      </div>
+      <p class="small" style="text-align:center">${nextMsg}</p>`);
+    } else if (q.type == 'order') {
+      const sorted = sortOrderItems(q.items);
+      const byCode = {};
+      sorted.forEach(x => { byCode[x.code] = x; });
+      const totalItems = sorted.length;
+      const rev = Math.max(1, Math.min(totalItems, TV.orderRev || totalItems));
+      const cur = sorted[rev - 1];
+      const slotLabel = rev === 1 ? '#1 Cheapest' : rev === totalItems ? `#${totalItems} Most expensive` : `#${rev} of ${totalItems}`;
+      const tieNote = hasPriceTieAt(sorted, rev - 1) ? `<div class="small" style="margin-top:4px">Tied at $${cur.price.toFixed(2)} — either order counts!</div>` : '';
+      const allPlayers = Object.values(TV.players);
+      const aliveHere = allPlayers.filter(p => { const r = res[p.key]; return r && r.answered && r.c >= rev; });
+      const stoppedHere = allPlayers.filter(p => { const r = res[p.key]; return r && r.answered && r.stoppedAt === rev - 1; });
+      const aliveChips = aliveHere.length
+        ? `<div class="chipbar" style="margin-top:0">${aliveHere.map(p => `<span class="chip locked">${sprite(p.key)}<span>${esc(p.name)}</span><span class="ck">✓ +${rev * ORDER_PER_ITEM}</span></span>`).join('')}</div>`
+        : `<p class="small" style="margin:0">${rev === 1 ? 'No one got #1 right.' : 'No one still in.'}</p>`;
+      const stoppedChips = stoppedHere.length
+        ? `<div class="chipbar" style="margin-top:0">${stoppedHere.map(p => {
+            const r = res[p.key] || {};
+            const picked = r.codes && byCode[r.codes[rev - 1]];
+            const pickTxt = picked ? `picked ${esc(itemLabel(picked.brand, picked.name))} ($${picked.price.toFixed(2)})` : 'no item';
+            return `<span class="chip" style="opacity:1;border-color:var(--red);background:#f9e4ce">${sprite(p.key)}<span><b>${esc(p.name)}</b> <span class="small">${pickTxt}</span></span></span>`;
+          }).join('')}</div>`
+        : '';
+      const revealedSoFar = sorted.slice(0, rev).map((x, idx) => {
+        const cnt = allPlayers.filter(p => { const r = res[p.key]; return r && r.answered && r.c >= idx + 1; }).length;
+        const isCur = idx === rev - 1;
+        return `<div class="ord-rev-row${isCur ? ' ord-alive' : ''}"><span class="ord-pos">#${idx + 1}</span><img src="${esc(x.img)}" alt=""><div class="ord-info"><b>${esc(itemLabel(x.brand, x.name))}</b><div class="ord-sub">$${x.price.toFixed(2)}</div></div><span class="ord-tag">${cnt} right</span></div>`;
+      }).join('');
+      const liveRows = allPlayers
+        .map(p => {
+          const r = res[p.key] || {};
+          const liveEarned = r.answered ? Math.min(r.c || 0, rev) * ORDER_PER_ITEM : 0;
+          const base = typeof r.baseScore === 'number' ? r.baseScore : ((p.score || 0) - (r.delta || 0));
+          return { p, r, liveEarned, liveTotal: base + liveEarned };
+        })
+        .sort((a, b) => b.liveTotal - a.liveTotal)
+        .map(({ p, r, liveEarned, liveTotal }) => {
+          let cls = 'no', txt = 'No answer';
+          if (r.answered) {
+            if (r.c >= rev) {
+              cls = 'ok';
+              txt = rev === totalItems ? `✓ Perfect! +${liveEarned}` : `✓ #1–#${rev} · +${liveEarned}`;
+            } else {
+              cls = 'no';
+              txt = `✗ Stopped at #${r.stoppedAt + 1} · +${liveEarned}`;
+            }
+          }
+          const streak = (rev === totalItems && (r.streak || 0) >= 2) ? `<span class="streak">🔥 ${r.streak}</span>` : '';
+          return `<div class="who">${sprite(p.key)}<span>${esc(p.name)}</span><span class="end">${streak}<b class="${cls}">${txt}</b><span class="small">total ${liveTotal}</span></span></div>`;
+        }).join('');
+      const ordControls = rev < totalItems
+        ? `<div class="row" style="gap:8px"><button class="btn-sm pri" data-act="tv-ord-next">Next item</button><button class="btn-sm" data-act="tv-ord-all">Show all</button><button class="btn-sm" data-act="music">♪ Music: ${MUS.on ? 'on' : 'off'}</button><button class="btn-sm" data-act="sfx">🔊 SFX: ${MUS.sfx ? 'on' : 'off'}</button></div>`
+        : `<div class="row" style="gap:8px"><button class="btn-sm pri" data-act="tv-next">${TV.step + 1 >= qs.length ? 'Final scores' : 'Next'}</button><button class="btn-sm" data-act="music">♪ Music: ${MUS.on ? 'on' : 'off'}</button><button class="btn-sm" data-act="sfx">🔊 SFX: ${MUS.sfx ? 'on' : 'off'}</button></div>`;
+      const notes = [];
+      if (hasPriceTie(q.items)) notes.push('Tied prices count in either order.');
+      if (q.estimatedPrices) notes.push('Prices are approximate retail estimates.');
+      const noteLine = notes.length ? `<p class="small" style="margin:6px 0 0">${notes.join(' ')}</p>` : '';
+      const footMsg = rev < totalItems ? `Revealing #${rev + 1} next… (check your phone for your picks)` : nextMsg;
+      show(`<div class="tvhead"><div class="small">Bonus round · revealing #${rev} of ${totalItems}</div>${ordControls}</div>
+      <div class="card">
+        <div class="ord-spot">
+          <div class="ord-spot-top">
+            <img src="${esc(cur.img)}" alt="${esc(itemLabel(cur.brand, cur.name))}">
+            <div style="flex:1;min-width:200px">
+              <div class="ord-badge">${slotLabel}</div>
+              <h2 style="margin:0">${esc(itemLabel(cur.brand, cur.name))}</h2>
+              <div class="ord-price">$${cur.price.toFixed(2)}</div>
+              ${tieNote}
+            </div>
+          </div>
+          <div class="ord-groups">
+            <div class="ord-group alive"><h3 class="ok">Still in (${aliveHere.length})</h3>${aliveChips}</div>
+            ${stoppedHere.length ? `<div class="ord-group out"><h3 class="no">Stopped at #${rev} (${stoppedHere.length})</h3>${stoppedChips}</div>` : ''}
+          </div>
+        </div>
+        <h3 style="margin:10px 0 4px">Order revealed so far (${rev}/${totalItems})</h3>
+        <div class="ord-mini-grid">${revealedSoFar}</div>
+        ${noteLine}
+        <div style="margin-top:12px">${liveRows}</div>
+      </div>
+      <p class="small" style="text-align:center">${footMsg}</p>`);
+    } else {
+      const prodLine = q.product ? `<p class="small" style="text-align:center;margin-top:6px">${esc(q.product)}</p>` : '';
+      show(`<div class="tvhead"><div class="small">Typed bonus · question ${TV.step + 1} of ${mainCount()}</div>${hostControlsHtml(false)}</div>
+      <div class="card">${q.img ? `<img class="pic" src="${esc(q.img)}" alt="grocery product">` : ''}${prodLine}
+        <h2 style="margin-top:12px;text-align:center">Answer: ${esc(q.correct)}</h2>${playerRows}</div>
+      <p class="small" style="text-align:center">${nextMsg}</p>`);
+    }
   } else if (TV.phase == 'summary') {
     musicStop();
-    const ranked = Object.values(TV.players).sort((a, b) => (b.score || 0) - (a.score || 0));
+    const ranked = rankPlayers(TV.players);
+    const endLabel = TV.confirmEnd ? 'Confirm delete room?' : 'End & delete room';
     show(`<h1>Final Scores</h1><div class="card"><table>
-      ${ranked.map((p, i) => `<tr><td style="width:60px">${i + 1}</td><td>${sprite(p.key)}</td><td>${p.name}</td><td style="text-align:right"><b>${p.score || 0}</b></td></tr>`).join('')}
+      ${ranked.map(p => `<tr><td style="width:60px">${p.rank}</td><td>${sprite(p.key)}</td><td>${esc(p.name)}</td><td style="text-align:right"><b>${p.score || 0}</b></td></tr>`).join('')}
       </table></div>
-      <div class="row"><button class="pri" data-act="tv-again">Back to lobby</button></div>`);
+      <div class="row">
+        <button class="pri" data-act="tv-again">Back to lobby</button>
+        ${hostControlsHtml(false)}
+        <button class="btn-sm" data-act="tv-end" style="margin-left:auto;color:var(--red);border-color:var(--red)">${endLabel}</button>
+      </div>`);
   }
 }
 
 function animate() {
   cancelAnimationFrame(TV.raf);
   const step = () => {
+    if (TV.phase == 'order') {
+      const el = Date.now() - TV.qLocal;
+      const total = ORDER_SECS * 1000;
+      const bar = $('bar');
+      if (bar) bar.style.width = (Math.max(0, 1 - el / total) * 100) + '%';
+      const secsLeft = Math.max(0, Math.ceil((total - el) / 1000));
+      const cd = $('tvCd');
+      if (cd) cd.textContent = secsLeft + ' s';
+      if (secsLeft <= 5 && secsLeft > 0 && secsLeft !== TV.lastTickSec) {
+        TV.lastTickSec = secsLeft;
+        sfxTick();
+      }
+      TV.raf = requestAnimationFrame(step);
+      return;
+    }
     if (TV.phase != 'q' && TV.phase != 'bonus') return;
     const el = Date.now() - TV.qLocal;
     const bar = $('bar');
     if (bar) {
       const f = el < LEAD ? 1 : Math.max(0, 1 - (el - LEAD) / BAR);
       bar.style.width = (f * 100) + '%';
+    }
+    const secsLeft = Math.max(0, Math.ceil((LEAD + BAR - el) / 1000));
+    if (secsLeft <= 3 && secsLeft > 0 && secsLeft !== TV.lastTickSec) {
+      TV.lastTickSec = secsLeft;
+      sfxTick();
     }
     // photo starts blurred and clears as the meter drains; sharp by 1 s left
     const pic = $('pic');
@@ -212,21 +786,55 @@ function animate() {
   step();
 }
 
-// ================= Background music (synthesized loop, TV only) =================
-const MUS = {ctx: null, master: null, on: true, t: 0, step: 0, timer: null};
+// ================= Background music & SFX (Web Audio, TV only) =================
+const MUS = {ctx: null, master: null, sfxGain: null, on: true, sfx: true, t: 0, step: 0, timer: null};
 const MEL = [[72,0,76,79,76,0,74,72],[71,0,74,76,74,0,71,67],[72,0,76,79,81,0,79,76],[77,0,76,72,69,0,72,0]];
 const BASS = [36,31,33,29];
 const PAD = [[48,52,55],[43,47,50],[45,48,52],[41,45,48]];
 const EIGHTH = 0.3; // seconds per step, about 100 bpm
 const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
-function note(type, freq, start, dur, gain) {
+function ensureAudio() {
+  if (!MUS.ctx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    MUS.ctx = new AC();
+    MUS.master = MUS.ctx.createGain();
+    MUS.master.gain.value = MUS.on ? 0.8 : 0;
+    MUS.master.connect(MUS.ctx.destination);
+    MUS.sfxGain = MUS.ctx.createGain();
+    MUS.sfxGain.gain.value = MUS.sfx ? 0.9 : 0;
+    MUS.sfxGain.connect(MUS.ctx.destination);
+  }
+  if (MUS.ctx.state === 'suspended') MUS.ctx.resume();
+  return true;
+}
+function note(type, freq, start, dur, gain, dest) {
   const o = MUS.ctx.createOscillator(), g = MUS.ctx.createGain();
   o.type = type; o.frequency.value = freq;
   g.gain.setValueAtTime(0, start);
   g.gain.linearRampToValueAtTime(gain, start + 0.01);
   g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
-  o.connect(g).connect(MUS.master);
+  o.connect(g).connect(dest || MUS.master);
   o.start(start); o.stop(start + dur + 0.05);
+}
+function sfxTone(type, freq, dur, gain, delay) {
+  if (!MUS.sfx || !ensureAudio()) return;
+  note(type, freq, MUS.ctx.currentTime + (delay || 0), dur, gain, MUS.sfxGain);
+}
+function sfxLock() { sfxTone('triangle', 660, 0.09, 0.16, 0); sfxTone('triangle', 880, 0.12, 0.12, 0.05); }
+function sfxTick() { sfxTone('square', 920, 0.04, 0.06, 0); }
+function sfxReveal(anyRight) {
+  if (anyRight) {
+    sfxTone('triangle', 523.25, 0.25, 0.16, 0);
+    sfxTone('triangle', 659.25, 0.25, 0.16, 0.07);
+    sfxTone('triangle', 783.99, 0.35, 0.18, 0.14);
+  } else {
+    sfxTone('sawtooth', 196, 0.28, 0.12, 0);
+    sfxTone('sawtooth', 164.81, 0.35, 0.12, 0.1);
+  }
+}
+function sfxFanfare() {
+  [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => sfxTone('triangle', f, 0.45, 0.18, i * 0.11));
 }
 function musicSchedule() {
   while (MUS.t < MUS.ctx.currentTime + 0.3) {
@@ -239,15 +847,8 @@ function musicSchedule() {
   }
 }
 function musicStart() {
-  if (!MUS.ctx) {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    MUS.ctx = new AC();
-    MUS.master = MUS.ctx.createGain();
-    MUS.master.gain.value = 0.8;
-    MUS.master.connect(MUS.ctx.destination);
-  }
-  if (MUS.ctx.state === 'suspended') MUS.ctx.resume();
+  if (!ensureAudio()) return;
+  if (!MUS.on) return;
   if (MUS.timer) return;
   MUS.t = MUS.ctx.currentTime + 0.1; MUS.step = 0;
   MUS.timer = setInterval(musicSchedule, 100);
@@ -259,88 +860,290 @@ function musicStop() {
 function musicToggle() {
   MUS.on = !MUS.on;
   if (MUS.master) MUS.master.gain.value = MUS.on ? 0.8 : 0;
-  if (MUS.on && MUS.timer === null && TV.phase !== 'summary') musicStart();
-  tvRender();
+  if (MUS.on && MUS.timer === null && TV.phase !== 'summary' && TV.phase !== 'lobby') musicStart();
+  if (!MUS.on) musicStop();
+  updateAudioButtons();
+}
+function sfxToggle() {
+  MUS.sfx = !MUS.sfx;
+  if (MUS.sfxGain) MUS.sfxGain.gain.value = MUS.sfx ? 0.9 : 0;
+  if (MUS.sfx) sfxLock();
+  updateAudioButtons();
+}
+function updateAudioButtons() {
+  document.querySelectorAll('[data-act="music"]').forEach(b => { b.textContent = `♪ Music: ${MUS.on ? 'on' : 'off'}`; });
+  document.querySelectorAll('[data-act="sfx"]').forEach(b => { b.textContent = `🔊 SFX: ${MUS.sfx ? 'on' : 'off'}`; });
 }
 
-function tvBegin() {
+async function tvBegin() {
   if (!QS || Object.keys(TV.players).length < 1) return;
-  db.ref(ROOT + TV.code + '/players').once('value', s => {
-    const scores = {};
-    Object.keys(s.val() || {}).forEach(k => scores[k + '/score'] = 0);
-    db.ref(ROOT + TV.code + '/players').update(scores);
+  detachAnsListener();
+  clearTvTimers();
+  TV.confirmEnd = false;
+  TV.runId += 1;
+  const runId = TV.runId;
+  TV.gameQs = buildGameQuestions();
+  preloadImages(TV.gameQs);
+  const rootRef = db.ref(ROOT + TV.code);
+  const snap = await rootRef.child('players').once('value');
+  if (TV.runId !== runId) return;
+  const upd = {ans: null, qs: null, res: null, orderItems: null, orderRev: null, currentOpts: null, runId, hostOnline: true};
+  Object.keys(snap.val() || {}).forEach(k => {
+    upd['players/' + k + '/score'] = 0;
+    upd['players/' + k + '/streak'] = 0;
   });
+  await rootRef.update(upd);
+  if (TV.runId !== runId) return;
+  Object.keys(TV.players).forEach(k => { TV.players[k] = Object.assign({}, TV.players[k], {score: 0, streak: 0}); });
+  ensureAudio();
   musicStart();
   tvQuestion(0);
 }
 
-function tvQuestion(i) {
-  TV.step = i;
+function tvBackToLobby() {
+  detachAnsListener();
+  clearTvTimers();
+  TV.confirmEnd = false;
+  TV.runId += 1;
+  TV.phase = 'lobby';
   TV.answers = {};
   TV.res = null;
-  const q = QS.items[i];
+  TV.orderItems = null;
+  TV.orderRev = 0;
+  db.ref(ROOT + TV.code).update({phase: 'lobby', ans: null, qs: null, res: null, orderItems: null, orderRev: null, currentOpts: null});
+  tvRender();
+}
+
+function tvEndRoom() {
+  if (!TV.confirmEnd) {
+    TV.confirmEnd = true;
+    tvRender();
+    return;
+  }
+  const code = TV.code;
+  detachAnsListener();
+  detachPlayersListener();
+  detachConnListener();
+  detachRoomMetaListeners();
+  clearTvTimers();
+  musicStop();
+  releaseWakeLock();
+  TV.runId += 1;
+  TV.code = null;
+  TV.phase = 'setup';
+  TV.players = {};
+  TV.hostKey = null;
+  TV.answers = {};
+  TV.res = null;
+  TV.orderItems = null;
+  TV.orderRev = 0;
+  TV.confirmEnd = false;
+  if (code) db.ref(ROOT + code).remove();
+  landing();
+}
+
+async function tvKick(k) {
+  if (!TV.code || !k || !TV.players[k]) return;
+  const nextPlayers = Object.assign({}, TV.players);
+  delete nextPlayers[k];
+  const upd = {};
+  upd['players/' + k] = null;
+  if (TV.hostKey === k) {
+    const nextHost = pickNextHost(nextPlayers);
+    TV.hostKey = nextHost;
+    upd.hostKey = nextHost;
+  }
+  TV.players = nextPlayers;
+  await db.ref(ROOT + TV.code).update(upd);
+  if (TV.phase == 'lobby') {
+    tvRender();
+  } else if (TV.phase == 'q' || TV.phase == 'bonus' || TV.phase == 'order') {
+    const remaining = Object.keys(TV.players).length;
+    if (remaining === 0) {
+      tvBackToLobby();
+      return;
+    }
+    const strip = $('whoStrip');
+    if (strip) strip.outerHTML = whoStripHtml();
+    updateWhoStrip();
+    const answered = Object.keys(TV.answers).filter(pk => TV.players[pk]).length;
+    if (answered >= remaining) reveal();
+  }
+}
+
+function tvQuestion(i) {
+  detachAnsListener();
+  clearTvTimers();
+  const runId = TV.runId;
+  TV.step = i;
+  TV.answers = {};
+  TV.prevAnsCount = 0;
+  TV.lastTickSec = -1;
+  TV.res = null;
+  TV.orderRev = 0;
+  const q = activeQs()[i];
   TV.phase = q.type == 'order' ? 'order' : q.type == 'text' ? 'bonus' : 'q';
   TV.orderItems = q.type == 'order' ? shuffle(q.items) : null;
   const ref = db.ref(ROOT + TV.code);
-  ref.update({phase: TV.phase, step: i, orderItems: TV.orderItems});
+  const currentOpts = (TV.showOptsOnPhone && q.type == 'mc') ? q.options : null;
+  ref.update({phase: TV.phase, step: i, orderItems: TV.orderItems, orderRev: null, currentOpts, runId});
   ref.child('qs/' + i).set({start: TS});
-  db.ref(ROOT + TV.code + '/ans/' + i).on('value', s => {
+  const ansRef = ref.child('ans/' + i);
+  TV.ansRef = ansRef;
+  ansRef.on('value', s => {
+    if (TV.runId !== runId || TV.step !== i) return;
     TV.answers = s.val() || {};
     const open = TV.phase == 'q' || TV.phase == 'bonus' || TV.phase == 'order';
-    if (open && Object.keys(TV.answers).length >= Object.keys(TV.players).length) reveal();
-    else if (open) tvRender();
+    if (!open) return;
+    const answered = Object.keys(TV.answers).filter(k => TV.players[k]).length;
+    if (answered > TV.prevAnsCount) sfxLock();
+    TV.prevAnsCount = answered;
+    const totalPlayers = Object.keys(TV.players).length;
+    if (totalPlayers > 0 && answered >= totalPlayers) {
+      reveal();
+    } else {
+      updateWhoStrip();
+    }
   });
   TV.qLocal = Date.now();
-  clearTimeout(TV.revealT);
-  TV.revealT = setTimeout(reveal, winLen(q.type == 'order' ? 'order' : 'q') + 300);
+  TV.revealT = setTimeout(() => { if (TV.runId === runId && TV.step === i) reveal(); }, winLen(q.type == 'order' ? 'order' : 'q') + 300);
   tvRender();
 }
 
 async function reveal() {
   if (TV.phase != 'q' && TV.phase != 'bonus' && TV.phase != 'order') return;
+  const runId = TV.runId;
+  const i = TV.step;
+  const q = activeQs()[i];
+  detachAnsListener();
   TV.phase = 'reveal';
-  clearTimeout(TV.revealT);
-  cancelAnimationFrame(TV.raf);
-  const i = TV.step, q = QS.items[i];
+  clearTvTimers();
   const root = (await db.ref(ROOT + TV.code).once('value')).val() || {};
+  if (TV.runId !== runId || TV.step !== i) return;
   const start = (root.qs && root.qs[i] && root.qs[i].start) || 0;
   const ans = (root.ans && root.ans[i]) || {};
   const players = root.players || {};
   const res = {}, upd = {};
+  let anyRight = false;
+  const newScores = {};
+  const sortedOrder = q.type == 'order' ? sortOrderItems(q.items) : [];
   Object.keys(players).forEach(k => {
     const p = players[k], a = ans[k];
-    let r = {answered: false, ok: false, delta: 0};
+    const baseScore = p.score || 0;
+    let r = q.type == 'order'
+      ? {answered: false, kind: 'order', ok: false, delta: 0, c: 0, n: sortedOrder.length, stoppedAt: -1, codes: [], baseScore}
+      : {answered: false, ok: false, delta: 0};
     if (a && a.t !== undefined) {
       const dt = a.t - start;
       if (q.type == 'order') {
         if (inWin(dt, 'order') && Array.isArray(a.v)) {
-          const c = orderCorrect(q.items, a.v);
-          const f = 1 - 0.5 * Math.min(dt, ORDER_SECS * 1000) / (ORDER_SECS * 1000);
-          r = {answered: true, kind: 'order', ok: c == q.items.length, delta: Math.round(c * ORDER_PER_ITEM * f), c, n: q.items.length, dt};
+          const st = orderPrefixStats(q.items, a.v);
+          r = {answered: true, kind: 'order', ok: st.perfect, delta: st.prefix * ORDER_PER_ITEM, c: st.prefix, n: st.n, stoppedAt: st.stoppedAt, codes: a.v.slice(), baseScore, dt};
         }
       } else if (inWin(dt, 'q')) {
         const ok = q.type == 'text' ? textMatch(a.v, q.correct) : a.v == q.letter;
         const pt = pts(dt);
-        r = {answered: true, ok, delta: ok ? pt : -pt, v: a.v, dt};
+        r = {answered: true, ok, delta: ok ? pt : wrongPenalty(dt), v: a.v, dt};
       }
     }
+    if (r.ok) anyRight = true;
+    const prevStreak = p.streak || 0;
+    const streak = r.ok ? prevStreak + 1 : 0;
+    const score = baseScore + r.delta;
+    r.streak = streak;
+    newScores[k] = score;
     res[k] = r;
-    upd['players/' + k + '/score'] = (p.score || 0) + r.delta;
-    TV.players[k] = Object.assign({}, p, {score: (p.score || 0) + r.delta});
+    upd['players/' + k + '/score'] = score;
+    upd['players/' + k + '/streak'] = streak;
+    TV.players[k] = Object.assign({}, p, {score, streak});
   });
+  const sortedScores = Object.values(newScores).sort((a, b) => b - a);
+  const totalPlayers = sortedScores.length;
+  Object.keys(res).forEach(k => {
+    res[k].rank = sortedScores.indexOf(newScores[k]) + 1;
+    res[k].totalPlayers = totalPlayers;
+  });
+  const meta = {
+    type: q.type,
+    answer: q.type == 'order' ? 'Correct order' : q.correct,
+    letter: q.letter || '',
+    product: q.product || ''
+  };
+  if (q.type == 'order') {
+    meta.hasTie = hasPriceTie(q.items);
+    meta.estimatedPrices = !!q.estimatedPrices;
+    meta.sortedItems = sortedOrder.map(x => ({ code: x.code, brand: x.brand, name: x.name, img: x.img, price: x.price }));
+  }
   TV.res = res;
-  await db.ref(ROOT + TV.code + '/res/' + i).set(res);
+  TV.orderRev = q.type == 'order' ? 1 : 0;
+  await db.ref(ROOT + TV.code + '/res/' + i).set(Object.assign({_meta: meta}, res));
+  if (TV.runId !== runId || TV.step !== i) return;
+  if (q.type == 'order') upd.orderRev = 1;
   await db.ref(ROOT + TV.code).update(Object.assign(upd, {phase: 'reveal', step: i}));
+  if (TV.runId !== runId || TV.step !== i) return;
+  if (q.type == 'order') {
+    const anyAlive = Object.values(res).some(r => r.answered && r.c >= 1);
+    sfxReveal(anyAlive);
+    tvRender();
+    scheduleOrderStep(runId, i, sortedOrder.length);
+  } else {
+    sfxReveal(anyRight);
+    tvRender();
+    TV.nextT = setTimeout(() => { if (TV.runId === runId && TV.step === i) tvNext(); }, REVEAL_SHOW);
+  }
+}
+
+function scheduleOrderStep(runId, stepIdx, totalItems) {
+  clearTimeout(TV.orderRevT); TV.orderRevT = null;
+  clearTimeout(TV.nextT); TV.nextT = null;
+  if (TV.phase !== 'reveal' || TV.runId !== runId || TV.step !== stepIdx) return;
+  if (TV.orderRev < totalItems) {
+    const anyAlive = Object.values(TV.res || {}).some(r => r.answered && r.c >= TV.orderRev);
+    TV.orderRevT = setTimeout(() => {
+      if (TV.phase === 'reveal' && TV.runId === runId && TV.step === stepIdx) {
+        orderRevealStep(TV.orderRev + 1);
+      }
+    }, anyAlive ? ORDER_STEP_MS : ORDER_FAST_MS);
+  } else {
+    TV.nextT = setTimeout(() => {
+      if (TV.phase === 'reveal' && TV.runId === runId && TV.step === stepIdx) tvNext();
+    }, ORDER_DONE_SHOW);
+  }
+}
+
+function orderRevealStep(nextRev) {
+  if (TV.phase !== 'reveal') return;
+  const q = activeQs()[TV.step];
+  if (!q || q.type !== 'order') return;
+  const totalItems = q.items.length;
+  const rev = Math.max(1, Math.min(totalItems, nextRev));
+  if (rev === TV.orderRev) return;
+  clearTimeout(TV.orderRevT); TV.orderRevT = null;
+  clearTimeout(TV.nextT); TV.nextT = null;
+  TV.orderRev = rev;
+  if (TV.code) db.ref(ROOT + TV.code + '/orderRev').set(rev);
+  const anyAlive = Object.values(TV.res || {}).some(r => r.answered && r.c >= rev);
+  if (rev === totalItems && anyAlive) sfxReveal(true);
+  else if (anyAlive) sfxLock();
+  else sfxTone('sawtooth', 190, 0.16, 0.1, 0);
   tvRender();
-  clearTimeout(TV.nextT);
-  TV.nextT = setTimeout(tvNext, REVEAL_SHOW);
+  scheduleOrderStep(TV.runId, TV.step, totalItems);
+}
+
+function orderRevealAll() {
+  if (TV.phase !== 'reveal') return;
+  const q = activeQs()[TV.step];
+  if (!q || q.type !== 'order') return;
+  orderRevealStep(q.items.length);
 }
 
 function tvNext() {
-  clearTimeout(TV.nextT);
-  if (TV.step + 1 >= QS.items.length) {
+  clearTvTimers();
+  if (TV.step + 1 >= activeQs().length) {
+    detachAnsListener();
     TV.phase = 'summary';
     db.ref(ROOT + TV.code).update({phase: 'summary'});
+    sfxFanfare();
     tvRender();
     return;
   }
@@ -348,20 +1151,53 @@ function tvNext() {
 }
 
 // ================= Phones =================
-const PH = {code: null, me: null, state: {}, offset: 0, win: null, tick: null};
+const PH = {code: null, me: null, state: {}, offset: 0, win: null, tick: null, stateRef: null, offsetRef: null, wasIn: false};
+
+function detachPhoneListeners() {
+  if (PH.stateRef) { PH.stateRef.off(); PH.stateRef = null; }
+  if (PH.offsetRef) { PH.offsetRef.off(); PH.offsetRef = null; }
+  clearInterval(PH.tick); PH.tick = null;
+}
 
 function phoneJoin(code) {
-  code = (code || '').trim().toUpperCase();
+  code = (code || '').trim().toUpperCase().replace(/[^A-Z]/g, '');
   if (code.length < 4) return;
+  detachPhoneListeners();
   PH.code = code;
   PH.me = localStorage.getItem('brandguess-me-' + code) || null;
-  db.ref('.info/serverTimeOffset').on('value', s => { PH.offset = s.val() || 0; });
-  db.ref(ROOT + code).on('value', s => {
+  PH.wasIn = false;
+  requestWakeLock();
+  PH.offsetRef = db.ref('.info/serverTimeOffset');
+  PH.offsetRef.on('value', s => { PH.offset = s.val() || 0; });
+  PH.stateRef = db.ref(ROOT + code);
+  PH.stateRef.on('value', s => {
     PH.state = s.val() || {};
     phoneRender();
   });
-  clearInterval(PH.tick);
   PH.tick = setInterval(phoneWatch, 250);
+}
+
+function phoneLeave() {
+  const code = PH.code, me = PH.me, st = PH.state || {};
+  if (code && me && st.players && st.players[me]) {
+    const upd = {};
+    upd['players/' + me] = null;
+    if (st.hostKey === me) {
+      upd.hostKey = pickNextHost(st.players, me);
+    }
+    db.ref(ROOT + code).update(upd);
+  }
+  if (code) {
+    try { localStorage.removeItem('brandguess-me-' + code); } catch {}
+  }
+  detachPhoneListeners();
+  releaseWakeLock();
+  PH.code = null;
+  PH.me = null;
+  PH.state = {};
+  PH.wasIn = false;
+  PH.orderStep = null;
+  landing();
 }
 
 function serverNow() { return Date.now() + PH.offset; }
@@ -390,24 +1226,50 @@ function phoneWatch() {
 function phoneRender() {
   const st = PH.state, me = PH.me, code = PH.code;
   if (!st.phase) {
-    show(`<div class="card phone"><h2>No game with code ${code}</h2><p>Check the code on the TV.</p></div>`);
+    const msg = PH.wasIn ? 'Room closed' : `No game with code ${esc(code)}`;
+    const sub = PH.wasIn ? 'The host ended this game.' : 'Check the code on the TV.';
+    show(`<div class="card phone"><h2>${msg}</h2><p>${sub}</p><button class="pri" data-act="ph-leave">Back to home</button></div>`);
     return;
   }
   const players = st.players || {};
   if (!me || !players[me]) {
+    if (PH.wasIn) {
+      show(`<div class="card phone"><h2>You were removed from this room</h2><p>Rejoin with a new code if needed.</p><button class="pri" data-act="ph-leave">Back to home</button></div>`);
+      return;
+    }
     if (st.phase != 'lobby') {
-      show(`<div class="card phone"><h2>This game already started</h2><p>Ask the host for a new code.</p></div>`);
+      show(`<div class="card phone"><h2>This game already started</h2><p>Ask the host for a new code.</p><button class="pri" data-act="ph-leave">Back to home</button></div>`);
       return;
     }
     show(`<div class="card phone"><h2>Pick your shopper</h2>
       <div class="grid picker">${CH.map(([k, n, look]) => `<div class="char ${players[k] ? 'taken' : ''}" data-act="ph-claim" data-k="${k}">${spriteSVG(look)}<div>${n}</div></div>`).join('')}</div>
-      <p id="claimErr" class="no"></p></div>`);
+      <p id="claimErr" class="no"></p>
+      <button class="btn-sm" data-act="ph-leave" style="width:auto;font-size:16px">Leave room</button></div>`);
     return;
   }
+  PH.wasIn = true;
+  if (st.phase != 'order') { PH.orderStep = null; }
   const p = players[me];
-  const head = `<div class="who">${sprite(me)}<span>${p.name}</span><span class="end"><b>${p.score || 0} pts</b></span></div>`;
+  const isHost = st.hostKey === me;
+  const hostName = (st.hostKey && players[st.hostKey]) ? players[st.hostKey].name : 'the host';
+  const hostWarn = st.hostOnline === false ? `<div class="host-warn">TV disconnected — waiting to reconnect…</div>` : '';
+  const head = `${hostWarn}<div class="who">${sprite(me)}<span>${isHost ? '👑 ' : ''}${esc(p.name)}</span><span class="end"><b>${p.score || 0} pts</b><button class="leave-btn" data-act="ph-leave">Leave</button></span></div>`;
   if (st.phase == 'lobby') {
-    show(`<div class="card phone">${head}<p>You're in. Waiting for the host to start.</p></div>`);
+    if (isHost) {
+      const cfg = st.settings || {};
+      const canStart = !!st.ready && Object.keys(players).length >= 1;
+      show(`<div class="card phone">${head}
+        <p class="ok">👑 You're the host!</p>
+        <div class="opts-row" style="flex-direction:column;align-items:flex-start;gap:10px;margin:12px 0">
+          <label><input type="checkbox" id="optTyped" ${cfg.useTypedBonus ? 'checked' : ''}> Typed bonus rounds (Q5 &amp; Q10)</label>
+          <label><input type="checkbox" id="optPhoneOpts" ${cfg.showOptsOnPhone ? 'checked' : ''}> Show brand names on phones</label>
+          <label><input type="checkbox" id="optIntl" ${cfg.includeIntl ? 'checked' : ''}> Include non-English labels</label>
+        </div>
+        <button class="pri" data-act="ph-start" ${canStart ? '' : 'disabled'}>${canStart ? 'Start game' : 'Loading TV…'}</button>
+        <p class="small">Wait for everyone to join, then tap Start.</p></div>`);
+    } else {
+      show(`<div class="card phone">${head}<p>You're in. Waiting for ${esc(hostName)} to start.</p></div>`);
+    }
   } else if (st.phase == 'q' || st.phase == 'bonus') {
     const i = st.step;
     const mine = st.ans && st.ans[i] && st.ans[i][me];
@@ -416,7 +1278,7 @@ function phoneRender() {
     const label = st.phase == 'bonus' ? 'Bonus: type the brand' : 'Question ' + (i + 1) + ': pick A, B, C, or D';
     let body;
     if (mine) {
-      body = `<p class="ok">Locked in: ${st.phase == 'bonus' ? mine.v : mine.v}</p><p class="small">Look at the TV.</p>`;
+      body = `<p class="ok">Locked in: ${esc(mine.v)}</p><p class="small">Look at the TV.</p>`;
     } else if (w == 'pending') {
       body = `<p class="small">Get ready…</p>`;
     } else if (w == 'closed') {
@@ -426,18 +1288,22 @@ function phoneRender() {
         <button class="pri" data-act="ph-text">Lock in</button>`;
     } else {
       const opts = ['A', 'B', 'C', 'D'];
-      body = opts.map(l => `<button class="pri" data-act="ph-ans" data-v="${l}">${l}</button>`).join('');
+      const labels = Array.isArray(st.currentOpts) && st.currentOpts.length === 4 ? st.currentOpts : null;
+      body = opts.map((l, idx) => labels
+        ? `<button class="pri opt-btn" data-act="ph-ans" data-v="${l}"><b>${l}</b> — ${esc(labels[idx])}</button>`
+        : `<button class="pri" data-act="ph-ans" data-v="${l}">${l}</button>`).join('');
     }
     const typed = ($('textIn') || {}).value || '';   // keep what was typed when the screen refreshes
     show(`<div class="card phone">${head}<h2>${label}</h2>${body}</div>`);
     if ($('textIn') && typed) $('textIn').value = typed;
   } else if (st.phase == 'order') {
     const i = st.step;
+    const runKey = (st.runId || 0) + ':' + i;
     const mine = st.ans && st.ans[i] && st.ans[i][me];
     const w = phoneWindow();
     PH.win = w;
-    if (PH.orderStep !== i) {   // new ordering round: start from the shuffled list the TV sent
-      PH.orderStep = i;
+    if (PH.orderStep !== runKey) {   // new ordering round (or replay): start from the shuffled list the TV sent
+      PH.orderStep = runKey;
       PH.order = (st.orderItems || []).map(x => x.code);
       PH.items = {};
       (st.orderItems || []).forEach(x => PH.items[x.code] = x);
@@ -445,33 +1311,96 @@ function phoneRender() {
     if (mine) { show(`<div class="card phone">${head}<h2>Locked in</h2><p class="small">Look at the TV.</p></div>`); return; }
     if (w == 'pending') { show(`<div class="card phone">${head}<p class="small">Get ready…</p></div>`); return; }
     if (w == 'closed') { show(`<div class="card phone">${head}<h2 class="no">Time's up. No answer.</h2></div>`); return; }
-    const rows = PH.order.map((code, k) => { const x = PH.items[code]; return `<div class="ord" data-code="${code}" style="display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--wood);border-radius:6px;padding:6px;margin:6px 0"><span class="handle" style="touch-action:none;cursor:grab;font-size:28px;padding:0 6px;user-select:none">⋮⋮</span><img src="${x.img}" alt="" style="width:56px;height:56px;object-fit:contain;background:#fff"><span style="flex:1;font-size:18px">${x.brand} ${x.name}</span><button data-act="ord-up" data-k="${k}" style="padding:4px 10px;font-size:18px">▲</button><button data-act="ord-down" data-k="${k}" style="padding:4px 10px;font-size:18px">▼</button></div>`; }).join('');
-    show(`<div class="card phone">${head}<h2>Cheapest to priciest</h2>
+    const prevList = $('ordList');
+    const prevScroll = prevList ? prevList.scrollTop : 0;
+    const rows = PH.order.map((code, k) => { const x = PH.items[code]; return `<div class="ord" data-code="${esc(code)}" style="display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--wood);border-radius:6px;padding:6px;margin:6px 0"><span class="pos-num">${k + 1}</span><span class="handle" style="touch-action:none;cursor:grab;font-size:28px;padding:0 4px;user-select:none">⋮⋮</span><img src="${esc(x.img)}" alt="" style="width:50px;height:50px;object-fit:contain;background:#fff"><span style="flex:1;font-size:17px">${esc(itemLabel(x.brand, x.name))}</span><button data-act="ord-up" data-k="${k}" style="padding:4px 10px;font-size:18px;width:auto;margin:0">▲</button><button data-act="ord-down" data-k="${k}" style="padding:4px 10px;font-size:18px;width:auto;margin:0">▼</button></div>`; }).join('');
+    show(`<div class="card phone">${head}<h2>Cheapest (#1) to priciest (#${PH.order.length})</h2>
+      <p class="small">${ORDER_PER_ITEM} pts each in a row from #1 — stops at your first mistake.</p>
       <p class="small"><span id="cd"></span> Drag ⋮⋮ or use the arrows. Lock in before time runs out.</p>
       <div id="ordList" style="max-height:55vh;overflow-y:auto;overscroll-behavior:contain">${rows}</div>
       <button class="pri" data-act="ord-lock">Lock in order</button></div>`);
+    if ($('ordList')) $('ordList').scrollTop = prevScroll;
     document.querySelectorAll('.handle').forEach(h => h.addEventListener('pointerdown', ordDragStart));
     orderCountdown();
   } else if (st.phase == 'reveal') {
     const i = st.step;
-    const r = ((st.res || {})[i] || {})[me] || {};
-    const txt = !r.answered ? 'No answer' : r.kind == 'order' ? ('+' + r.delta + ' points (' + r.c + ' of ' + r.n + ' in place)') : (r.ok ? 'Correct! +' + r.delta : 'Wrong. ' + r.delta);
-    show(`<div class="card phone">${head}<h2 class="${r.ok ? 'ok' : 'no'}">${txt}</h2>
-      <p class="small">Look at the TV for the next question.</p></div>`);
+    const roundRes = (st.res || {})[i] || {};
+    const r = roundRes[me] || {};
+    const meta = roundRes._meta || {};
+    if (meta.type == 'order') {
+      const sorted = meta.sortedItems || [];
+      const n = sorted.length || r.n || 0;
+      const rev = typeof st.orderRev === 'number' ? Math.max(0, Math.min(n, st.orderRev)) : n;
+      const byCode = {};
+      sorted.forEach(x => { byCode[x.code] = x; });
+      const liveRight = r.answered ? Math.min(r.c || 0, rev) : 0;
+      const liveDelta = liveRight * ORDER_PER_ITEM;
+      const base = typeof r.baseScore === 'number' ? r.baseScore : ((p.score || 0) - (r.delta || 0));
+      const liveTotal = base + liveDelta;
+      const liveHead = `${hostWarn}<div class="who">${sprite(me)}<span>${isHost ? '👑 ' : ''}${esc(p.name)}</span><span class="end"><b>${liveTotal} pts</b><button class="leave-btn" data-act="ph-leave">Leave</button></span></div>`;
+      const stoppedNow = r.answered && r.stoppedAt >= 0 && r.stoppedAt < rev;
+      const titleCls = !r.answered || stoppedNow ? 'no' : 'ok';
+      const titleTxt = !r.answered
+        ? 'No answer'
+        : stoppedNow
+          ? `Stopped at #${r.stoppedAt + 1} · +${r.delta} pts`
+          : rev >= n && r.ok
+            ? `Perfect! All ${n} in order! +${r.delta} pts`
+            : `Still in! #1–#${rev} right · +${liveDelta} pts`;
+      const subSummary = r.answered
+        ? `<p class="small" style="margin-top:0">${stoppedNow ? `Got ${r.c} of ${n} in a row from cheapest.` : `${ORDER_PER_ITEM} pts for each right item in a row from #1.`}</p>`
+        : `<p class="small" style="margin-top:0">Follow along as prices reveal from cheapest to priciest.</p>`;
+      const itemsHtml = sorted.slice(0, rev).map((actual, k) => {
+        const pickedCode = Array.isArray(r.codes) ? r.codes[k] : null;
+        const picked = pickedCode ? byCode[pickedCode] : null;
+        const pickName = picked ? `${itemLabel(picked.brand, picked.name)} ($${picked.price.toFixed(2)})` : 'nothing';
+        if (!r.answered) {
+          return `<div class="ord-rev-row"><span class="ord-pos">#${k + 1}</span><img src="${esc(actual.img)}" alt=""><div class="ord-info"><b>${esc(itemLabel(actual.brand, actual.name))}</b><div class="ord-sub">$${actual.price.toFixed(2)}</div></div></div>`;
+        }
+        if (k < r.c) {
+          const tieSub = picked && picked.code !== actual.code ? `You picked: ${esc(itemLabel(picked.brand, picked.name))} (tied price!)` : `$${actual.price.toFixed(2)}`;
+          return `<div class="ord-rev-row ord-alive"><span class="ord-pos">✓ #${k + 1}</span><img src="${esc(actual.img)}" alt=""><div class="ord-info"><b>${esc(itemLabel(actual.brand, actual.name))}</b><div class="ord-sub">${tieSub}</div></div><span class="ord-tag">+${ORDER_PER_ITEM}</span></div>`;
+        }
+        if (k === r.stoppedAt) {
+          return `<div class="ord-rev-row ord-out"><span class="ord-pos">✗ #${k + 1}</span><img src="${esc(actual.img)}" alt=""><div class="ord-info"><b>${esc(itemLabel(actual.brand, actual.name))} ($${actual.price.toFixed(2)})</b><div class="ord-sub">You put: ${esc(pickName)}</div></div><span class="ord-tag">STOP</span></div>`;
+        }
+        return `<div class="ord-rev-row ord-muted"><span class="ord-pos">— #${k + 1}</span><img src="${esc(actual.img)}" alt=""><div class="ord-info"><b>${esc(itemLabel(actual.brand, actual.name))} ($${actual.price.toFixed(2)})</b><div class="ord-sub">You put: ${esc(pickName)}</div></div><span class="ord-tag">No pts</span></div>`;
+      }).join('');
+      const prevScroll = window.scrollY || 0;
+      const doneLines = rev >= n
+        ? `${r.rank ? `<p><b>${ordinal(r.rank)}</b> of ${r.totalPlayers} · ${liveTotal} pts</p>` : ''}${(r.streak || 0) >= 2 ? `<p class="streak">🔥 ${r.streak} in a row!</p>` : ''}<p class="small">Look at the TV for final scores.</p>`
+        : `<p class="small">Revealing #${rev + 1} on the TV… (${rev} of ${n} shown)</p>`;
+      show(`<div class="card phone">${liveHead}<h2 class="${titleCls}">${titleTxt}</h2>${subSummary}<div class="ord-rev-list">${itemsHtml || '<p class="small">Revealing #1…</p>'}</div>${doneLines}</div>`);
+      if (prevScroll > 0 && typeof window.scrollTo === 'function') window.scrollTo(0, prevScroll);
+    } else {
+      const txt = !r.answered ? 'No answer' : (r.ok ? 'Correct! +' + r.delta : 'Wrong. ' + r.delta);
+      const ansLine = meta.type == 'mc' && meta.answer
+        ? `<p><b>Answer:</b> ${esc(meta.letter)}. ${esc(meta.answer)}${meta.product ? ' — ' + esc(meta.product) : ''}</p>`
+        : meta.type == 'text' && meta.answer
+          ? `<p><b>Answer:</b> ${esc(meta.answer)}${meta.product ? ' — ' + esc(meta.product) : ''}</p>`
+          : '';
+      const rankLine = r.rank ? `<p><b>${ordinal(r.rank)}</b> of ${r.totalPlayers} · ${p.score || 0} pts</p>` : '';
+      const streakLine = (r.streak || 0) >= 2 ? `<p class="streak">🔥 ${r.streak} in a row!</p>` : '';
+      show(`<div class="card phone">${head}<h2 class="${r.ok ? 'ok' : 'no'}">${txt}</h2>${ansLine}${rankLine}${streakLine}
+        <p class="small">Look at the TV for the next question.</p></div>`);
+    }
   } else if (st.phase == 'summary') {
-    const ranked = Object.entries(players).map(([k, v]) => ({k, s: v.score || 0})).sort((a, b) => b.s - a.s);
-    const place = ranked.findIndex(x => x.k == me) + 1;
-    show(`<div class="card phone">${head}<h2>Final: ${p.score || 0} pts</h2><p>You finished ${place} of ${ranked.length}.</p></div>`);
+    const ranked = rankPlayers(players);
+    const mineRank = (ranked.find(x => x.key == me) || {}).rank || 1;
+    const againBtn = isHost ? `<button class="pri" data-act="ph-again">Back to lobby</button>` : `<p class="small">Waiting for ${esc(hostName)} to start a new game.</p>`;
+    show(`<div class="card phone">${head}<h2>Final: ${p.score || 0} pts</h2><p>You finished <b>${ordinal(mineRank)}</b> of ${ranked.length}.</p>${againBtn}</div>`);
   }
 }
 
 function phoneClaim(k) {
   const ref = db.ref(ROOT + PH.code + '/players/' + k);
-  ref.transaction(cur => cur === null ? {name: nameOf(k), key: k, score: 0} : undefined, (err, committed, snap) => {
+  ref.transaction(cur => cur === null ? {name: nameOf(k), key: k, score: 0, streak: 0, joinedAt: TS} : undefined, (err, committed, snap) => {
     const v = snap && snap.val();
     if (committed && v && v.key == k) {
       PH.me = k;
+      PH.wasIn = true;
       localStorage.setItem('brandguess-me-' + PH.code, k);
+      db.ref(ROOT + PH.code + '/hostKey').transaction(cur => cur ? undefined : k);
       phoneRender();
     } else {
       const e = $('claimErr'); if (e) e.textContent = 'Someone just took that one. Pick another.';
@@ -479,19 +1408,44 @@ function phoneClaim(k) {
   });
 }
 
-// Drag a row by its handle: swap it with neighbours as the finger passes their midpoints
+// Drag a row by its handle: swap with neighbours, update #1..#N badges, and auto-scroll near list edges
+function refreshOrdNumbers(list) {
+  [...list.children].forEach((r, idx) => {
+    const n = r.querySelector('.pos-num');
+    if (n) n.textContent = idx + 1;
+  });
+}
 function ordDragStart(e) {
   const h = e.currentTarget, row = h.closest('.ord'), list = $('ordList');
+  if (!row || !list) return;
   h.setPointerCapture(e.pointerId);
   row.style.opacity = '.6';
-  h.onpointermove = ev => {
+  let lastY = e.clientY;
+  let scrollRaf = null;
+  const swapCheck = y => {
     const prev = row.previousElementSibling, next = row.nextElementSibling;
-    if (prev) { const b = prev.getBoundingClientRect(); if (ev.clientY < b.top + b.height / 2) list.insertBefore(row, prev); }
-    if (next) { const b = next.getBoundingClientRect(); if (ev.clientY > b.top + b.height / 2) list.insertBefore(next, row); }
+    if (prev) { const b = prev.getBoundingClientRect(); if (y < b.top + b.height / 2) { list.insertBefore(row, prev); refreshOrdNumbers(list); } }
+    if (next) { const b = next.getBoundingClientRect(); if (y > b.top + b.height / 2) { list.insertBefore(next, row); refreshOrdNumbers(list); } }
+  };
+  const autoScroll = () => {
+    const rect = list.getBoundingClientRect();
+    const edge = 48;
+    let dy = 0;
+    if (lastY < rect.top + edge) dy = -Math.min(10, (rect.top + edge - lastY) / 4);
+    else if (lastY > rect.bottom - edge) dy = Math.min(10, (lastY - (rect.bottom - edge)) / 4);
+    if (dy !== 0) { list.scrollTop += dy; swapCheck(lastY); }
+    scrollRaf = requestAnimationFrame(autoScroll);
+  };
+  scrollRaf = requestAnimationFrame(autoScroll);
+  h.onpointermove = ev => {
+    lastY = ev.clientY;
+    swapCheck(lastY);
   };
   const done = () => {
+    cancelAnimationFrame(scrollRaf);
     row.style.opacity = '';
     PH.order = [...list.children].map(r => r.dataset.code);
+    refreshOrdNumbers(list);
     h.onpointermove = h.onpointerup = h.onpointercancel = null;
   };
   h.onpointerup = done; h.onpointercancel = done;
@@ -512,11 +1466,27 @@ document.addEventListener('click', e => {
   const a = el.dataset.act;
   if (a == 'host') hostStart();
   else if (a == 'join') phoneJoin($('codeIn').value);
-  else if (a == 'tv-begin') tvBegin();
   else if (a == 'tv-next') tvNext();
+  else if (a == 'tv-reveal') reveal();
+  else if (a == 'tv-ord-next') orderRevealStep(TV.orderRev + 1);
+  else if (a == 'tv-ord-all') orderRevealAll();
+  else if (a == 'tv-again') tvBackToLobby();
+  else if (a == 'tv-end') tvEndRoom();
+  else if (a == 'tv-kick') tvKick(el.dataset.k);
   else if (a == 'music') musicToggle();
-  else if (a == 'tv-again') { TV.phase = 'lobby'; db.ref(ROOT + TV.code).update({phase: 'lobby'}); tvRender(); }
+  else if (a == 'sfx') sfxToggle();
   else if (a == 'ph-claim') phoneClaim(el.dataset.k);
+  else if (a == 'ph-leave') phoneLeave();
+  else if (a == 'ph-start') {
+    if (PH.code && PH.me && PH.state.hostKey === PH.me) {
+      db.ref(ROOT + PH.code + '/cmd').set({action: 'start', by: PH.me, at: TS});
+    }
+  }
+  else if (a == 'ph-again') {
+    if (PH.code && PH.me && PH.state.hostKey === PH.me) {
+      db.ref(ROOT + PH.code + '/cmd').set({action: 'again', by: PH.me, at: TS});
+    }
+  }
   else if (a == 'ph-ans') phoneSend(el.dataset.v);
   else if (a == 'ord-up' || a == 'ord-down') {
     const k = +el.dataset.k, j = a == 'ord-up' ? k - 1 : k + 1;
@@ -531,7 +1501,60 @@ document.addEventListener('click', e => {
   }
 });
 
-landing();
+document.addEventListener('change', e => {
+  const id = e.target.id;
+  if (id !== 'optTyped' && id !== 'optPhoneOpts' && id !== 'optIntl') return;
+  const field = id === 'optTyped' ? 'useTypedBonus' : id === 'optPhoneOpts' ? 'showOptsOnPhone' : 'includeIntl';
+  if (PH.code && PH.me && PH.state.hostKey === PH.me) {
+    db.ref(ROOT + PH.code + '/settings/' + field).set(!!e.target.checked);
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    if (e.target.id === 'codeIn') {
+      phoneJoin(e.target.value);
+    } else if (e.target.id === 'textIn') {
+      const v = e.target.value || '';
+      if (v.trim()) phoneSend(v.trim());
+    }
+    return;
+  }
+  const tag = (e.target && e.target.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'textarea' || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (!TV.code || TV.phase === 'setup') return;
+  if (e.code === 'Space') {
+    if (TV.phase === 'q' || TV.phase === 'bonus' || TV.phase === 'order') {
+      e.preventDefault();
+      reveal();
+    } else if (TV.phase === 'reveal') {
+      const q = activeQs()[TV.step];
+      if (q && q.type === 'order') {
+        e.preventDefault();
+        if (TV.orderRev < q.items.length) orderRevealStep(TV.orderRev + 1);
+        else tvNext();
+      }
+    }
+  } else if (e.key === 'm' || e.key === 'M') {
+    musicToggle();
+  } else if (e.key === 's' || e.key === 'S') {
+    sfxToggle();
+  }
+});
+
+window.addEventListener('beforeunload', e => {
+  if (TV.code && TV.phase !== 'setup' && TV.phase !== 'summary') {
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+
+const _urlCode = new URLSearchParams(location.search).get('code');
+if (_urlCode && _urlCode.trim().length >= 4) {
+  phoneJoin(_urlCode);
+} else {
+  landing();
+}
 </script>
 </body>
 </html>
