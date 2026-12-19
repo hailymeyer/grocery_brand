@@ -22,7 +22,7 @@ const ALLOWED_STATIC_FILES = new Map([
 
 for (const [route, file] of ALLOWED_STATIC_FILES) {
   app.get(route, (_req, res) => {
-    if (file === 'questions.json' || file === 'products.json') {
+    if (file === 'questions.json' || file === 'products.json' || file === 'index.html') {
       res.set('Cache-Control', 'no-store');
     }
     res.sendFile(path.join(__dirname, file));
@@ -53,5 +53,5 @@ app.use((req, res) => {
 });
 
 app.listen(PORT, HOST, () => {
-  console.log(`Checkout Challenge listening on http://${HOST}:${PORT}`);
+  console.log(`Grocery Guesser listening on http://${HOST}:${PORT}`);
 });

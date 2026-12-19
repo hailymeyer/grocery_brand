@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Checkout Challenge</title>
-<meta name="description" content="Multiplayer grocery brand trivia game hosted on a TV screen and played from phones.">
-<meta property="og:title" content="Checkout Challenge">
-<meta property="og:description" content="Multiplayer grocery brand trivia game hosted on a TV screen and played from phones.">
+<title>Grocery Guesser</title>
+<meta name="description" content="Multiplayer grocery brand and price trivia game hosted on a TV screen and played from phones.">
+<meta property="og:title" content="Grocery Guesser">
+<meta property="og:description" content="Multiplayer grocery brand and price trivia game hosted on a TV screen and played from phones.">
 <style>
 :root{--paper:#d9b98a;--green:#2f4a3a;--red:#b5651d;--dim:#5a4a36;--card:#f4f0e6;--wood:#8a5a2b;--gold:#f1c40f}
 *{box-sizing:border-box}
@@ -45,6 +45,11 @@ input{font:inherit;font-size:36px;padding:12px;border-radius:6px;border:2px soli
 .opts-row label{display:flex;gap:10px;align-items:center;font-size:27px;cursor:pointer}
 .opts-row input[type=checkbox]{width:24px;height:24px;cursor:pointer}
 .tvhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.tvhead-brand{display:flex;align-items:center;gap:14px;min-width:0}
+.tv-mini-logo{height:58px;width:auto;max-width:140px;object-fit:contain;display:block;flex:0 0 auto}
+.logo-hero{display:block;height:210px;width:auto;max-width:100%;object-fit:contain;margin:0 auto}
+.phone-brand-bar{display:flex;align-items:center;justify-content:center;padding:2px 0 8px;margin-bottom:8px;border-bottom:2px solid var(--wood);flex:0 0 auto}
+.phone-mini-logo{height:54px;width:auto;max-width:70%;object-fit:contain;display:block}
 .chipbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
 .chip{display:flex;align-items:center;gap:8px;padding:6px 10px;border:2px solid var(--dim);border-radius:6px;background:var(--paper);opacity:.58;font-size:24px}
 .chip.locked{opacity:1;border-color:var(--green);background:#dfe8dc}
@@ -63,8 +68,15 @@ input{font:inherit;font-size:36px;padding:12px;border-radius:6px;border:2px soli
 .opt.right{background:var(--green);color:var(--paper)}
 .opt.right b{color:var(--gold)}
 .pic{display:block;margin:0 auto;max-height:38vh;max-width:100%;width:auto;height:auto;object-fit:contain;border:2px solid var(--green);border-radius:4px;background:#fff}
-.meter{height:24px;background:#1f4d2b26;margin:16px 0 8px;overflow:hidden}
-.meter div{height:100%;background:var(--red);width:100%}
+.meter-wrap{width:100%;margin:8px 0 4px;flex:0 0 auto}
+.meter{position:relative;height:28px;background:#1f4d2b26;border:2px solid var(--green);border-radius:5px;margin:10px 0 6px;overflow:hidden}
+.meter-wrap .meter{margin:0}
+.meter #bar{height:100%;background:var(--red);width:100%}
+.meter-ticks{position:absolute;inset:0;pointer-events:none}
+.meter-tick{position:absolute;top:0;bottom:0;width:3px;background:rgba(244,240,230,0.92);box-shadow:0 0 0 1px rgba(47,74,58,0.55);transform:translateX(-1.5px)}
+.meter-tick.minor{top:52%;width:2px;background:rgba(244,240,230,0.65);box-shadow:none;transform:translateX(-1px)}
+.meter-scale{position:relative;height:22px;margin-top:3px}
+.meter-lbl{position:absolute;top:0;transform:translateX(-50%);font-size:16px;font-weight:bold;color:var(--green);line-height:1.1;white-space:nowrap}
 .phone{font-size:26px}
 .phone p{font-size:24px}
 .phone .small{font-size:19px}
@@ -83,6 +95,8 @@ td svg{width:64px;height:auto;vertical-align:middle}
 .order-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .pos-num{font-weight:bold;color:var(--red);min-width:30px;text-align:center;font-size:22px}
 .host-warn{background:#f8e2c7;border:2px solid var(--red);border-radius:6px;padding:8px 12px;margin-bottom:10px;color:var(--red);font-size:20px}
+.phone-opts{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.phone-opts button{margin:0}
 .phone button.opt-btn{font-size:26px;text-align:left;padding:12px 16px}
 .ord-spot{background:var(--paper);border:3px solid var(--green);border-radius:8px;padding:16px;margin-bottom:16px}
 .ord-spot-top{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
@@ -148,13 +162,14 @@ h3{font-size:28px}
   .tv-stage{width:min(100vw,177.7778vh);height:min(100vh,56.25vw);padding:1.4vh 2.2vw;display:flex;flex-direction:column;gap:1vh;overflow:hidden;background:var(--paper);border:6px solid var(--wood);border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,0.4)}
   .tv-stage h1{font-size:clamp(30px,6vh,66px);margin:0;padding-bottom:0.6vh;flex:0 0 auto;border-bottom:4px solid var(--wood)}
   .tv-stage .card{margin:0;padding:1.4vh 1.6vw;border-width:5px}
-  .tv-stage .lobby-join-card{flex:0 0 auto;padding:1.2vh 1.8vw}
-  .tv-stage .lobby-top{padding:0;gap:clamp(28px,5vw,72px);flex-wrap:nowrap}
-  .tv-stage .lobby-step{gap:0.6vh}
-  .tv-stage .lobby-label{font-size:clamp(22px,4vh,44px)}
-  .tv-stage .qrbox{padding:0.8vh}
-  .tv-stage .qrbox svg{width:clamp(108px,20.5vh,225px);height:clamp(108px,20.5vh,225px)}
-  .tv-stage .code{font-size:clamp(64px,13.5vh,144px);letter-spacing:0.08em}
+  .tv-stage .lobby-join-card{flex:0 0 auto;padding:1.4vh 2.4vw}
+  .tv-stage .lobby-top{padding:0;gap:clamp(36px,6vw,96px);flex-wrap:nowrap}
+  .tv-stage .lobby-step{gap:0.8vh}
+  .tv-stage .lobby-label{font-size:clamp(22px,3.8vh,40px)}
+  .tv-stage .logo-hero{height:clamp(145px,28vh,290px)}
+  .tv-stage .tv-mini-logo{height:clamp(44px,7.5vh,78px)}
+  .tv-stage .qrbox{padding:0.9vh}
+  .tv-stage .qrbox svg{width:clamp(124px,23vh,248px);height:clamp(124px,23vh,248px)}
   .tv-stage .lobby-players-card{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
   .tv-stage .lobby-players-card h2{font-size:clamp(22px,3.8vh,44px);margin:0 0 0.8vh;flex:0 0 auto}
   .tv-stage .lobby-players-card .grid{flex:1 1 auto;min-height:0;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1vh 1vw}
@@ -180,7 +195,18 @@ body:has(.phone-stage) {
   align-items: center;
   justify-content: center;
   min-height: 100vh;
+  min-height: 100dvh;
   overflow: hidden;
+}
+body:has(.phone-stage) #app {
+  max-width: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .phone-stage {
   width: min(100vw, 414px);
@@ -206,16 +232,166 @@ body:has(.phone-stage) {
   body:has(.phone-stage) {
     background: var(--paper);
     display: block;
-    overflow: auto;
+    overflow: hidden;
+  }
+  body:has(.phone-stage) #app {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
   }
   .phone-stage {
     width: 100vw;
     height: 100vh;
+    height: 100dvh;
     max-width: none;
     max-height: none;
     border: none;
     border-radius: 0;
     box-shadow: none;
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  body:has(.phone-stage) {
+    background: var(--paper);
+    display: block;
+    overflow: hidden;
+  }
+  body:has(.phone-stage) #app {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    padding: 0;
+    margin: 0;
+  }
+  .phone-stage {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .phone-inner {
+    padding: 8px 14px;
+  }
+  .phone-brand-bar {
+    padding: 0 0 4px;
+    margin-bottom: 6px;
+  }
+  .phone-mini-logo {
+    height: 30px;
+  }
+  .phone {
+    padding: 10px 14px !important;
+    font-size: 18px;
+  }
+  .phone h2 {
+    font-size: 20px;
+    margin: 0 0 6px;
+  }
+  .phone p {
+    font-size: 16px;
+    margin: 4px 0;
+  }
+  .phone .small {
+    font-size: 14px;
+  }
+  .phone .who {
+    font-size: 18px;
+    padding: 4px 10px;
+    margin: 0 0 6px;
+    gap: 10px;
+  }
+  .phone .who svg {
+    width: 34px;
+  }
+  .phone .leave-btn {
+    font-size: 14px;
+    padding: 3px 8px;
+  }
+  .phone button {
+    font-size: 20px;
+    padding: 8px 14px;
+    margin: 4px 0;
+  }
+  .phone-opts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    flex: 1 1 auto;
+    align-content: center;
+  }
+  .phone button.opt-btn {
+    font-size: 18px;
+    padding: 10px 12px;
+    margin: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .phone .grid.picker {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .phone .grid.picker .char {
+    padding: 6px 4px;
+    font-size: 15px;
+  }
+  .phone .grid.picker .char svg {
+    width: auto;
+    height: 48px;
+  }
+  .phone .ord {
+    padding: 4px 6px !important;
+    margin: 4px 0 !important;
+  }
+  .phone .ord img {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  .phone .ord-rev-row {
+    padding: 5px 8px;
+    font-size: 15px;
+  }
+  .phone .ord-rev-row img {
+    width: 34px;
+    height: 34px;
+  }
+  .item-modal {
+    width: min(560px, 94vw);
+    max-height: 90dvh;
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    column-gap: 16px;
+    align-items: center;
+    text-align: left;
+  }
+  .item-modal-img {
+    grid-row: 1 / span 4;
+    max-height: 160px;
+    margin: 0;
+  }
+  .item-modal-brand {
+    font-size: 22px;
+    padding: 0 36px 0 0;
+  }
+  .item-modal-name {
+    font-size: 16px;
+    margin: 0 0 8px;
+  }
+  .item-modal-size {
+    font-size: 17px;
+    padding: 7px 10px;
+  }
+  .item-modal-cat {
+    font-size: 14px;
+    margin: 6px 0 0;
   }
 }
 @media (max-width:480px){
@@ -375,11 +551,11 @@ document.addEventListener('visibilitychange', () => {
 function landing(prefill) {
   const code = (prefill || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
   show(`<div class="tv-stage" style="justify-content:center;align-items:center;text-align:center">
-    <h1>Checkout Challenge</h1>
+    <img class="logo-hero" src="img/logo.png" alt="Grocery Guesser">
     <div class="card" style="width:100%;max-width:600px;margin:10px 0"><h2>On the TV</h2><button class="pri big" data-act="host">Host on the TV</button></div>
-    <div class="card" style="width:100%;max-width:600px;margin:10px 0"><h2>On your phone</h2><p>Type the room code from the TV.</p>
+    <div class="card" style="width:100%;max-width:600px;margin:10px 0"><h2>On your phone</h2><p>Scan the QR code on the TV to join.</p>${code ? `
       <div class="row" style="justify-content:center"><input id="codeIn" maxlength="4" autocomplete="off" placeholder="ABCD" value="${esc(code)}" style="text-transform:uppercase;width:200px">
-      <button class="pri big" data-act="join">Join</button></div></div>
+      <button class="pri big" data-act="join">Join</button></div>` : ''}</div>
   </div>`);
 }
 
@@ -539,7 +715,8 @@ function updateWhoStrip() {
   }
 }
 function hostControlsHtml(showReveal) {
-  return `<div class="row" style="gap:8px">${showReveal ? '<button class="btn-sm" data-act="tv-reveal">Reveal now</button>' : ''}<button class="btn-sm" data-act="music">♪ Music: ${MUS.on ? 'on' : 'off'}</button><button class="btn-sm" data-act="sfx">🔊 SFX: ${MUS.sfx ? 'on' : 'off'}</button></div>`;
+  const showTune = isMusicPhase();
+  return `<div class="row" style="gap:8px">${showReveal ? '<button class="btn-sm" data-act="tv-reveal">Reveal now</button>' : ''}${showTune ? `<button class="btn-sm" data-act="tune" title="Switch lobby &amp; leaderboard MIDI tune">🎹 ${esc(MIDI_TUNES[MUS.tuneIdx].name)}</button>` : ''}<button class="btn-sm" data-act="music">♪ Music: ${MUS.on ? 'on' : 'off'}</button><button class="btn-sm" data-act="sfx">🔊 SFX: ${MUS.sfx ? 'on' : 'off'}</button></div>`;
 }
 
 async function pickUnusedCode() {
@@ -569,8 +746,8 @@ async function hostStart() {
   detachRoomMetaListeners();
   clearTvTimers();
   show(`<div class="tv-stage" style="justify-content:center;align-items:center;text-align:center">
-    <h1>Checkout Challenge</h1>
-    <div class="card" style="width:100%;max-width:500px"><p style="font-size:36px">Starting room…</p></div>
+    <img class="logo-hero" src="img/logo.png" alt="Grocery Guesser">
+    <div class="card" style="width:100%;max-width:500px"><p style="font-size:36px">Starting game…</p></div>
   </div>`);
   const code = await pickUnusedCode();
   TV.code = code;
@@ -580,6 +757,7 @@ async function hostStart() {
   TV.recentCodes = [];
   TV.gameQs = [];
   TV.confirmEnd = false;
+  syncMusicForPhase();
   requestWakeLock();
   const roomRef = db.ref(ROOT + TV.code);
   await roomRef.set({
@@ -637,7 +815,7 @@ async function hostStart() {
     })
     .catch(err => {
       show(`<div class="tv-stage" style="justify-content:center;align-items:center;text-align:center">
-        <h1>Checkout Challenge</h1>
+        <img class="logo-hero" src="img/logo.png" alt="Grocery Guesser">
         <div class="card" style="width:100%;max-width:600px"><p class="no" id="loadErr" style="font-size:30px"></p></div>
       </div>`);
       $('loadErr').textContent = 'Could not load questions.json: ' + err.message;
@@ -653,7 +831,7 @@ function tvRender() {
     const qr = qrSvg(link);
     const hostPlayer = TV.hostKey && TV.players[TV.hostKey];
     const waitMsg = !n
-      ? 'Waiting for players to join… (first player becomes host)'
+      ? 'Scan the QR code to join… (first player becomes host)'
       : !QS
         ? 'Loading questions…'
         : hostPlayer
@@ -661,26 +839,24 @@ function tvRender() {
           : 'Waiting for the host to start from their phone…';
     const playerCards = Object.values(TV.players).map(p => `<div class="char"><button class="kick" title="Remove ${esc(p.name)}" data-act="tv-kick" data-k="${esc(p.key)}">×</button>${sprite(p.key)}<div class="char-name">${p.key === TV.hostKey ? '👑 ' : ''}${esc(p.name)}${p.key === TV.hostKey ? ' <span class="host-tag">(Host)</span>' : ''}</div></div>`).join('');
     show(`<div class="tv-stage">
-    <h1>Checkout Challenge</h1>
     <div class="card lobby-join-card"><div class="lobby-top">
-      ${qr ? `<div class="lobby-step"><p class="lobby-label">Scan QR Code</p><div class="qrbox">${qr}</div></div>` : ''}
       <div class="lobby-step">
-        <p class="lobby-label">Room Code</p>
-        <div class="code">${esc(TV.code)}</div>
+        <img class="logo-hero" src="img/logo.png" alt="Grocery Guesser">
       </div>
+      ${qr ? `<div class="lobby-step"><p class="lobby-label">Scan QR Code to Join</p><div class="qrbox">${qr}</div></div>` : ''}
     </div></div>
     <div class="card lobby-players-card"><h2>Who's in (${n}/8)</h2>
       <div class="grid${n ? '' : ' empty'}">${playerCards || '<p class="small">Waiting for players…</p>'}</div></div>
     <div class="card lobby-wait-card"><p class="lobby-wait">${waitMsg}</p></div>
     <div class="row lobby-foot">
       ${hostControlsHtml(false)}
-      <button class="btn-sm" data-act="tv-end" style="margin-left:auto;color:var(--red);border-color:var(--red)">Refresh Room Code</button>
+      <button class="btn-sm" data-act="tv-end" style="margin-left:auto;color:var(--red);border-color:var(--red)">Refresh QR Code</button>
     </div></div>`);
   } else if (TV.phase == 'q' || TV.phase == 'bonus') {
     const q = qs[TV.step];
     const answered = Object.keys(TV.answers).length;
     const label = TV.phase == 'bonus' ? 'Typed bonus · question ' + (TV.step + 1) + ' of ' + mainCount() : 'Round ' + q.round + ' · question ' + (TV.step + 1) + ' of ' + mainCount();
-    const head = `<div class="tvhead"><div class="small">${label}</div>${hostControlsHtml(true)}</div>`;
+    const head = `<div class="tvhead"><div class="tvhead-brand"><img class="tv-mini-logo" src="img/logo.png" alt="Grocery Guesser"><div class="small">${label}</div></div>${hostControlsHtml(true)}</div>`;
     const opts = q.type == 'mc'
       ? `<div class="tvq">${q.options.map((o, i) => `<div class="opt"><b>${LETTERS[i]}</b>${esc(o)}</div>`).join('')}</div>`
       : `<div style="text-align:center"><h2 style="margin-bottom:8px">Name this brand</h2><p class="big">Type your answer on your phone.</p>${q.product ? `<p class="small">${esc(q.product)}</p>` : ''}</div>`;
@@ -689,9 +865,26 @@ function tvRender() {
       <div class="card" style="flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden">
         <div class="qwrap" style="flex:1;min-height:0;align-items:center">
           <div class="qleft" style="display:flex;flex-direction:column;align-items:center;justify-content:center"><img class="pic" id="pic" src="${esc(q.img)}" alt="grocery product" style="filter:blur(28px);max-height:36vh">
-            <div class="meter" style="width:100%"><div id="bar"></div></div>
-            <p class="small" id="ansCount" style="margin:4px 0 0">${answered} of ${n} answered</p></div>
+            <p class="small" id="ansCount" style="margin:6px 0 0">${answered} of ${n} answered</p></div>
           <div class="qright" style="flex:1;overflow-y:auto">${opts}</div></div>
+        <div class="meter-wrap">
+          <div class="meter">
+            <div id="bar"></div>
+            <div class="meter-ticks">
+              <span class="meter-tick" style="left:16.667%"></span>
+              <span class="meter-tick minor" style="left:30.556%"></span>
+              <span class="meter-tick" style="left:44.444%"></span>
+              <span class="meter-tick minor" style="left:58.333%"></span>
+              <span class="meter-tick" style="left:72.222%"></span>
+              <span class="meter-tick minor" style="left:86.111%"></span>
+            </div>
+          </div>
+          <div class="meter-scale">
+            <span class="meter-lbl" style="left:16.667%">250</span>
+            <span class="meter-lbl" style="left:44.444%">500</span>
+            <span class="meter-lbl" style="left:72.222%">750</span>
+          </div>
+        </div>
         ${whoStripHtml()}
       </div>
     </div>`);
@@ -701,7 +894,7 @@ function tvRender() {
     const answered = Object.keys(TV.answers).length;
     const cards = (TV.orderItems || q.items).map(x => `<div class="tv-ord-card" data-act="tv-ord-info" data-code="${esc(x.code)}" title="Click for size details"><img src="${esc(x.img)}" alt="" style="width:74px;height:74px;object-fit:contain;background:#fff"><span style="font-size:30px">${esc(itemLabel(x.brand, x.name))}</span></div>`).join('');
     show(`<div class="tv-stage">
-      <div class="tvhead"><div class="small">Bonus round</div>${hostControlsHtml(true)}</div>
+      <div class="tvhead"><div class="tvhead-brand"><img class="tv-mini-logo" src="img/logo.png" alt="Grocery Guesser"><div class="small">Bonus round</div></div>${hostControlsHtml(true)}</div>
       <div class="card" style="flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden">
         <h2 style="margin:0 0 4px">${esc(q.title)}</h2>
         <p style="font-size:24px;text-align:center;margin:0 0 2px">${ORDER_PER_ITEM} pts for each right item in a row starting from cheapest — stops at your first mistake.</p>
@@ -727,7 +920,7 @@ function tvRender() {
       const opts = `<div class="tvq">${q.options.map((o, i) => `<div class="opt${LETTERS[i] == q.letter ? ' right' : ''}"><b>${LETTERS[i]}</b>${esc(o)}</div>`).join('')}</div>`;
       const prodLine = q.product ? `<p class="small" style="text-align:center;margin-top:8px">${esc(q.product)}</p>` : '';
       show(`<div class="tv-stage">
-        <div class="tvhead"><div class="small">Round ${q.round} · question ${TV.step + 1} of ${mainCount()}</div>${hostControlsHtml(false)}</div>
+        <div class="tvhead"><div class="tvhead-brand"><img class="tv-mini-logo" src="img/logo.png" alt="Grocery Guesser"><div class="small">Round ${q.round} · question ${TV.step + 1} of ${mainCount()}</div></div>${hostControlsHtml(false)}</div>
         <div class="card" style="flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden">
           <div class="qwrap" style="flex:1;min-height:0;align-items:center">
             <div class="qleft" style="display:flex;flex-direction:column;align-items:center;justify-content:center"><img class="pic" src="${esc(q.img)}" alt="grocery product" style="max-height:36vh">${prodLine}</div>
@@ -795,7 +988,7 @@ function tvRender() {
       const noteLine = notes.length ? `<p class="small" style="margin:6px 0 0">${notes.join(' ')}</p>` : '';
       const footMsg = rev < totalItems ? `Revealing #${rev + 1} next… (check your phone for your picks)` : nextMsg;
       show(`<div class="tv-stage">
-        <div class="tvhead"><div class="small">Bonus round · revealing #${rev} of ${totalItems}</div>${ordControls}</div>
+        <div class="tvhead"><div class="tvhead-brand"><img class="tv-mini-logo" src="img/logo.png" alt="Grocery Guesser"><div class="small">Bonus round · revealing #${rev} of ${totalItems}</div></div>${ordControls}</div>
         <div class="card" style="flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden">
           <div class="ord-spot" style="flex:0 0 auto">
             <div class="ord-spot-top">
@@ -822,7 +1015,7 @@ function tvRender() {
     } else {
       const prodLine = q.product ? `<p class="small" style="text-align:center;margin-top:6px">${esc(q.product)}</p>` : '';
       show(`<div class="tv-stage">
-        <div class="tvhead"><div class="small">Typed bonus · question ${TV.step + 1} of ${mainCount()}</div>${hostControlsHtml(false)}</div>
+        <div class="tvhead"><div class="tvhead-brand"><img class="tv-mini-logo" src="img/logo.png" alt="Grocery Guesser"><div class="small">Typed bonus · question ${TV.step + 1} of ${mainCount()}</div></div>${hostControlsHtml(false)}</div>
         <div class="card" style="flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;justify-content:center">
           ${q.img ? `<img class="pic" src="${esc(q.img)}" alt="grocery product" style="max-height:30vh">` : ''}${prodLine}
           <h2 style="margin-top:12px;text-align:center">Answer: ${esc(q.correct)}</h2>
@@ -832,16 +1025,15 @@ function tvRender() {
       </div>`);
     }
   } else if (TV.phase == 'summary') {
-    musicStop();
     const ranked = rankPlayers(TV.players);
     show(`<div class="tv-stage">
-      <h1>Final Scores</h1><div class="card summary-card"><table>
+      <div class="tvhead" style="border-bottom:4px solid var(--wood);padding-bottom:6px"><div class="tvhead-brand"><img class="tv-mini-logo" src="img/logo.png" alt="Grocery Guesser"><h1 style="border:none;padding:0;margin:0">Final Scores</h1></div></div><div class="card summary-card"><table>
       ${ranked.map(p => `<tr><td style="width:60px">${p.rank}</td><td>${sprite(p.key)}</td><td>${esc(p.name)}</td><td style="text-align:right"><b>${p.score || 0}</b></td></tr>`).join('')}
       </table></div>
       <div class="row lobby-foot">
         <button class="btn-sm pri" data-act="tv-again">Back to lobby</button>
         ${hostControlsHtml(false)}
-        <button class="btn-sm" data-act="tv-end" style="margin-left:auto;color:var(--red);border-color:var(--red)">Refresh Room Code</button>
+        <button class="btn-sm" data-act="tv-end" style="margin-left:auto;color:var(--red);border-color:var(--red)">Refresh QR Code</button>
       </div></div>`);
   }
 }
@@ -857,9 +1049,9 @@ function animate() {
       const secsLeft = Math.max(0, Math.ceil((total - el) / 1000));
       const cd = $('tvCd');
       if (cd) cd.textContent = secsLeft + ' s';
-      if (secsLeft <= 5 && secsLeft > 0 && secsLeft !== TV.lastTickSec) {
+      if (secsLeft > 0 && secsLeft < ORDER_SECS && secsLeft !== TV.lastTickSec) {
         TV.lastTickSec = secsLeft;
-        sfxTick();
+        sfxTimerPulse(secsLeft <= 10 ? 1 - secsLeft / 10 : 0, secsLeft % 2 === 0, secsLeft <= 5);
       }
       TV.raf = requestAnimationFrame(step);
       return;
@@ -867,14 +1059,18 @@ function animate() {
     if (TV.phase != 'q' && TV.phase != 'bonus') return;
     const el = Date.now() - TV.qLocal;
     const bar = $('bar');
+    let frac = 1;
     if (bar) {
-      const f = el < LEAD ? 1 : Math.max(0, 1 - (el - LEAD) / BAR);
-      bar.style.width = (f * 100) + '%';
+      frac = el < LEAD ? 1 : Math.max(0, 1 - (el - LEAD) / BAR);
+      bar.style.width = (frac * 100) + '%';
     }
-    const secsLeft = Math.max(0, Math.ceil((LEAD + BAR - el) / 1000));
-    if (secsLeft <= 3 && secsLeft > 0 && secsLeft !== TV.lastTickSec) {
-      TV.lastTickSec = secsLeft;
-      sfxTick();
+    if (el >= LEAD && el < LEAD + BAR) {
+      const beat = Math.floor((el - LEAD) / 500);
+      if (beat !== TV.lastTickSec) {
+        TV.lastTickSec = beat;
+        const progress = Math.min(1, (el - LEAD) / BAR);
+        sfxTimerPulse(progress, beat % 2 === 0, progress >= 0.72);
+      }
     }
     // photo starts blurred and clears as the meter drains; sharp by 1 s left
     const pic = $('pic');
@@ -887,13 +1083,70 @@ function animate() {
   step();
 }
 
-// ================= Background music & SFX (Web Audio, TV only) =================
-const MUS = {ctx: null, master: null, sfxGain: null, on: true, sfx: true, t: 0, step: 0, timer: null};
-const MEL = [[72,0,76,79,76,0,74,72],[71,0,74,76,74,0,71,67],[72,0,76,79,81,0,79,76],[77,0,76,72,69,0,72,0]];
-const BASS = [36,31,33,29];
-const PAD = [[48,52,55],[43,47,50],[45,48,52],[41,45,48]];
-const EIGHTH = 0.3; // seconds per step, about 100 bpm
+// ================= Background MIDI music (Title/Setup/Leaderboard only) & Gameplay SFX (TV only) =================
+const MUS = {ctx: null, master: null, sfxGain: null, on: true, sfx: true, t: 0, step: 0, timer: null, tuneIdx: 0};
+const MIDI_TUNES = [
+  {
+    name: 'Aisle Stroll',
+    stepDur: 0.26,
+    leadWave: 'triangle',
+    leadGain: 0.09,
+    mel: [
+      [76,0,79,76,81,0,79,76],
+      [74,0,76,74,79,0,76,0],
+      [72,0,76,79,84,0,81,79],
+      [76,74,72,0,74,0,72,0]
+    ],
+    bass: [48,43,45,41],
+    pad: [[60,64,67,71],[55,59,62,65],[57,60,64,67],[53,57,60,64]]
+  },
+  {
+    name: 'Checkout Rag',
+    stepDur: 0.22,
+    leadWave: 'square',
+    leadGain: 0.048,
+    mel: [
+      [72,76,79,0,81,79,76,72],
+      [74,77,81,0,79,77,74,0],
+      [76,79,84,0,83,81,79,76],
+      [74,72,74,76,72,0,67,0]
+    ],
+    bass: [36,38,40,43],
+    pad: [[48,52,55],[50,53,57],[52,55,60],[55,59,62]]
+  },
+  {
+    name: 'Cart Dash',
+    stepDur: 0.20,
+    leadWave: 'square',
+    leadGain: 0.045,
+    mel: [
+      [74,0,78,81,86,0,81,78],
+      [79,0,83,86,83,0,79,76],
+      [78,0,81,85,86,85,81,78],
+      [76,78,79,81,74,0,0,0]
+    ],
+    bass: [38,43,45,38],
+    pad: [[50,54,57],[55,59,62],[57,61,64],[50,54,57]]
+  },
+  {
+    name: 'Price Parade',
+    stepDur: 0.24,
+    leadWave: 'sawtooth',
+    leadGain: 0.038,
+    mel: [
+      [77,0,81,84,81,0,79,77],
+      [79,0,82,84,82,0,79,76],
+      [77,81,84,86,84,0,81,77],
+      [79,77,76,79,77,0,0,0]
+    ],
+    bass: [41,46,48,41],
+    pad: [[53,57,60],[58,62,65],[60,64,67],[53,57,60]]
+  }
+];
 const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+function isMusicPhase() {
+  return TV.phase === 'setup' || TV.phase === 'lobby' || TV.phase === 'summary';
+}
 function ensureAudio() {
   if (!MUS.ctx) {
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -924,6 +1177,14 @@ function sfxTone(type, freq, dur, gain, delay) {
 }
 function sfxLock() { sfxTone('triangle', 660, 0.09, 0.16, 0); sfxTone('triangle', 880, 0.12, 0.12, 0.05); }
 function sfxTick() { sfxTone('square', 920, 0.04, 0.06, 0); }
+// Distinct gameplay countdown pulse: soft woodblock/marimba beat that gently rises in pitch as the bar drains
+function sfxTimerPulse(progress, isDownbeat, urgent) {
+  if (!MUS.sfx || !ensureAudio()) return;
+  const base = isDownbeat ? 360 : 460;
+  const freq = base + Math.round(progress * 260);
+  sfxTone('triangle', freq, 0.065, urgent ? 0.11 : 0.07, 0);
+  if (urgent) sfxTone('sine', freq * 1.5, 0.045, 0.05, 0.06);
+}
 function sfxReveal(anyRight) {
   if (anyRight) {
     sfxTone('triangle', 523.25, 0.25, 0.16, 0);
@@ -938,31 +1199,51 @@ function sfxFanfare() {
   [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => sfxTone('triangle', f, 0.45, 0.18, i * 0.11));
 }
 function musicSchedule() {
+  if (!isMusicPhase()) { musicStop(); return; }
+  if (!MUS.ctx || MUS.ctx.state !== 'running') return;
+  const tune = MIDI_TUNES[MUS.tuneIdx] || MIDI_TUNES[0];
+  if (MUS.t < MUS.ctx.currentTime - 0.1) MUS.t = MUS.ctx.currentTime + 0.05;
   while (MUS.t < MUS.ctx.currentTime + 0.3) {
     const s = MUS.step % 32, bar = Math.floor(s / 8), pos = s % 8;
-    const m = MEL[bar][pos];
-    if (m) note('square', mtof(m), MUS.t, EIGHTH * 0.9, 0.05);
-    if (pos % 2 === 0) note('triangle', mtof(BASS[bar] + (pos % 4 === 2 ? 7 : 0)), MUS.t, EIGHTH * 1.8, 0.14);
-    if (pos === 0) PAD[bar].forEach(n => note('sine', mtof(n), MUS.t, EIGHTH * 8, 0.025));
-    MUS.t += EIGHTH; MUS.step++;
+    const m = tune.mel[bar][pos];
+    if (m) note(tune.leadWave, mtof(m), MUS.t, tune.stepDur * 0.9, tune.leadGain);
+    if (pos % 2 === 0) note('triangle', mtof(tune.bass[bar] + (pos % 4 === 2 ? 7 : 0)), MUS.t, tune.stepDur * 1.8, 0.13);
+    if (pos === 0) tune.pad[bar].forEach(n => note('sine', mtof(n), MUS.t, tune.stepDur * 8, 0.022));
+    MUS.t += tune.stepDur; MUS.step++;
   }
 }
 function musicStart() {
-  if (!ensureAudio()) return;
+  if (!isMusicPhase()) return;
   if (!MUS.on) return;
+  if (!ensureAudio()) return;
+  if (MUS.ctx.state === 'suspended') {
+    MUS.ctx.resume().then(() => {
+      if (isMusicPhase() && MUS.on) musicStart();
+    }).catch(() => {});
+    return;
+  }
   if (MUS.timer) return;
-  MUS.t = MUS.ctx.currentTime + 0.1; MUS.step = 0;
+  MUS.t = MUS.ctx.currentTime + 0.08; MUS.step = 0;
   MUS.timer = setInterval(musicSchedule, 100);
   musicSchedule();
 }
 function musicStop() {
   clearInterval(MUS.timer); MUS.timer = null;
 }
+function syncMusicForPhase() {
+  if (isMusicPhase() && MUS.on) musicStart();
+  else musicStop();
+}
+function tuneCycle() {
+  MUS.tuneIdx = (MUS.tuneIdx + 1) % MIDI_TUNES.length;
+  if (MUS.timer) { musicStop(); musicStart(); }
+  else if (MUS.on && isMusicPhase()) musicStart();
+  updateAudioButtons();
+}
 function musicToggle() {
   MUS.on = !MUS.on;
   if (MUS.master) MUS.master.gain.value = MUS.on ? 0.8 : 0;
-  if (MUS.on && MUS.timer === null && TV.phase !== 'summary' && TV.phase !== 'lobby') musicStart();
-  if (!MUS.on) musicStop();
+  syncMusicForPhase();
   updateAudioButtons();
 }
 function sfxToggle() {
@@ -974,6 +1255,7 @@ function sfxToggle() {
 function updateAudioButtons() {
   document.querySelectorAll('[data-act="music"]').forEach(b => { b.textContent = `♪ Music: ${MUS.on ? 'on' : 'off'}`; });
   document.querySelectorAll('[data-act="sfx"]').forEach(b => { b.textContent = `🔊 SFX: ${MUS.sfx ? 'on' : 'off'}`; });
+  document.querySelectorAll('[data-act="tune"]').forEach(b => { b.textContent = `🎹 ${MIDI_TUNES[MUS.tuneIdx].name}`; });
 }
 
 async function tvBegin() {
@@ -997,7 +1279,7 @@ async function tvBegin() {
   if (TV.runId !== runId) return;
   Object.keys(TV.players).forEach(k => { TV.players[k] = Object.assign({}, TV.players[k], {score: 0, streak: 0}); });
   ensureAudio();
-  musicStart();
+  musicStop();
   tvQuestion(0);
 }
 
@@ -1012,6 +1294,7 @@ function tvBackToLobby() {
   TV.orderItems = null;
   TV.orderRev = 0;
   db.ref(ROOT + TV.code).update({phase: 'lobby', ans: null, qs: null, res: null, orderItems: null, orderRev: null, currentOpts: null});
+  syncMusicForPhase();
   tvRender();
 }
 
@@ -1241,6 +1524,7 @@ function tvNext() {
     TV.phase = 'summary';
     db.ref(ROOT + TV.code).update({phase: 'summary'});
     sfxFanfare();
+    syncMusicForPhase();
     tvRender();
     return;
   }
@@ -1321,7 +1605,7 @@ function phoneWatch() {
 }
 
 function phoneRender() {
-  const phoneShow = h => show(`<div class="phone-stage"><div class="phone-inner">${h}</div></div>`);
+  const phoneShow = h => show(`<div class="phone-stage"><div class="phone-inner"><div class="phone-brand-bar"><img class="phone-mini-logo" src="img/logo.png" alt="Grocery Guesser"></div>${h}</div></div>`);
   const st = PH.state, me = PH.me, code = PH.code;
   if (!st.phase) {
     const msg = PH.wasIn ? 'Room closed' : `No game with code ${esc(code)}`;
@@ -1381,9 +1665,9 @@ function phoneRender() {
     } else {
       const opts = ['A', 'B', 'C', 'D'];
       const labels = Array.isArray(st.currentOpts) && st.currentOpts.length === 4 ? st.currentOpts : null;
-      body = opts.map((l, idx) => labels
+      body = `<div class="phone-opts">${opts.map((l, idx) => labels
         ? `<button class="pri opt-btn" data-act="ph-ans" data-v="${l}"><b>${l}</b> — ${esc(labels[idx])}</button>`
-        : `<button class="pri" data-act="ph-ans" data-v="${l}">${l}</button>`).join('');
+        : `<button class="pri" data-act="ph-ans" data-v="${l}">${l}</button>`).join('')}</div>`;
     }
     const typed = ($('textIn') || {}).value || '';   // keep what was typed when the screen refreshes
     phoneShow(`<div class="card phone" style="margin:0;border:none;flex:1;display:flex;flex-direction:column">${head}<h2>${label}</h2>${body}</div>`);
@@ -1566,6 +1850,7 @@ document.addEventListener('click', e => {
   else if (a == 'tv-end') tvEndRoom();
   else if (a == 'tv-kick') tvKick(el.dataset.k);
   else if (a == 'music') musicToggle();
+  else if (a == 'tune') tuneCycle();
   else if (a == 'sfx') sfxToggle();
   else if (a == 'ph-claim') phoneClaim(el.dataset.k);
   else if (a == 'ph-leave') phoneLeave();
@@ -1690,6 +1975,17 @@ const _urlCode = new URLSearchParams(location.search).get('code');
 if (_urlCode && _urlCode.trim().length >= 4) {
   phoneJoin(_urlCode);
 } else {
+  // Unlock Web Audio on first TV interaction so title/setup/leaderboard MIDI starts smoothly
+  const unlockTvAudio = () => {
+    ensureAudio();
+    if (isMusicPhase() && MUS.on) musicStart();
+    if (MUS.ctx && MUS.ctx.state === 'running') {
+      document.removeEventListener('pointerdown', unlockTvAudio);
+      document.removeEventListener('keydown', unlockTvAudio);
+    }
+  };
+  document.addEventListener('pointerdown', unlockTvAudio);
+  document.addEventListener('keydown', unlockTvAudio);
   hostStart();
 }
 </script>
