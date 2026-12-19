@@ -38,6 +38,9 @@ app.use(
   express.static(path.join(__dirname, 'img'), {
     fallthrough: false,
     dotfiles: 'deny',
+    setHeaders: (res) => {
+      res.set('Cache-Control', 'no-store');
+    },
   })
 );
 

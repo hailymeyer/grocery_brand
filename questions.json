@@ -1,242 +1,252 @@
 {
- "items": [
-  {
-   "id": 1,
-   "round": 1,
-   "type": "mc",
-   "img": "img/0021130046003.jpg",
-   "options": [
-    "Lucerne",
-    "Land O'Lakes",
-    "Kraft",
-    "Sargento"
-   ],
-   "letter": "A",
-   "correct": "Lucerne",
-   "product": "Muenster Cheese Slices"
-  },
-  {
-   "id": 2,
-   "round": 1,
-   "type": "mc",
-   "img": "img/0042272008018.jpg",
-   "options": [
-    "Tombstone",
-    "Amy's",
-    "Red Baron",
-    "DiGiorno"
-   ],
-   "letter": "B",
-   "correct": "Amy's",
-   "product": "Pizza Vegan Margherita"
-  },
-  {
-   "id": 3,
-   "round": 1,
-   "type": "mc",
-   "img": "img/0013800551313.jpg",
-   "options": [
-    "Marie Callender's",
-    "Healthy Choice",
-    "Lean Cuisine",
-    "Stouffer's"
-   ],
-   "letter": "D",
-   "correct": "Stouffer's",
-   "product": "Classic Lasagna with Meat & Sauce"
-  },
-  {
-   "id": 4,
-   "round": 1,
-   "type": "mc",
-   "img": "img/0043000009505.jpg",
-   "options": [
-    "Reddi-wip",
-    "Dream Whip",
-    "Cool Whip",
-    "Rich's"
-   ],
-   "letter": "C",
-   "correct": "Cool Whip",
-   "product": "Cool Whip Reduced Fat Whipped Topping"
-  },
-  {
-   "id": 5,
-   "round": 1,
-   "type": "mc",
-   "img": "img/0071100005721.jpg",
-   "options": [
-    "Kraft",
-    "Hidden Valley",
-    "Ken's",
-    "Newman's Own"
-   ],
-   "letter": "B",
-   "correct": "Hidden Valley",
-   "product": "Ranch Dressing Bacon"
-  },
-  {
-   "id": 6,
-   "round": 2,
-   "type": "mc",
-   "img": "img/0030000061534.jpg",
-   "options": [
-    "Quaker",
-    "Post",
-    "Nature's Path",
-    "Kellogg's"
-   ],
-   "letter": "A",
-   "correct": "Quaker",
-   "product": "Quaker oatmeal squares cereal cinnamon"
-  },
-  {
-   "id": 7,
-   "round": 2,
-   "type": "mc",
-   "img": "img/0038000199929.jpg",
-   "options": [
-    "General Mills",
-    "Post",
-    "Kellogg's",
-    "Malt-O-Meal"
-   ],
-   "letter": "C",
-   "correct": "Kellogg's",
-   "product": "Rice Krispies"
-  },
-  {
-   "id": 8,
-   "round": 2,
-   "type": "mc",
-   "img": "img/0012000173233.jpg",
-   "options": [
-    "Coca-Cola",
-    "Mountain Dew",
-    "Dr Pepper",
-    "Pepsi"
-   ],
-   "letter": "D",
-   "correct": "Pepsi",
-   "product": "Diet Pepsi (12-Pack)"
-  },
-  {
-   "id": 9,
-   "round": 2,
-   "type": "mc",
-   "img": "img/0076840002276.jpg",
-   "options": [
-    "Breyers",
-    "Häagen-Dazs",
-    "Talenti",
-    "Ben & Jerry's"
-   ],
-   "letter": "D",
-   "correct": "Ben & Jerry's",
-   "product": "Mint Chocolate Cookie Non Dairy Frozen Dessert"
-  },
-  {
-   "id": 10,
-   "round": 2,
-   "type": "mc",
-   "img": "img/0041390010408.jpg",
-   "options": [
-    "Kikkoman",
-    "Soy Vay",
-    "Lawry's",
-    "Lee Kum Kee"
-   ],
-   "letter": "A",
-   "correct": "Kikkoman",
-   "product": "Less Sodium Teriyaki Marinade & Sauce"
-  },
-  {
-   "type": "order",
-   "round": "Bonus",
-   "title": "Put these in order from least to most expensive",
-   "seconds": 60,
-   "items": [
+  "items": [
     {
-     "code": "0021130046003",
-     "brand": "Lucerne",
-     "name": "Muenster Cheese Slices",
-     "img": "img/0021130046003.jpg",
-     "price": 3.99,
-     "size": "8 oz (10 slices) pack"
+      "id": 1,
+      "round": 1,
+      "type": "mc",
+      "img": "img/wm01.jpg",
+      "options": [
+        "Canada Dry",
+        "Mott's",
+        "Starbucks",
+        "Pepsi"
+      ],
+      "letter": "D",
+      "correct": "Pepsi",
+      "product": "Pepsi Cola Soda (2 Liter)"
     },
     {
-     "code": "0042272008018",
-     "brand": "Amy's",
-     "name": "Pizza Vegan Margherita",
-     "img": "img/0042272008018.jpg",
-     "price": 9.16,
-     "size": "13.5 oz (383 g) box"
+      "id": 2,
+      "round": 1,
+      "type": "mc",
+      "img": "img/wm04.jpg",
+      "options": [
+        "Starbucks",
+        "Pepsi",
+        "Canada Dry",
+        "Mott's"
+      ],
+      "letter": "A",
+      "correct": "Starbucks",
+      "product": "Starbucks Pike Place Roast Ground Coffee"
     },
     {
-     "code": "0013800551313",
-     "brand": "Stouffer's",
-     "name": "Classic Lasagna with Meat & Sauce",
-     "img": "img/0013800551313.jpg",
-     "price": 16.99,
-     "size": "90 oz (5 lb 10 oz) Party Size box"
+      "id": 3,
+      "round": 1,
+      "type": "mc",
+      "img": "img/wm07.jpg",
+      "options": [
+        "Nature Valley",
+        "General Mills",
+        "Kellogg's",
+        "Quaker"
+      ],
+      "letter": "B",
+      "correct": "General Mills",
+      "product": "Cinnamon Toast Crunch Cereal"
     },
     {
-     "code": "0043000009505",
-     "brand": "Cool Whip",
-     "name": "Reduced Fat Whipped Topping",
-     "img": "img/0043000009505.jpg",
-     "price": 2.22,
-     "size": "8 oz (226 g) tub"
+      "id": 4,
+      "round": 1,
+      "type": "mc",
+      "img": "img/wm13.jpg",
+      "options": [
+        "Daisy",
+        "Philadelphia",
+        "Chobani",
+        "fairlife"
+      ],
+      "letter": "C",
+      "correct": "Chobani",
+      "product": "Chobani Nonfat Plain Greek Yogurt"
     },
     {
-     "code": "0071100005721",
-     "brand": "Hidden Valley",
-     "name": "Ranch Dressing Bacon",
-     "img": "img/0071100005721.jpg",
-     "price": 3.97,
-     "size": "16 fl oz (1 pt / 473 mL) bottle"
+      "id": 5,
+      "round": 1,
+      "type": "mc",
+      "img": "img/wm18.jpg",
+      "options": [
+        "Breyers",
+        "Tillamook",
+        "Cool Whip",
+        "Ben & Jerry's"
+      ],
+      "letter": "D",
+      "correct": "Ben & Jerry's",
+      "product": "Ben & Jerry's Chocolate Chip Cookie Dough Ice Cream"
     },
     {
-     "code": "0030000061534",
-     "brand": "Quaker",
-     "name": "Oatmeal Squares Cereal Cinnamon",
-     "img": "img/0030000061534.jpg",
-     "price": 3.99,
-     "size": "14.5 oz (411 g) box"
+      "id": 6,
+      "round": 2,
+      "type": "mc",
+      "img": "img/wm24.jpg",
+      "options": [
+        "Stouffer's",
+        "Jimmy Dean",
+        "Eggo",
+        "Hungry-Man"
+      ],
+      "letter": "A",
+      "correct": "Stouffer's",
+      "product": "Stouffer's Classic Lasagna with Meat & Sauce (Party Size)"
     },
     {
-     "code": "0038000199929",
-     "brand": "Kellogg's",
-     "name": "Rice Krispies",
-     "img": "img/0038000199929.jpg",
-     "price": 3.99,
-     "size": "9 oz (255 g) box"
+      "id": 7,
+      "round": 2,
+      "type": "mc",
+      "img": "img/wm29.jpg",
+      "options": [
+        "Barilla",
+        "Kraft",
+        "Skippy",
+        "SPAM"
+      ],
+      "letter": "B",
+      "correct": "Kraft",
+      "product": "Kraft Original Macaroni & Cheese Dinner"
     },
     {
-     "code": "0012000173233",
-     "brand": "Pepsi",
-     "name": "Diet Pepsi (12-Pack)",
-     "img": "img/0012000173233.jpg",
-     "price": 8.97,
-     "size": "12-pack (12 × 12 fl oz cans, 144 fl oz total)"
+      "id": 8,
+      "round": 2,
+      "type": "mc",
+      "img": "img/wm35.jpg",
+      "options": [
+        "Frank's RedHot",
+        "Stubb's",
+        "Old Bay",
+        "French's"
+      ],
+      "letter": "C",
+      "correct": "Old Bay",
+      "product": "OLD BAY Classic Seasoning"
     },
     {
-     "code": "0076840002276",
-     "brand": "Ben & Jerry's",
-     "name": "Mint Chocolate Cookie Non Dairy Frozen Dessert",
-     "img": "img/0076840002276.jpg",
-     "price": 5.19,
-     "size": "1 pint (16 fl oz / 473 mL)"
+      "id": 9,
+      "round": 2,
+      "type": "mc",
+      "img": "img/wm42.jpg",
+      "options": [
+        "Chips Ahoy!",
+        "Ritz",
+        "Cheez-It",
+        "Oreo"
+      ],
+      "letter": "D",
+      "correct": "Oreo",
+      "product": "OREO Original Chocolate Sandwich Cookies"
     },
     {
-     "code": "0041390010408",
-     "brand": "Kikkoman",
-     "name": "Less Sodium Teriyaki Marinade & Sauce",
-     "img": "img/0041390010408.jpg",
-     "price": 4.19,
-     "size": "10 fl oz (296 mL) bottle"
+      "id": 10,
+      "round": 2,
+      "type": "mc",
+      "img": "img/wm49.jpg",
+      "options": [
+        "Domino",
+        "Reese's",
+        "Pillsbury",
+        "Betty Crocker"
+      ],
+      "letter": "A",
+      "correct": "Domino",
+      "product": "Domino Pure Cane Granulated Sugar"
+    },
+    {
+      "type": "order",
+      "round": "Bonus",
+      "title": "Put these in order from least to most expensive",
+      "seconds": 60,
+      "items": [
+        {
+          "code": "wm01",
+          "brand": "Pepsi",
+          "name": "Pepsi Cola Soda (2 Liter)",
+          "size": "2 liter bottle (67.6 fl oz)",
+          "category": "beverages",
+          "img": "img/wm01.jpg",
+          "price": 2.97
+        },
+        {
+          "code": "wm04",
+          "brand": "Starbucks",
+          "name": "Starbucks Pike Place Roast Ground Coffee",
+          "size": "12 oz bag",
+          "category": "beverages",
+          "img": "img/wm04.jpg",
+          "price": 11.97
+        },
+        {
+          "code": "wm07",
+          "brand": "General Mills",
+          "name": "Cinnamon Toast Crunch Cereal",
+          "size": "12 oz box",
+          "category": "cereal_bars",
+          "img": "img/wm07.jpg",
+          "price": 3.16
+        },
+        {
+          "code": "wm13",
+          "brand": "Chobani",
+          "name": "Chobani Nonfat Plain Greek Yogurt",
+          "size": "32 oz tub",
+          "category": "dairy",
+          "img": "img/wm13.jpg",
+          "price": 5.97
+        },
+        {
+          "code": "wm18",
+          "brand": "Ben & Jerry's",
+          "name": "Ben & Jerry's Chocolate Chip Cookie Dough Ice Cream",
+          "size": "1 pint (16 fl oz)",
+          "category": "frozen_dessert",
+          "img": "img/wm18.jpg",
+          "price": 4.93
+        },
+        {
+          "code": "wm24",
+          "brand": "Stouffer's",
+          "name": "Stouffer's Classic Lasagna with Meat & Sauce (Party Size)",
+          "size": "90 oz (5 lb 10 oz) tray",
+          "category": "frozen_meals",
+          "img": "img/wm24.jpg",
+          "price": 14.83
+        },
+        {
+          "code": "wm29",
+          "brand": "Kraft",
+          "name": "Kraft Original Macaroni & Cheese Dinner",
+          "size": "7.25 oz box",
+          "category": "pantry",
+          "img": "img/wm29.jpg",
+          "price": 1.24
+        },
+        {
+          "code": "wm35",
+          "brand": "Old Bay",
+          "name": "OLD BAY Classic Seasoning",
+          "size": "6 oz can",
+          "category": "sauces_spices",
+          "img": "img/wm35.jpg",
+          "price": 4.97
+        },
+        {
+          "code": "wm42",
+          "brand": "Oreo",
+          "name": "OREO Original Chocolate Sandwich Cookies",
+          "size": "13.29 oz package",
+          "category": "snacks",
+          "img": "img/wm42.jpg",
+          "price": 3.96
+        },
+        {
+          "code": "wm49",
+          "brand": "Domino",
+          "name": "Domino Pure Cane Granulated Sugar",
+          "size": "4 lb bag",
+          "category": "sweets_baking",
+          "img": "img/wm49.jpg",
+          "price": 4.74
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }
